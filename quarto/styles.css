@@ -1,0 +1,157 @@
+/* === 《流形、场与演化》Quarto Book 定制学术排版样式 === */
+
+/* 1. 全局字体与行距优化 */
+body {
+  font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", Georgia, serif;
+  line-height: 1.82;
+  letter-spacing: 0.01em;
+}
+
+code, pre, .sourceCode {
+  font-family: "JetBrains Mono", "Fira Code", "Cascadia Code", Consolas, "PingFang SC", monospace;
+}
+
+h1, h2, h3, h4, .sidebar-title, .navbar-brand {
+  font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+/* 2. 章首名人箴言引语框 */
+.epigraph-box {
+  border-left: 4px solid #3c71b7;
+  background-color: #f4f7fb;
+  padding: 0.9rem 1.25rem;
+  margin: 1.1rem 0 1.6rem 0;
+  border-radius: 0 6px 6px 0;
+  font-style: italic;
+  color: #1e293b;
+}
+.epigraph-box p:last-child {
+  margin-bottom: 0;
+}
+
+/* 3. 定理 / 定义 / 命题 / 引理 / 推论 学术框体（呼应 ElegantBook 配色） */
+.pde-thm-box {
+  border-radius: 6px;
+  padding: 0.85rem 1.15rem;
+  margin: 1.25rem 0;
+  border: 1px solid #cbd5e1;
+  border-left-width: 4.5px;
+  background-color: #ffffff;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+.pde-thm-title {
+  font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-weight: 700;
+  font-size: 1.02rem;
+  margin-bottom: 0.45rem;
+}
+
+/* 定理/引理/推论：琥珀橙 */
+.pde-thm-theorem, .pde-thm-lemma, .pde-thm-corollary {
+  border-color: #fed7aa;
+  border-left-color: #ea580c;
+  background-color: #fffaf5;
+}
+.pde-thm-theorem .pde-thm-title,
+.pde-thm-lemma .pde-thm-title,
+.pde-thm-corollary .pde-thm-title {
+  color: #c2410c;
+}
+
+/* 定义：翡翠绿 */
+.pde-thm-definition {
+  border-color: #bbf7d0;
+  border-left-color: #059669;
+  background-color: #f6fef9;
+}
+.pde-thm-definition .pde-thm-title {
+  color: #047857;
+}
+
+/* 命题：钴蓝 */
+.pde-thm-proposition {
+  border-color: #bfdbfe;
+  border-left-color: #2563eb;
+  background-color: #f7faff;
+}
+.pde-thm-proposition .pde-thm-title {
+  color: #1d4ed8;
+}
+
+/* 证明块 */
+.pde-proof-box {
+  border-left: 2.5px solid #94a3b8;
+  padding-left: 1rem;
+  margin: 0.8rem 0 1.4rem 0.2rem;
+}
+.pde-proof-title {
+  font-weight: 700;
+  color: #334155;
+}
+
+/* 4. 插图与图注居中雅致排版 */
+figure {
+  margin: 1.6rem auto;
+  text-align: center;
+}
+figure img {
+  max-width: 96%;
+  height: auto;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+  background: #ffffff;
+}
+figcaption {
+  margin-top: 0.55rem;
+  font-size: 0.91rem;
+  color: #475569;
+  text-align: left;
+  line-height: 1.65;
+}
+
+/* 5. 长表格横向滚动保护 */
+.table-responsive, table {
+  font-size: 0.92rem;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.2rem 0;
+}
+thead th {
+  background-color: #f1f5f9;
+  border-bottom: 2px solid #3c71b7;
+}
+
+/* 6. MathJax 过宽公式横向滚动（移动端/窄屏友好） */
+mjx-container[display="true"] {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
+
+/* Dark mode adjustments */
+body.quarto-dark .epigraph-box {
+  background-color: #1e293b;
+  color: #e2e8f0;
+}
+body.quarto-dark .pde-thm-theorem,
+body.quarto-dark .pde-thm-lemma,
+body.quarto-dark .pde-thm-corollary {
+  background-color: rgba(234, 88, 12, 0.08);
+  border-color: rgba(234, 88, 12, 0.35);
+}
+body.quarto-dark .pde-thm-definition {
+  background-color: rgba(5, 150, 105, 0.08);
+  border-color: rgba(5, 150, 105, 0.35);
+}
+body.quarto-dark .pde-thm-proposition {
+  background-color: rgba(37, 99, 235, 0.08);
+  border-color: rgba(37, 99, 235, 0.35);
+}
+body.quarto-dark figcaption {
+  color: #cbd5e1;
+}
+body.quarto-dark thead th {
+  background-color: #1e293b;
+}
