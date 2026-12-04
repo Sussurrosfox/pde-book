@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  svg {
+    display: block;
+    margin: auto;
+  }
+  .math {
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-style: italic;
+  }
+  .math-up {
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-style: normal;
+  }
+  .txt {
+    font-family: "PingFang SC", "Microsoft YaHei", "SimSun", sans-serif;
+  }
+  .halo {
+    paint-order: stroke;
+    stroke: #ffffff;
+    stroke-width: 2.6px;
+    stroke-linejoin: round;
+  }
+</style>
+</head>
+<body>
+<svg width="840" height="575" viewBox="0 0 840 575" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arr-axis" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 L1.8,3 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-red" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 L1.8,3 z" fill="#be123c"/>
+    </marker>
+  </defs>
+
+  <!-- 3D Box Projection Walls (subtle background planes) -->
+  <path d="M 390.3,333.1 L 662.1,419.5 L 662.1,146.3 L 390.3,59.9 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1"/>
+  <path d="M 177.9,443.7 L 390.3,333.1 L 390.3,59.9 L 177.9,170.5 Z" fill="#f1f5f9" fill-opacity="0.7" stroke="#cbd5e1" stroke-width="1.1"/>
+  <path d="M 177.9,443.7 L 449.7,530.1 L 662.1,419.5 L 390.3,333.1 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1"/>
+
+  <!-- Subtle wall grid lines -->
+  <line x1="390.3" y1="196.5" x2="662.1" y2="282.9" stroke="#e2e8f0" stroke-width="0.9" stroke-dasharray="4,4"/>
+  <line x1="177.9" y1="307.1" x2="390.3" y2="196.5" stroke="#e2e8f0" stroke-width="0.9" stroke-dasharray="4,4"/>
+  <line x1="313.8" y1="486.9" x2="526.2" y2="376.3" stroke="#e2e8f0" stroke-width="0.9" stroke-dasharray="4,4"/>
+  <line x1="284.1" y1="388.4" x2="555.9" y2="474.8" stroke="#e2e8f0" stroke-width="0.9" stroke-dasharray="4,4"/>
+
+  <!-- Projected curves on back wall (x, u) and bottom floor (x, p) -->
+  <!-- (x, p) smooth parabola on floor -->
+  <path d="M 289.4,462.5 L 298.2,463.5 L 306.8,464.4 L 315.3,465.3 L 323.6,466.1 L 331.8,466.9 L 339.7,467.6 L 347.6,468.3 L 355.2,468.9 L 362.7,469.5 L 370.0,470.0 L 377.1,470.4 L 384.1,470.8 L 390.9,471.2 L 397.5,471.5 L 403.9,471.7 L 410.2,471.9 L 416.4,472.1 L 422.3,472.1 L 428.1,472.2 L 433.7,472.1 L 439.2,472.1 L 444.4,471.9 L 449.5,471.7 L 454.5,471.5 L 459.3,471.2 L 463.9,470.9 L 468.3,470.5 L 472.6,470.0 L 476.7,469.5 L 480.6,468.9 L 484.4,468.3 L 488.0,467.7 L 491.4,466.9 L 494.6,466.2 L 497.7,465.3 L 500.6,464.4 L 503.4,463.5 L 506.0,462.5 L 508.4,461.5 L 510.6,460.4 L 512.7,459.2 L 514.6,458.0 L 516.3,456.8 L 517.9,455.4 L 519.3,454.1 L 520.5,452.7 L 521.6,451.2 L 522.5,449.7 L 523.2,448.1 L 523.8,446.5 L 524.2,444.8 L 524.4,443.0 L 524.4,441.2 L 524.3,439.4 L 524.0,437.5 L 523.6,435.5 L 523.0,433.5 L 522.2,431.5 L 521.2,429.3 L 520.1,427.2 L 518.8,425.0 L 517.3,422.7 L 515.7,420.3 L 513.9,418.0 L 511.9,415.5 L 509.8,413.0 L 507.5,410.5 L 505.0,407.9 L 502.3,405.2 L 499.5,402.5 L 496.6,399.8 L 493.4,397.0 L 490.1,394.1 L 486.6,391.2 L 482.9,388.2 L 479.1,385.2 L 475.1,382.1 L 470.9,379.0 L 466.6,375.8 L 462.1,372.5"
+        fill="none" stroke="#7c3aed" stroke-width="2.2"/>
+  <circle cx="510.6" cy="460.4" r="3.4" fill="#7c3aed"/>
+
+  <!-- (x, u) semicubical cusp wavefront projection on back wall -->
+  <path d="M 481.9,98.5 L 488.6,109.9 L 495.1,120.8 L 501.4,131.2 L 507.6,141.1 L 513.6,150.5 L 519.4,159.4 L 525.0,167.9 L 530.5,176.0 L 535.8,183.6 L 541.0,190.7 L 545.9,197.5 L 550.7,203.9 L 555.4,209.9 L 559.8,215.5 L 564.1,220.7 L 568.3,225.6 L 572.2,230.2 L 576.0,234.4 L 579.6,238.3 L 583.1,241.9 L 586.4,245.2 L 589.5,248.2 L 592.5,251.0 L 595.2,253.5 L 597.9,255.8 L 600.3,257.8 L 602.6,259.6 L 604.7,261.2 L 606.6,262.6 L 608.4,263.8 L 610.0,264.9 L 611.4,265.8 L 612.7,266.5 L 613.8,267.1 L 614.7,267.6 L 615.5,268.0 L 616.1,268.2 L 616.5,268.4 L 616.7,268.5 L 616.8,268.5 L 616.7,268.5 L 616.5,268.4 L 616.1,268.3 L 615.5,268.2 L 614.7,268.1 L 613.8,268.0 L 612.7,267.9 L 611.4,267.8 L 610.0,267.8 L 608.4,267.8 L 606.6,267.9 L 604.7,268.1 L 602.6,268.3 L 600.3,268.7 L 597.9,269.2 L 595.2,269.8 L 592.5,270.5 L 589.5,271.4 L 586.4,272.5 L 583.1,273.7 L 579.6,275.1 L 576.0,276.7 L 572.2,278.5 L 568.3,280.5 L 564.1,282.8 L 559.8,285.3 L 555.4,288.1 L 550.7,291.1 L 545.9,294.4 L 541.0,298.1 L 535.8,302.0 L 530.5,306.2 L 525.0,310.7 L 519.4,315.6 L 513.6,320.9 L 507.6,326.5 L 501.4,332.5 L 495.1,338.9 L 488.6,345.6 L 481.9,352.8"
+        fill="none" stroke="#2563eb" stroke-width="2.3"/>
+  <circle cx="616.8" cy="268.5" r="4.0" fill="#d62728" stroke="#ffffff" stroke-width="1"/>
+
+  <!-- Projection drop lines -->
+  <path d="M 336.4,249.7 L 516.9,155.7" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <path d="M 336.4,249.7 L 336.4,467.3" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <path d="M 510.6,323.8 L 616.8,268.5" fill="none" stroke="#d62728" stroke-width="1.3" stroke-dasharray="5,3"/>
+  <path d="M 510.6,323.8 L 510.6,460.4" fill="none" stroke="#7c3aed" stroke-width="1.3" stroke-dasharray="5,3"/>
+  <path d="M 485.1,334.4 L 516.9,317.8" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <path d="M 485.1,334.4 L 485.1,389.9" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>
+
+  <!-- Depth-sorted Contact Plane Grid Disks (u=0) + Legendre Tangent Disks -->
+  <path d="M 387.5,229.9 L 410.6,199.6 L 433.3,187.8 L 410.1,218.1 Z" fill="rgba(14,165,233,0.14)" stroke="#0284c7" stroke-width="1.1"/>
+  <path d="M 333.2,248.6 L 365.8,232.5 L 388.5,220.7 L 355.8,236.8 Z" fill="rgba(14,165,233,0.14)" stroke="#0284c7" stroke-width="1.1"/>
+  <path d="M 454.6,356.4 L 487.1,327.2 L 515.5,312.4 L 483.0,341.7 Z" fill="rgba(245,158,11,0.22)" stroke="#d97706" stroke-width="1.5"/>
+  <path d="M 496.2,264.4 L 519.4,234.2 L 542.0,222.4 L 518.9,252.6 Z" fill="rgba(14,165,233,0.14)" stroke="#0284c7" stroke-width="1.1"/>
+  <path d="M 280.0,260.0 L 319.9,272.7 L 342.5,260.9 L 302.6,248.2 Z" fill="rgba(14,165,233,0.14)" stroke="#0284c7" stroke-width="1.1"/>
+  <path d="M 441.9,283.2 L 474.6,267.0 L 497.2,255.2 L 464.6,271.4 Z" fill="rgba(14,165,233,0.14)" stroke="#0284c7" stroke-width="1.1"/>
+  <path d="M 605.0,299.0 L 628.1,268.7 L 650.8,256.9 L 627.6,287.2 Z" fill="rgba(14,165,233,0.14)" stroke="#0284c7" stroke-width="1.1"/>
+  <path d="M 234.0,273.7 L 266.7,310.6 L 289.4,298.8 L 256.7,261.9 Z" fill="rgba(14,165,233,0.14)" stroke="#0284c7" stroke-width="1.1"/>
+  <path d="M 487.3,320.4 L 528.6,307.2 L 557.0,292.5 L 515.7,305.7 Z" fill="rgba(245,158,11,0.22)" stroke="#d97706" stroke-width="1.5"/>
+  <path d="M 388.7,294.6 L 428.6,307.2 L 451.3,295.4 L 411.4,282.8 Z" fill="rgba(14,165,233,0.14)" stroke="#0284c7" stroke-width="1.1"/>
+  <path d="M 550.6,317.7 L 583.3,301.6 L 606.0,289.8 L 573.3,305.9 Z" fill="rgba(14,165,233,0.14)" stroke="#0284c7" stroke-width="1.1"/>
+  <path d="M 189.2,295.5 L 212.4,340.4 L 235.0,328.6 L 211.9,283.7 Z" fill="rgba(14,165,233,0.14)" stroke="#0284c7" stroke-width="1.1"/>
+  <path d="M 342.8,308.3 L 375.4,345.1 L 398.1,333.3 L 365.4,296.5 Z" fill="rgba(14,165,233,0.14)" stroke="#0284c7" stroke-width="1.1"/>
+  <path d="M 472.9,323.7 L 520.0,338.7 L 548.3,323.9 L 501.2,308.9 Z" fill="rgba(245,158,11,0.24)" stroke="#d97706" stroke-width="1.5"/>
+  <path d="M 497.5,329.1 L 537.4,341.8 L 560.0,330.0 L 520.1,317.3 Z" fill="rgba(14,165,233,0.14)" stroke="#0284c7" stroke-width="1.1"/>
+  <path d="M 409.5,311.4 L 450.8,350.8 L 479.1,336.1 L 437.8,296.6 Z" fill="rgba(245,158,11,0.22)" stroke="#d97706" stroke-width="1.5"/>
+  <path d="M 298.0,330.0 L 321.1,375.0 L 343.8,363.2 L 320.6,318.2 Z" fill="rgba(14,165,233,0.14)" stroke="#0284c7" stroke-width="1.1"/>
+  <path d="M 306.0,232.1 L 338.5,282.0 L 366.8,267.2 L 334.3,217.4 Z" fill="rgba(245,158,11,0.22)" stroke="#d97706" stroke-width="1.5"/>
+  <path d="M 451.5,342.8 L 484.2,379.7 L 506.8,367.9 L 474.2,331.0 Z" fill="rgba(14,165,233,0.14)" stroke="#0284c7" stroke-width="1.1"/>
+  <path d="M 406.7,364.6 L 429.9,409.5 L 452.5,397.8 L 429.4,352.8 Z" fill="rgba(14,165,233,0.14)" stroke="#0284c7" stroke-width="1.1"/>
+
+  <!-- Smooth 3D Legendre curve L in J^1(R) (crimson) -->
+  <path d="M 289.4,198.7 L 298.2,209.0 L 306.8,218.8 L 315.3,228.1 L 323.6,236.8 L 331.8,245.1 L 339.7,252.9 L 347.6,260.3 L 355.2,267.2 L 362.7,273.7 L 370.0,279.8 L 377.1,285.4 L 384.1,290.7 L 390.9,295.5 L 397.5,300.0 L 403.9,304.1 L 410.2,307.9 L 416.4,311.3 L 422.3,314.4 L 428.1,317.2 L 433.7,319.7 L 439.2,321.9 L 444.4,323.8 L 449.5,325.4 L 454.5,326.8 L 459.3,327.9 L 463.9,328.8 L 468.3,329.5 L 472.6,330.0 L 476.7,330.3 L 480.6,330.4 L 484.4,330.3 L 488.0,330.1 L 491.4,329.7 L 494.6,329.1 L 497.7,328.5 L 500.6,327.7 L 503.4,326.9 L 506.0,325.9 L 508.4,324.9 L 510.6,323.8 L 512.7,322.6 L 514.6,321.5 L 516.3,320.2 L 517.9,319.0 L 519.3,317.8 L 520.5,316.5 L 521.6,315.3 L 522.5,314.1 L 523.2,313.0 L 523.8,311.9 L 524.2,310.8 L 524.4,309.9 L 524.4,309.0 L 524.3,308.3 L 524.0,307.6 L 523.6,307.1 L 523.0,306.7 L 522.2,306.5 L 521.2,306.4 L 520.1,306.5 L 518.8,306.8 L 517.3,307.3 L 515.7,307.9 L 513.9,308.9 L 511.9,310.0 L 509.8,311.4 L 507.5,313.0 L 505.0,314.9 L 502.3,317.1 L 499.5,319.6 L 496.6,322.4 L 493.4,325.5 L 490.1,328.9 L 486.6,332.7 L 482.9,336.8 L 479.1,341.3 L 475.1,346.2 L 470.9,351.4 L 466.6,357.1 L 462.1,363.1"
+        fill="none" stroke="#be123c" stroke-width="2.8" stroke-linecap="round"/>
+  <!-- Highlight turning point s=0 on L -->
+  <circle cx="510.6" cy="323.8" r="4.0" fill="#be123c" stroke="#ffffff" stroke-width="1"/>
+
+  <!-- 3D Coordinate Axes -->
+  <line x1="177.9" y1="443.7" x2="466.0" y2="535.2" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-axis)"/>
+  <line x1="449.7" y1="530.1" x2="674.9" y2="412.8" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-axis)"/>
+  <line x1="390.3" y1="333.1" x2="390.3" y2="41.0"  stroke="#334155" stroke-width="1.6" marker-end="url(#arr-axis)"/>
+
+  <!-- Axis Labels -->
+  <text x="476" y="544" text-anchor="start" font-size="18" fill="#0f172a" class="math">x</text>
+  <text x="684" y="416" text-anchor="start" font-size="18" fill="#0f172a" class="math">p</text>
+  <text x="390" y="30"  text-anchor="middle" font-size="18" fill="#0f172a" class="math">u</text>
+
+  <!-- Key Mathematical Annotations -->
+  <text x="278" y="218" text-anchor="end" font-size="16" fill="#0369a1" class="math halo">
+    C<tspan dy="4" font-size="12">z</tspan><tspan dy="-4" class="math-up"> = ker(</tspan>du − p dx<tspan class="math-up">)</tspan>
+  </text>
+
+  <text x="352" y="160" text-anchor="end" font-size="16" fill="#be123c" class="txt halo">
+    光滑 Legendre 曲线 <tspan class="math">L ⊂ J</tspan><tspan dy="-5" font-size="11" class="math-up">1</tspan><tspan dy="5" class="math-up">(ℝ)</tspan>
+  </text>
+  <text x="352" y="182" text-anchor="end" font-size="14" fill="#be123c" class="math halo">
+    α<tspan class="math-up">|</tspan><tspan dy="4" font-size="11">L</tspan><tspan dy="-4" class="math-up"> ≡ 0</tspan>
+  </text>
+
+  <text x="646" y="246" text-anchor="start" font-size="15" fill="#d62728" class="txt halo">
+    (x, u) 投影尖点
+  </text>
+  <text x="646" y="268" text-anchor="start" font-size="14" fill="#2563eb" class="math-up halo">
+    (1 − <tspan class="math">s</tspan><tspan dy="-5" font-size="10">2</tspan><tspan dy="5">, −</tspan><tspan dy="-4" font-size="11">2</tspan><tspan dy="4">/</tspan><tspan dy="2" font-size="11">3</tspan><tspan dy="-2"> </tspan><tspan class="math">s</tspan><tspan dy="-5" font-size="10">3</tspan><tspan dy="5">)</tspan>
+  </text>
+
+  <text x="536" y="464" text-anchor="start" font-size="15" fill="#7c3aed" class="txt halo">
+    (x, p) 光滑折叠 <tspan class="math">x = 1 − p</tspan><tspan dy="-5" font-size="11" class="math-up">2</tspan>
+  </text>
+</svg>
+</body>
+</html>

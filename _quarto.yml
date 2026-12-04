@@ -1,0 +1,81 @@
+project:
+  type: book
+  output-dir: _book
+
+book:
+  title: "流形、场与演化：偏微分方程的物理图景、几何结构与计算实验"
+  subtitle: "物理原型驱动 · 微分/度量几何贯通 · 可复现计算实验"
+  author: "Gemini 数学物理与科学计算编写组"
+  date: "2026-12-03"
+  language: zh
+  search: true
+  page-navigation: true
+  chapters:
+    - index.qmd
+    - notation.qmd
+    - part: "第一卷：物理本源、外微分与一阶方程的接触几何"
+      chapters:
+        - chapters/chap_1.qmd
+        - chapters/chap_2.qmd
+        - chapters/chap_3.qmd
+        - chapters/chap_4.qmd
+    - part: "第二卷：四大经典线性原型——随机游走、势场、波锥与谱几何"
+      chapters:
+        - chapters/chap_5.qmd
+        - chapters/chap_6.qmd
+        - chapters/chap_7.qmd
+        - chapters/chap_8.qmd
+        - chapters/chap_9.qmd
+    - part: "第三卷：现代偏微分方程的分析引擎——分布、Sobolev 空间与多尺度几何"
+      chapters:
+        - chapters/chap_10.qmd
+        - chapters/chap_11.qmd
+        - chapters/chap_12.qmd
+        - chapters/chap_13.qmd
+    - part: "第四卷：非线性波、激波物理与粘性解几何"
+      chapters:
+        - chapters/chap_14.qmd
+        - chapters/chap_15.qmd
+        - chapters/chap_16.qmd
+        - chapters/chap_17.qmd
+    - part: "第五卷：流体、斑图生成与自由边界——自然界的宏观形态发生学"
+      chapters:
+        - chapters/chap_18.qmd
+        - chapters/chap_19.qmd
+        - chapters/chap_20.qmd
+        - chapters/chap_21.qmd
+    - part: "第六卷：几何偏微分方程与几何流——用热流雕刻空间与拓扑"
+      chapters:
+        - chapters/chap_22.qmd
+        - chapters/chap_23.qmd
+        - chapters/chap_24.qmd
+        - chapters/chap_25.qmd
+    - part: "第七卷：多尺度现代前沿——微局部、最优传输、动理学与随机场"
+      chapters:
+        - chapters/chap_26.qmd
+        - chapters/chap_27.qmd
+        - chapters/chap_28.qmd
+        - chapters/chap_29.qmd
+    - part: "第八卷：保结构计算几何与 AI 驱动的偏微分方程新纪元"
+      chapters:
+        - chapters/chap_30.qmd
+        - chapters/chap_31.qmd
+        - chapters/chap_32.qmd
+
+format:
+  html:
+    theme:
+      light: cosmo
+      dark: darkly
+    css: quarto/styles.css
+    include-in-header: quarto/mathjax-macros.html
+    toc: true
+    toc-depth: 3
+    toc-title: "本页目录"
+    number-sections: false
+    code-copy: true
+    code-fold: false
+    smooth-scroll: true
+    html-math-method: mathjax
+    fig-align: center
+    lightbox: true

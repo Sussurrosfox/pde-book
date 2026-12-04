@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  svg {
+    display: block;
+    margin: auto;
+  }
+  .math {
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-style: italic;
+  }
+  .math-up {
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-style: normal;
+  }
+  .txt {
+    font-family: "PingFang SC", "Microsoft YaHei", "SimSun", sans-serif;
+  }
+  .halo {
+    filter: url(#halo);
+  }
+</style>
+</head>
+<body>
+<svg width="960" height="385" viewBox="0 0 960 385" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="halo" x="-15%" y="-15%" width="130%" height="130%">
+      <feMorphology in="SourceAlpha" result="DILATED" operator="dilate" radius="1.8"/>
+      <feFlood flood-color="#ffffff" flood-opacity="0.92" result="WHITE"/>
+      <feComposite in="WHITE" in2="DILATED" operator="in" result="OUTLINE"/>
+      <feMerge>
+        <feMergeNode in="OUTLINE"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <marker id="arr-axis" markerWidth="6.5" markerHeight="6.5" refX="5" refY="3" orient="auto">
+      <path d="M0,0.5 L6,3 L0,5.5 L1.4,3 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-red" markerWidth="6.5" markerHeight="6.5" refX="5" refY="3" orient="auto">
+      <path d="M0,0.5 L6,3 L0,5.5 L1.4,3 z" fill="#d62728"/>
+    </marker>
+    <marker id="arr-blue" markerWidth="6.5" markerHeight="6.5" refX="5" refY="3" orient="auto">
+      <path d="M0,0.5 L6,3 L0,5.5 L1.4,3 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-green" markerWidth="6.5" markerHeight="6.5" refX="5" refY="3" orient="auto">
+      <path d="M0,0.5 L6,3 L0,5.5 L1.4,3 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-amber" markerWidth="6.5" markerHeight="6.5" refX="5" refY="3" orient="auto">
+      <path d="M0,0.5 L6,3 L0,5.5 L1.4,3 z" fill="#b45309"/>
+    </marker>
+    <linearGradient id="grad-parab" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2563eb" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#1d4ed8" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="grad-cone" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#be185d" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#d62728" stop-opacity="0.06"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Subtle Panel Separators -->
+  <line x1="316" y1="35" x2="316" y2="365" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4,4"/>
+  <line x1="652" y1="35" x2="652" y2="365" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4,4"/>
+
+  <!-- ==================== PANEL (a): Paraboloid & Knapp Cap ==================== -->
+  <text class="txt" x="160" y="24" font-size="14.5" font-weight="600" fill="#0f172a" text-anchor="middle">
+    (a) 弯曲抛物面 <tspan class="math">Σ</tspan><tspan class="math-up" dy="3" font-size="10">NLS</tspan><tspan dy="-3"> : </tspan><tspan class="math">τ</tspan><tspan class="math-up"> = −|</tspan><tspan class="math">ξ</tspan><tspan class="math-up">|²</tspan>
+  </text>
+
+  <!-- Paraboloid shaded dome silhouette -->
+  <path fill="url(#grad-parab)" stroke="none"
+    d="M74.1,261.9 C80,215 118,143.1 165,145 C212,143.1 250,215 255.9,264.3
+       L255.9,264.3 255.3,267.3 254,270.2 252,273.1 249.4,275.9 246.1,278.6 242.2,281.2 237.7,283.6 232.6,285.9 227.1,288.1 221,290 214.6,291.7 207.7,293.2 200.6,294.5 193.1,295.5 185.5,296.3 177.7,296.9 169.8,297.2 161.8,297.2 153.9,297 146.1,296.5 138.4,295.7 130.9,294.7 123.7,293.5 116.8,292 110.2,290.3 104.1,288.5 98.4,286.4 93.3,284.1 88.7,281.7 84.7,279.1 81.2,276.4 78.5,273.7 76.3,270.8 74.9,267.9 74.1,264.9 Z"/>
+
+  <!-- Paraboloid meridian ribs -->
+  <g fill="none" stroke="#3b82f6" stroke-opacity="0.45" stroke-width="1.2">
+    <polyline points="165,145 162.6,146.7 160.2,149.1 157.8,152 155.4,155.5 152.9,159.6 150.5,164.3 148.1,169.6 145.7,175.5 143.3,181.9 140.9,189 138.5,196.6 136.1,204.9 133.7,213.7 131.2,223.1 128.8,233.1 126.4,243.7 124,254.9 121.6,266.7 119.2,279.1 116.8,292"/>
+    <polyline points="165,145 167.1,146.8 169.3,149.2 171.4,152.2 173.5,155.7 175.7,159.9 177.8,164.7 180,170 182.1,175.9 184.2,182.5 186.4,189.6 188.5,197.3 190.6,205.6 192.8,214.5 194.9,223.9 197,234 199.2,244.7 201.3,255.9 203.4,267.8 205.6,280.2 207.7,293.2"/>
+    <polyline points="165,145 169.5,145.4 174.1,146.3 178.6,147.8 183.2,150 187.7,152.7 192.3,156 196.8,159.9 201.4,164.4 205.9,169.5 210.5,175.1 215,181.4 219.6,188.2 224.1,195.7 228.7,203.7 233.2,212.3 237.8,221.6 242.3,231.4 246.9,241.8 251.4,252.7 255.9,264.3"/>
+    <polyline stroke-dasharray="3,3" points="165,145 167.4,143.8 169.8,143.3 172.2,143.3 174.6,143.9 177.1,145.2 179.5,147 181.9,149.4 184.3,152.3 186.7,155.9 189.1,160.1 191.5,164.8 193.9,170.2 196.3,176.1 198.8,182.6 201.2,189.8 203.6,197.5 206,205.8 208.4,214.7 210.8,224.1 213.2,234.2"/>
+    <polyline stroke-dasharray="3,3" points="165,145 162.9,143.8 160.7,143.2 158.6,143.1 156.5,143.7 154.3,144.9 152.2,146.6 150,148.9 147.9,151.9 145.8,155.4 143.6,159.5 141.5,164.2 139.4,169.5 137.2,175.3 135.1,181.8 133,188.9 130.8,196.5 128.7,204.8 126.6,213.6 124.4,223 122.3,233"/>
+    <polyline points="165,145 160.5,145.2 155.9,146.1 151.4,147.5 146.8,149.5 142.3,152.1 137.7,155.3 133.2,159.1 128.6,163.4 124.1,168.4 119.5,173.9 115,180.1 110.4,186.8 105.9,194.1 101.3,202 96.8,210.6 92.2,219.6 87.7,229.3 83.1,239.6 78.6,250.5 74.1,261.9"/>
+  </g>
+
+  <!-- Paraboloid latitude rings -->
+  <polygon fill="none" stroke="#2563eb" stroke-opacity="0.45" stroke-width="1.3"
+    points="130.6,225.9 135.5,227 140.7,227.8 146,228.6 151.5,229.1 157.1,229.4 162.7,229.6 168.4,229.6 174,229.4 179.6,229 185.1,228.4 190.4,227.7 195.5,226.8 200.4,225.7 205,224.5 209.3,223.1 213.3,221.6 216.9,219.9 220.1,218.2 222.9,216.3 225.3,214.4 227.2,212.4 228.6,210.3 229.5,208.2 230,206.1 229.9,204 229.4,201.9 228.3,199.8 226.8,197.7 224.8,195.8 222.4,193.8 219.5,192 216.2,190.3 212.5,188.7 208.5,187.2 204.1,185.8 199.4,184.6 194.5,183.6 189.3,182.7 184,182 178.5,181.4 172.9,181.1 167.3,180.9 161.6,181 156,181.2 150.4,181.5 144.9,182.1 139.6,182.9 134.5,183.8 129.6,184.8 125,186.1 120.7,187.5 116.7,189 113.1,190.6 109.9,192.4 107.1,194.2 104.7,196.1 102.8,198.1 101.4,200.2 100.5,202.3 100,204.4 100.1,206.5 100.6,208.7 101.7,210.7 103.2,212.8 105.2,214.8 107.6,216.7 110.5,218.5 113.8,220.3 117.5,221.9 121.5,223.4 125.9,224.7"/>
+  <polygon fill="none" stroke="#1d4ed8" stroke-width="1.9"
+    points="116.8,292 123.7,293.5 130.9,294.7 138.4,295.7 146.1,296.5 153.9,297 161.8,297.2 169.8,297.2 177.7,296.9 185.5,296.3 193.1,295.5 200.6,294.5 207.7,293.2 214.6,291.7 221,290 227.1,288.1 232.6,285.9 237.7,283.6 242.2,281.2 246.1,278.6 249.4,275.9 252,273.1 254,270.2 255.3,267.3 255.9,264.3 255.9,261.3 255.1,258.4 253.7,255.5 251.5,252.6 248.8,249.8 245.3,247.1 241.3,244.6 236.7,242.1 231.6,239.9 225.9,237.8 219.8,235.9 213.2,234.2 206.3,232.7 199.1,231.5 191.6,230.5 183.9,229.8 176.1,229.3 168.2,229.1 160.2,229.1 152.3,229.4 144.5,229.9 136.9,230.7 129.4,231.7 122.3,233 115.4,234.5 109,236.3 102.9,238.2 97.4,240.3 92.3,242.6 87.8,245.1 83.9,247.6 80.6,250.4 78,253.2 76,256 74.7,259 74.1,261.9 74.1,264.9 74.9,267.9 76.3,270.8 78.5,273.7 81.2,276.4 84.7,279.1 88.7,281.7 93.3,284.1 98.4,286.4 104.1,288.5 110.2,290.3"/>
+
+  <!-- 3D Coordinate Axes in Panel (a) -->
+  <line x1="165" y1="145" x2="118.5" y2="172.9" stroke="#64748b" stroke-width="1.3" stroke-dasharray="3,2" marker-end="url(#arr-axis)"/>
+  <line x1="165" y1="145" x2="239.4" y2="162.4" stroke="#64748b" stroke-width="1.3" stroke-dasharray="3,2" marker-end="url(#arr-axis)"/>
+  <line x1="165" y1="145" x2="165" y2="66" stroke="#475569" stroke-width="1.5" marker-end="url(#arr-axis)"/>
+
+  <!-- Knapp Cap C_delta on paraboloid vertex -->
+  <path fill="rgba(245, 158, 11, 0.35)" stroke="#d97706" stroke-width="2.0"
+    d="M124.8,167.2 C138,147 152,145 165,145 C178,145 192,147 205.2,167.2
+       L205.3,168.7 205,170 204.4,171.3 203.5,172.6 202.4,173.8 200.9,175 199.2,176.2 197.2,177.3 194.9,178.3 192.5,179.2 189.8,180.1 186.9,180.8 183.9,181.5 180.7,182.1 177.5,182.5 174.1,182.9 170.6,183.1 167.1,183.2 163.6,183.3 160.1,183.2 156.6,182.9 153.2,182.6 149.9,182.2 146.7,181.6 143.6,181 140.7,180.3 138,179.5 135.5,178.6 133.2,177.7 131.2,176.6 129.4,175.5 127.9,174.3 126.7,173 125.7,171.8 125.1,170.5 124.8,169.2 Z"/>
+
+  <!-- Tangent Slab Box enclosing C_delta -->
+  <polygon fill="rgba(245, 158, 11, 0.09)" stroke="#b45309" stroke-width="1.3" stroke-dasharray="4,3"
+    points="152.2,147.4 109.5,173 177.8,189 220.5,163.4"/>
+  <polygon fill="rgba(251, 191, 36, 0.12)" stroke="#b45309" stroke-width="1.4"
+    points="152.2,124.2 109.5,149.8 177.8,165.8 220.5,140.2"/>
+  <line x1="152.2" y1="124.2" x2="152.2" y2="147.4" stroke="#b45309" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <line x1="109.5" y1="149.8" x2="109.5" y2="173" stroke="#b45309" stroke-width="1.4"/>
+  <line x1="177.8" y1="165.8" x2="177.8" y2="189" stroke="#b45309" stroke-width="1.4"/>
+  <line x1="220.5" y1="140.2" x2="220.5" y2="163.4" stroke="#b45309" stroke-width="1.4"/>
+
+  <!-- Diverging Outward Normal Vectors N(xi) -->
+  <g stroke="#d62728" stroke-width="1.8" marker-end="url(#arr-red)">
+    <line x1="165" y1="145" x2="165" y2="110"/>
+    <line x1="149.5" y1="166.5" x2="136.1" y2="144"/>
+    <line x1="180.5" y1="147.9" x2="195.5" y2="116"/>
+    <line x1="189.8" y1="163" x2="213" y2="142"/>
+    <line x1="140.2" y1="151.4" x2="117" y2="122"/>
+  </g>
+  <circle cx="165" cy="145" r="3" fill="#d62728"/>
+
+  <!-- Panel (a) Labels -->
+  <text class="math halo" x="165" y="61" font-size="13.5" fill="#334155" text-anchor="middle">τ</text>
+  <text class="math halo" x="104" y="185" font-size="13" fill="#475569" text-anchor="end">ξ<tspan class="math-up" dy="3" font-size="9.5">1</tspan></text>
+  <text class="math halo" x="246" y="167" font-size="13" fill="#475569" text-anchor="start">ξ<tspan class="math-up" dy="3" font-size="9.5">2</tspan></text>
+
+  <text class="txt halo" x="218" y="106" font-size="12" fill="#b91c1c" text-anchor="start" font-weight="600">
+    法向 <tspan class="math">N</tspan>(<tspan class="math">ξ</tspan>) 发散
+  </text>
+  <text class="math halo" x="218" y="122" font-size="12" fill="#b91c1c" text-anchor="start">
+    K <tspan class="math-up">≠ 0</tspan>
+  </text>
+  <text class="math halo" x="103" y="143" font-size="12" fill="#92400e" text-anchor="end">
+    Δξ <tspan class="math-up">~</tspan> δ
+  </text>
+  <text class="math halo" x="228" y="154" font-size="12" fill="#92400e" text-anchor="start">
+    Δτ <tspan class="math-up">~</tspan> δ²
+  </text>
+  <text class="txt halo" x="235" y="206" font-size="12" fill="#b45309" text-anchor="start" font-weight="600">
+    频率帽 <tspan class="math">𝒞</tspan><tspan class="math" dy="3" font-size="9.5">δ</tspan>
+  </text>
+  <line x1="201" y1="176" x2="232" y2="201" stroke="#b45309" stroke-width="1.1"/>
+
+
+  <!-- ==================== PANEL (b): Dual Spacetime Wavepacket Tubes ==================== -->
+  <text class="txt" x="485" y="24" font-size="14.5" font-weight="600" fill="#0f172a" text-anchor="middle">
+    (b) 物理时空波包管 <tspan class="math">𝒯</tspan><tspan class="math" dy="3" font-size="10">δ</tspan><tspan dy="-3"> 与色散离析</tspan>
+  </text>
+
+  <!-- Subtle t=0 horizontal spatial plane reference -->
+  <polygon fill="rgba(100, 116, 139, 0.05)" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,3"
+    points="405,193 495,213 565,177 475,157"/>
+
+  <!-- Time axis & spatial axes -->
+  <line x1="485" y1="185" x2="431.4" y2="217.1" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2" marker-end="url(#arr-axis)"/>
+  <line x1="485" y1="185" x2="570.8" y2="205.1" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2" marker-end="url(#arr-axis)"/>
+  <line x1="485" y1="290" x2="485" y2="66" stroke="#475569" stroke-width="1.5" marker-end="url(#arr-axis)"/>
+
+  <!-- Tube 3 (Emerald, bottom-left to top-right) -->
+  <polygon fill="rgba(5, 150, 105, 0.14)" stroke="none"
+    points="412.5,272 586.7,102.2 557.5,98 383.3,267.8"/>
+  <polygon fill="rgba(5, 150, 105, 0.18)" stroke="#059669" stroke-width="1.4"
+    points="389.6,274.9 395.3,275.7 401.4,275.6 407,274.7 411.1,273 413.3,270.9 413.1,268.6 410.6,266.5 406.2,265 400.5,264.2 394.4,264.2 388.8,265.2 384.6,266.8 382.5,269 382.6,271.2 385.2,273.3"/>
+  <line x1="412.5" y1="272" x2="586.7" y2="102.2" stroke="#059669" stroke-width="1.7"/>
+  <line x1="383.3" y1="267.8" x2="557.5" y2="98" stroke="#059669" stroke-width="1.7"/>
+  <line x1="397.9" y1="269.9" x2="572.1" y2="100.1" stroke="#059669" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arr-green)"/>
+  <polygon fill="rgba(5, 150, 105, 0.25)" stroke="#059669" stroke-width="1.5"
+    points="563.8,105 569.5,105.8 575.6,105.8 581.2,104.8 585.4,103.2 587.5,101 587.4,98.8 584.8,96.7 580.4,95.1 574.7,94.3 568.6,94.4 563,95.3 558.9,97 556.7,99.1 556.9,101.4 559.4,103.5"/>
+
+  <!-- Tube 2 (Royal Blue, top-left to bottom-right) -->
+  <polygon fill="rgba(37, 99, 235, 0.14)" stroke="none"
+    points="586.5,249.5 411.6,115.4 383.5,120.5 558.4,254.6"/>
+  <polygon fill="rgba(37, 99, 235, 0.18)" stroke="#2563eb" stroke-width="1.4"
+    points="564.2,257 569.9,257.8 576,257.8 581.5,256.8 585.7,255.2 587.9,253 587.7,250.8 585.2,248.7 580.7,247.1 575,246.3 568.9,246.4 563.4,247.3 559.2,249 557,251.1 557.2,253.4 559.7,255.5"/>
+  <line x1="586.5" y1="249.5" x2="411.6" y2="115.4" stroke="#2563eb" stroke-width="1.7"/>
+  <line x1="558.4" y1="254.6" x2="383.5" y2="120.5" stroke="#2563eb" stroke-width="1.7"/>
+  <line x1="572.4" y1="252.1" x2="397.6" y2="117.9" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arr-blue)"/>
+  <polygon fill="rgba(37, 99, 235, 0.25)" stroke="#2563eb" stroke-width="1.5"
+    points="389.3,122.9 395,123.7 401.1,123.6 406.6,122.7 410.8,121 413,118.9 412.8,116.6 410.3,114.5 405.8,113 400.1,112.2 394,112.2 388.5,113.2 384.3,114.8 382.1,117 382.3,119.2 384.8,121.3"/>
+
+  <!-- Tube 1 (Gold/Amber, central Knapp tube T_delta) -->
+  <polygon fill="rgba(245, 158, 11, 0.18)" stroke="none"
+    points="504.3,266 504.3,104 465.7,104 465.7,266"/>
+  <polygon fill="rgba(245, 158, 11, 0.22)" stroke="#d97706" stroke-width="1.6"
+    points="474.8,272.2 481.8,273.2 489.3,273.1 496.2,271.9 501.4,269.9 504.1,267.2 503.8,264.4 500.7,261.8 495.2,259.9 488.2,258.9 480.7,259 473.8,260.1 468.6,262.2 465.9,264.8 466.2,267.7 469.3,270.2"/>
+  <line x1="504.3" y1="266" x2="504.3" y2="104" stroke="#d97706" stroke-width="2.0"/>
+  <line x1="465.7" y1="266" x2="465.7" y2="104" stroke="#d97706" stroke-width="2.0"/>
+  <polygon fill="rgba(245, 158, 11, 0.34)" stroke="#d97706" stroke-width="1.8"
+    points="474.8,110.1 481.8,111.1 489.3,111 496.2,109.9 501.4,107.8 504.1,105.2 503.8,102.3 500.7,99.8 495.2,97.8 488.2,96.8 480.7,96.9 473.8,98.1 468.6,100.1 465.9,102.8 466.2,105.6 469.3,108.2"/>
+
+  <!-- Small transient intersection core highlight -->
+  <ellipse cx="485" cy="185" rx="22" ry="13" fill="rgba(214, 39, 40, 0.22)" stroke="#d62728" stroke-width="1.8" stroke-dasharray="3,2"/>
+
+  <!-- Dimension brackets on Tube 1 -->
+  <line x1="513" y1="104" x2="513" y2="266" stroke="#b45309" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <line x1="509" y1="104" x2="517" y2="104" stroke="#b45309" stroke-width="1.2"/>
+  <line x1="509" y1="266" x2="517" y2="266" stroke="#b45309" stroke-width="1.2"/>
+
+  <!-- Panel (b) Labels -->
+  <text class="math halo" x="485" y="59" font-size="13.5" fill="#334155" text-anchor="middle">t</text>
+  <text class="math halo" x="422" y="224" font-size="13" fill="#475569" text-anchor="end">x<tspan class="math-up" dy="3" font-size="9.5">1</tspan></text>
+  <text class="math halo" x="577" y="210" font-size="13" fill="#475569" text-anchor="start">x<tspan class="math-up" dy="3" font-size="9.5">2</tspan></text>
+
+  <text class="math halo" x="485" y="88" font-size="12" fill="#92400e" text-anchor="middle">
+    Δx <tspan class="math-up">~</tspan> δ<tspan class="math-up" dy="-4" font-size="9.5">−1</tspan>
+  </text>
+  <text class="math halo" x="520" y="160" font-size="12" fill="#92400e" text-anchor="start">
+    Δt <tspan class="math-up">~</tspan> δ<tspan class="math-up" dy="-4" font-size="9.5">−2</tspan>
+  </text>
+  <text class="txt halo" x="485" y="308" font-size="12" fill="#b91c1c" text-anchor="middle" font-weight="600">
+    仅在原点短暂横截相交
+  </text>
+  <line x1="485" y1="199" x2="485" y2="294" stroke="#d62728" stroke-width="1.1"/>
+
+  <text class="math halo" x="392" y="106" font-size="12" fill="#1d4ed8" text-anchor="middle">
+    v<tspan dy="3" font-size="9.5">g</tspan><tspan class="math-up" dy="-3"> = 2</tspan>ξ<tspan class="math-up" dy="-4" font-size="9">(2)</tspan>
+  </text>
+  <text class="math halo" x="580" y="88" font-size="12" fill="#065f46" text-anchor="middle">
+    v<tspan dy="3" font-size="9.5">g</tspan><tspan class="math-up" dy="-3"> = 2</tspan>ξ<tspan class="math-up" dy="-4" font-size="9">(3)</tspan>
+  </text>
+
+
+  <!-- ==================== PANEL (c): Relativistic Light Cone ==================== -->
+  <text class="txt" x="805" y="24" font-size="14.5" font-weight="600" fill="#0f172a" text-anchor="middle">
+    (c) 波动光锥 <tspan class="math">Σ</tspan><tspan class="math-up" dy="3" font-size="10">NLW</tspan><tspan dy="-3"> : </tspan><tspan class="math">τ</tspan><tspan class="math-up"> = |</tspan><tspan class="math">ξ</tspan><tspan class="math-up">|</tspan>
+  </text>
+
+  <!-- Cone shaded body -->
+  <path fill="url(#grad-cone)" stroke="none"
+    d="M805,285 L694.3,180.9
+       L694.4,184.5 695.3,188.1 697.1,191.6 699.7,195.1 703,198.5 707.2,201.8 712.1,204.9 717.7,207.8 724,210.6 730.9,213.1 738.3,215.4 746.3,217.5 754.6,219.3 763.4,220.8 772.6,222 782,222.9 791.5,223.5 801.1,223.8 810.8,223.7 820.4,223.4 829.9,222.7 839.2,221.8 848.3,220.5 857,218.9 865.3,217.1 873.2,215 880.5,212.7 887.3,210.1 893.5,207.3 898.9,204.3 903.7,201.1 907.7,197.8 910.9,194.4 913.3,190.9 914.9,187.4 915.7,183.8 Z"/>
+
+  <!-- Cone meridian generators -->
+  <g stroke="#be185d" stroke-opacity="0.45" stroke-width="1.2">
+    <line x1="805" y1="285" x2="746.3" y2="217.5"/>
+    <line x1="805" y1="285" x2="857" y2="218.9"/>
+    <line x1="805" y1="285" x2="915.7" y2="183.8" stroke-opacity="0.7" stroke-width="1.7"/>
+    <line x1="805" y1="285" x2="863.7" y2="147.1" stroke-dasharray="3,3"/>
+    <line x1="805" y1="285" x2="753" y2="145.7" stroke-dasharray="3,3"/>
+    <line x1="805" y1="285" x2="694.3" y2="180.9" stroke-opacity="0.7" stroke-width="1.7"/>
+  </g>
+
+  <!-- Cone rings -->
+  <polygon fill="none" stroke="#be185d" stroke-opacity="0.45" stroke-width="1.2"
+    points="767.8,242.2 773.1,243.3 778.7,244.3 784.5,245.1 790.4,245.6 796.4,246 802.6,246.2 808.7,246.2 814.8,246 820.8,245.5 826.7,244.9 832.4,244.1 838,243.1 843.2,242 848.2,240.6 852.9,239.1 857.2,237.5 861.1,235.7 864.5,233.8 867.5,231.9 870.1,229.8 872.1,227.6 873.7,225.4 874.7,223.1 875.2,220.8 875.1,218.5 874.5,216.3 873.4,214 871.8,211.8 869.6,209.6 867,207.6 863.9,205.6 860.3,203.7 856.3,202 852,200.4 847.2,198.9 842.2,197.6 836.9,196.5 831.3,195.5 825.5,194.8 819.6,194.2 813.6,193.8 807.4,193.6 801.3,193.7 795.2,193.9 789.2,194.3 783.3,194.9 777.6,195.7 772,196.7 766.8,197.9 761.8,199.2 757.1,200.7 752.8,202.3 748.9,204.1 745.5,206 742.5,208 739.9,210.1 737.9,212.2 736.3,214.4 735.3,216.7 734.8,219 734.9,221.3 735.5,223.6 736.6,225.8 738.2,228 740.4,230.2 743,232.3 746.1,234.2 749.7,236.1 753.7,237.8 758,239.5 762.8,240.9"/>
+  <polygon fill="none" stroke="#be185d" stroke-width="1.9"
+    points="782,222.9 791.5,223.5 801.1,223.8 810.8,223.7 820.4,223.4 829.9,222.7 839.2,221.8 848.3,220.5 857,218.9 865.3,217.1 873.2,215 880.5,212.7 887.3,210.1 893.5,207.3 898.9,204.3 903.7,201.1 907.7,197.8 910.9,194.4 913.3,190.9 914.9,187.4 915.7,183.8 915.6,180.1 914.7,176.5 912.9,173 910.3,169.5 907,166.1 902.8,162.8 897.9,159.7 892.3,156.8 886,154 879.1,151.5 871.7,149.2 863.7,147.1 855.3,145.3 846.5,143.8 837.4,142.6 828,141.7 818.5,141.1 808.9,140.8 799.2,140.9 789.6,141.2 780.1,141.9 770.8,142.8 761.7,144.1 753,145.7 744.7,147.5 736.8,149.6 729.5,152 722.7,154.5 716.5,157.3 711.1,160.3 706.3,163.5 702.3,166.8 699.1,170.2 696.7,173.7 695.1,177.2 694.3,180.9 694.4,184.5 695.3,188.1 697.1,191.6 699.7,195.1 703,198.5 707.2,201.8 712.1,204.9 717.7,207.8 724,210.6 730.9,213.1 738.3,215.4 746.3,217.5 754.6,219.3 763.4,220.8 772.6,222"/>
+
+  <!-- 3D Coordinate Axes in Panel (c) -->
+  <line x1="805" y1="285" x2="747.1" y2="319.7" stroke="#64748b" stroke-width="1.3" stroke-dasharray="3,2" marker-end="url(#arr-axis)"/>
+  <line x1="805" y1="285" x2="897.6" y2="306.7" stroke="#64748b" stroke-width="1.3" stroke-dasharray="3,2" marker-end="url(#arr-axis)"/>
+  <line x1="805" y1="285" x2="805" y2="115" stroke="#475569" stroke-width="1.5" marker-end="url(#arr-axis)"/>
+
+  <!-- Highlighted Elongated Cone Patch P_delta -->
+  <polygon fill="rgba(245, 158, 11, 0.44)" stroke="#d97706" stroke-width="2.0"
+    points="787.3,263.8 781.4,256.7 775.5,249.7 769.6,242.6 763.7,235.6 757.8,228.5 751.9,221.4 756.5,222.4 761.2,223.2 766.1,224 771,224.7 776.1,225.3 781.1,225.8 786.3,226.2 791.5,226.5 795.7,226.7 796.7,233.1 797.8,239.6 798.8,246.1 799.8,252.6 800.9,259.1 801.9,265.6 800.2,265.5 798.4,265.4 796.7,265.2 795,265.1 793.3,264.9 791.7,264.6 790.1,264.4 788.5,264.1"/>
+
+  <!-- Parallel Outward Normals along the radial generator -->
+  <g stroke="#2563eb" stroke-width="1.9" marker-end="url(#arr-blue)">
+    <line x1="792" y1="260.5" x2="784.4" y2="292.4"/>
+    <line x1="786.1" y1="249.4" x2="778.5" y2="281.3"/>
+    <line x1="780.1" y1="238.3" x2="772.6" y2="270.2"/>
+    <line x1="774.2" y1="227.2" x2="766.7" y2="259"/>
+  </g>
+  <circle cx="805" cy="285" r="3" fill="#be185d"/>
+
+  <!-- Panel (c) Labels -->
+  <text class="math halo" x="805" y="106" font-size="13.5" fill="#334155" text-anchor="middle">τ</text>
+  <text class="math halo" x="739" y="328" font-size="13" fill="#475569" text-anchor="end">ξ<tspan class="math-up" dy="3" font-size="9.5">1</tspan></text>
+  <text class="math halo" x="904" y="311" font-size="13" fill="#475569" text-anchor="start">ξ<tspan class="math-up" dy="3" font-size="9.5">2</tspan></text>
+
+  <text class="txt halo" x="688" y="255" font-size="12" fill="#1d4ed8" text-anchor="start" font-weight="600">
+    法向平行簇
+  </text>
+  <text class="math halo" x="688" y="271" font-size="12" fill="#1d4ed8" text-anchor="start">
+    κ<tspan class="math-up" dy="3" font-size="9.5">rad</tspan><tspan class="math-up" dy="-3"> = 0</tspan>
+  </text>
+
+  <text class="txt halo" x="875" y="264" font-size="12" fill="#9d174d" text-anchor="middle" font-weight="600">
+    角向 (<tspan class="math">n</tspan>−1) 维弯曲
+  </text>
+  <text class="math halo" x="777" y="244" font-size="12.5" fill="#92400e" text-anchor="middle" font-weight="600">
+    𝒫<tspan dy="3" font-size="9.5">δ</tspan>
+  </text>
+</svg>
+</body>
+</html>

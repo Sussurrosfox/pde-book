@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  svg {
+    display: block;
+    margin: auto;
+  }
+  .math {
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-style: italic;
+  }
+  .math-up {
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-style: normal;
+  }
+  .txt {
+    font-family: "PingFang SC", "Microsoft YaHei", "SimSun", sans-serif;
+  }
+</style>
+</head>
+<body>
+<svg width="940" height="465" viewBox="0 0 940 465" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arr-dark" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto">
+      <path d="M0,0.5 L6.5,3 L0,5.5 L1.8,3 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arr-red-f" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto">
+      <path d="M0,0.5 L6.5,3 L0,5.5 L1.8,3 z" fill="#d62728"/>
+    </marker>
+    <marker id="arr-red-b" markerWidth="7" markerHeight="7" refX="1.0" refY="3" orient="auto">
+      <path d="M6.5,0.5 L0,3 L6.5,5.5 L4.7,3 z" fill="#d62728"/>
+    </marker>
+    <marker id="arr-slate" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto">
+      <path d="M0,0.5 L6.5,3 L0,5.5 L1.8,3 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <text class="txt" x="24" y="30" font-size="15" font-weight="bold" fill="#1e293b">(a) 三维时空 <tspan class="math">L</tspan><tspan class="math" dy="-5" font-size="10.5">p</tspan><tspan class="math" dy="8" dx="-5" font-size="10.5">t</tspan><tspan class="math" dy="-3"> L</tspan><tspan class="math" dy="-5" font-size="10.5">q</tspan><tspan class="math" dy="8" dx="-5" font-size="10.5">x</tspan><tspan class="txt" dy="-3"> 标度罗盘相图</tspan></text>
+
+  <polygon points="75.0,395.0 281.1,395.0 75.0,181.7" fill="rgba(5,150,105,0.09)"/>
+  <polygon points="75.0,181.7 281.1,395.0 415.0,395.0 415.0,75.0 75.0,75.0" fill="rgba(214,39,40,0.07)"/>
+
+  <line x1="75" y1="309.7" x2="198.6" y2="309.7" stroke="#cbd5e1" stroke-width="1.0" stroke-dasharray="3,3"/>
+  <line x1="198.6" y1="395" x2="198.6" y2="309.7" stroke="#cbd5e1" stroke-width="1.0" stroke-dasharray="3,3"/>
+  <line x1="75" y1="267" x2="260.5" y2="267" stroke="#cbd5e1" stroke-width="1.0" stroke-dasharray="3,3"/>
+  <line x1="260.5" y1="395" x2="260.5" y2="267" stroke="#cbd5e1" stroke-width="1.0" stroke-dasharray="3,3"/>
+  <line x1="75" y1="181.7" x2="178" y2="181.7" stroke="#cbd5e1" stroke-width="1.0" stroke-dasharray="3,3"/>
+  <line x1="178" y1="395" x2="178" y2="181.7" stroke="#cbd5e1" stroke-width="1.0" stroke-dasharray="3,3"/>
+
+  <line x1="75" y1="395" x2="365" y2="195" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="5,4"/>
+
+  <line x1="75" y1="395" x2="435" y2="395" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr-dark)"/>
+  <line x1="75" y1="395" x2="75" y2="55" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr-dark)"/>
+
+  <text class="math-up" x="67" y="410" font-size="12" fill="#334155" text-anchor="end">0</text>
+  <line x1="178" y1="395" x2="178" y2="401" stroke="#1e293b" stroke-width="1.4"/>
+  <text class="math-up" x="174" y="415" font-size="11.5" fill="#334155" text-anchor="middle">1/6</text>
+  <line x1="198.6" y1="395" x2="198.6" y2="401" stroke="#1e293b" stroke-width="1.4"/>
+  <text class="math-up" x="202" y="415" font-size="11.5" fill="#334155" text-anchor="middle">1/5</text>
+  <line x1="260.5" y1="395" x2="260.5" y2="401" stroke="#1e293b" stroke-width="1.4"/>
+  <text class="math-up" x="257" y="415" font-size="11.5" fill="#334155" text-anchor="middle">3/10</text>
+  <line x1="281.1" y1="395" x2="281.1" y2="401" stroke="#1e293b" stroke-width="1.4"/>
+  <text class="math-up" x="286" y="415" font-size="11.5" fill="#059669" font-weight="bold" text-anchor="middle">1/3</text>
+  <line x1="384.1" y1="395" x2="384.1" y2="401" stroke="#1e293b" stroke-width="1.4"/>
+  <text class="math-up" x="384" y="415" font-size="11.5" fill="#d62728" font-weight="bold" text-anchor="middle">1/2</text>
+
+  <line x1="69" y1="309.7" x2="75" y2="309.7" stroke="#1e293b" stroke-width="1.4"/>
+  <text class="math-up" x="65" y="314" font-size="11.5" fill="#334155" text-anchor="end">1/5</text>
+  <line x1="69" y1="288.3" x2="75" y2="288.3" stroke="#1e293b" stroke-width="1.4"/>
+  <text class="math-up" x="65" y="292" font-size="11.5" fill="#334155" text-anchor="end">1/4</text>
+  <line x1="69" y1="267" x2="75" y2="267" stroke="#1e293b" stroke-width="1.4"/>
+  <text class="math-up" x="65" y="270" font-size="11.5" fill="#334155" text-anchor="end">3/10</text>
+  <line x1="69" y1="181.7" x2="75" y2="181.7" stroke="#1e293b" stroke-width="1.4"/>
+  <text class="math-up" x="65" y="186" font-size="11.5" fill="#d97706" font-weight="bold" text-anchor="end">1/2</text>
+
+  <text class="math" x="245" y="440" font-size="13.5" fill="#1e293b" text-anchor="middle">1/q <tspan class="txt" font-size="12">（空间可积性倒数）</tspan></text>
+  <text class="math" x="32" y="130" font-size="13.5" fill="#1e293b" text-anchor="middle" transform="rotate(-90 32 130)">1/p <tspan class="txt" font-size="12">（时间可积性倒数）</tspan></text>
+
+  <line x1="75" y1="181.7" x2="281.1" y2="395" stroke="#d97706" stroke-width="3.0"/>
+  <circle cx="75" cy="181.7" r="4.2" fill="#d97706" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="178" cy="288.3" r="4.0" fill="#d97706" stroke="#ffffff" stroke-width="1.2"/>
+  <polygon points="198.6,302.7 200.7,307.2 205.6,307.8 202.0,311.2 203.0,316.0 198.6,313.6 194.2,316.0 195.2,311.2 191.6,307.8 196.5,307.2" fill="#f59e0b" stroke="#92400e" stroke-width="1.0"/>
+  <polygon points="281.1,388 287.6,395 281.1,402 274.6,395" fill="#059669" stroke="#ffffff" stroke-width="1.2"/>
+
+  <line x1="178" y1="181.7" x2="384.1" y2="395" stroke="#d62728" stroke-width="3.0"/>
+  <circle cx="178" cy="181.7" r="4.2" fill="#d62728" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="260.5" cy="267" r="4.5" fill="#d62728" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="384.1" cy="395" r="4.5" fill="#d62728" stroke="#ffffff" stroke-width="1.2"/>
+
+  <line x1="164" y1="270" x2="229" y2="240" stroke="#d62728" stroke-width="2.2" marker-start="url(#arr-red-b)" marker-end="url(#arr-red-f)"/>
+
+  <!-- 2D Comparison Inset Box (lifted 8px internally so L^infty_t L^2_x sits inside border) -->
+  <rect x="274" y="46" width="168" height="154" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+  <text class="txt" x="358" y="64" font-size="12" font-weight="bold" fill="#1e293b" text-anchor="middle">二维 <tspan class="math">n = 2</tspan>（两线 100% 重合!）</text>
+  <line x1="300" y1="176" x2="420" y2="176" stroke="#475569" stroke-width="1.4" marker-end="url(#arr-slate)"/>
+  <line x1="300" y1="176" x2="300" y2="75" stroke="#475569" stroke-width="1.4" marker-end="url(#arr-slate)"/>
+  <line x1="300" y1="81" x2="404.5" y2="176" stroke="#059669" stroke-width="3.4" opacity="0.45"/>
+  <line x1="300" y1="81" x2="404.5" y2="176" stroke="#d97706" stroke-width="1.8" stroke-dasharray="5,3"/>
+  <circle cx="352.3" cy="128.5" r="3.6" fill="#059669"/>
+  <circle cx="404.5" cy="176" r="3.6" fill="#059669"/>
+  <text class="math" x="360" y="122" font-size="11.5" fill="#065f46">L<tspan class="math-up" dy="-4" font-size="8.5">4</tspan><tspan dy="7" dx="-4" font-size="8.5">t,x</tspan></text>
+  <text class="math" x="404" y="191" font-size="11" fill="#065f46" text-anchor="middle">L<tspan class="math-up" dy="-3" font-size="8">∞</tspan><tspan dy="6" dx="-4" font-size="8">t</tspan><tspan dy="-3">L</tspan><tspan class="math-up" dy="-3" font-size="8">2</tspan><tspan dy="6" dx="-3" font-size="8">x</tspan></text>
+  <text class="math" x="366" y="102" font-size="11" fill="#047857">2/p + 2/q = 1</text>
+
+  <line x1="478" y1="22" x2="478" y2="445" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="6,5"/>
+
+  <!-- Panel (b) -->
+  <text class="txt" x="498" y="30" font-size="15" font-weight="bold" fill="#1e293b">(b) CKN 抛物柱覆盖与被禁止的奇异曲线</text>
+
+  <polygon points="460.0,362.2 757.0,300.6 856.0,357.8 559.0,419.4" fill="rgba(226,232,240,0.45)" stroke="#64748b" stroke-width="1.4"/>
+  <line x1="658" y1="360" x2="658" y2="75" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr-dark)"/>
+
+  <path d="M 586.2,358.0 L 590.0,345.9 L 593.3,333.8 L 595.6,321.8 L 597.1,309.9 L 597.6,298.2 L 597.0,286.6 L 595.4,275.1 L 592.8,263.9 L 589.4,252.8 L 585.1,241.9 L 580.3,231.2 L 575.0,220.5 L 569.4,210.0 L 563.9,199.6 L 558.4,189.3 L 553.4,178.9 L 548.9,168.5 L 545.2,158.2 L 542.3,147.7" fill="none" stroke="#d62728" stroke-width="2.6" stroke-dasharray="6,4" opacity="0.82"/>
+  <g transform="translate(586.9, 246.3)">
+    <line x1="-18" y1="-18" x2="18" y2="18" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
+    <line x1="18" y1="-18" x2="-18" y2="18" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
+    <line x1="-18" y1="-18" x2="18" y2="18" stroke="#d62728" stroke-width="4.2" stroke-linecap="round"/>
+    <line x1="18" y1="-18" x2="-18" y2="18" stroke="#d62728" stroke-width="4.2" stroke-linecap="round"/>
+  </g>
+
+  <polygon points="666.3,161.8 765.8,149.6 765.8,176.5 666.3,188.7" fill="rgba(37,99,235,0.16)" stroke="none"/>
+  <path d="M 763.3,172.8 L 765.3,174.5 L 765.8,176.5 L 764.8,178.7 L 762.4,181.0 L 758.5,183.3 L 753.3,185.6 L 747.0,187.8 L 739.8,189.9 L 731.8,191.7 L 723.4,193.3 L 714.7,194.5 L 706.1,195.4 L 697.7,195.9 L 690.0,196.0 L 683.0,195.6 L 677.0,194.9 L 672.3,193.8 L 668.8,192.4 L 666.8,190.7 L 666.3,188.7 L 667.3,186.5 L 669.7,184.3 L 673.6,181.9 L 678.8,179.6 L 685.1,177.4 L 692.3,175.4 L 700.3,173.5 L 708.7,171.9 L 717.4,170.7 L 726.0,169.8 L 734.4,169.3 L 742.1,169.3 L 749.1,169.6 L 755.1,170.3 L 759.8,171.4 Z" fill="rgba(37,99,235,0.12)" stroke="#2563eb" stroke-width="1.3"/>
+  <line x1="666.3" y1="161.8" x2="666.3" y2="188.7" stroke="#2563eb" stroke-width="1.4"/>
+  <line x1="765.8" y1="149.6" x2="765.8" y2="176.5" stroke="#2563eb" stroke-width="1.4"/>
+  <path d="M 763.3,145.9 L 765.3,147.6 L 765.8,149.6 L 764.8,151.7 L 762.4,154.0 L 758.5,156.3 L 753.3,158.6 L 747.0,160.9 L 739.8,162.9 L 731.8,164.8 L 723.4,166.3 L 714.7,167.6 L 706.1,168.4 L 697.7,168.9 L 690.0,169.0 L 683.0,168.7 L 677.0,168.0 L 672.3,166.9 L 668.8,165.5 L 666.8,163.7 L 666.3,161.8 L 667.3,159.6 L 669.7,157.3 L 673.6,155.0 L 678.8,152.7 L 685.1,150.5 L 692.3,148.4 L 700.3,146.6 L 708.7,145.0 L 717.4,143.8 L 726.0,142.9 L 734.4,142.4 L 742.1,142.3 L 749.1,142.6 L 755.1,143.3 L 759.8,144.4 Z" fill="rgba(147,197,253,0.45)" stroke="#1d4ed8" stroke-width="1.6"/>
+  <circle cx="716.0" cy="155.7" r="3.2" fill="#d62728"/>
+
+  <polygon points="687.0,254.8 749.6,247.1 749.6,257.7 687.0,265.4" fill="rgba(37,99,235,0.16)" stroke="none"/>
+  <path d="M 748.0,255.4 L 749.3,256.5 L 749.6,257.7 L 749.0,259.1 L 747.4,260.5 L 745.0,262.0 L 741.7,263.4 L 737.8,264.8 L 733.2,266.1 L 728.2,267.3 L 722.9,268.3 L 717.4,269.0 L 712.0,269.6 L 706.8,269.9 L 701.9,270.0 L 697.5,269.8 L 693.8,269.3 L 690.8,268.6 L 688.6,267.7 L 687.3,266.6 L 687.0,265.4 L 687.6,264.0 L 689.2,262.6 L 691.6,261.1 L 694.9,259.7 L 698.8,258.3 L 703.4,257.0 L 708.4,255.8 L 713.7,254.9 L 719.2,254.1 L 724.6,253.5 L 729.8,253.2 L 734.7,253.2 L 739.1,253.4 L 742.8,253.8 L 745.8,254.5 Z" fill="rgba(37,99,235,0.12)" stroke="#2563eb" stroke-width="1.3"/>
+  <line x1="687.0" y1="254.8" x2="687.0" y2="265.4" stroke="#2563eb" stroke-width="1.4"/>
+  <line x1="749.6" y1="247.1" x2="749.6" y2="257.7" stroke="#2563eb" stroke-width="1.4"/>
+  <path d="M 748.0,244.8 L 749.3,245.8 L 749.6,247.1 L 749.0,248.4 L 747.4,249.9 L 745.0,251.3 L 741.7,252.8 L 737.8,254.2 L 733.2,255.5 L 728.2,256.6 L 722.9,257.6 L 717.4,258.4 L 712.0,259.0 L 706.8,259.3 L 701.9,259.3 L 697.5,259.1 L 693.8,258.7 L 690.8,258.0 L 688.6,257.1 L 687.3,256.0 L 687.0,254.8 L 687.6,253.4 L 689.2,252.0 L 691.6,250.5 L 694.9,249.0 L 698.8,247.7 L 703.4,246.4 L 708.4,245.2 L 713.7,244.2 L 719.2,243.4 L 724.6,242.9 L 729.8,242.6 L 734.7,242.5 L 739.1,242.7 L 742.8,243.2 L 745.8,243.9 Z" fill="rgba(147,197,253,0.45)" stroke="#1d4ed8" stroke-width="1.6"/>
+  <circle cx="718.3" cy="250.9" r="3.2" fill="#d62728"/>
+
+  <polygon points="739.8,283.1 779.6,278.2 779.6,282.6 739.8,287.4" fill="rgba(37,99,235,0.16)" stroke="none"/>
+  <path d="M 778.6,281.1 L 779.4,281.8 L 779.6,282.6 L 779.2,283.4 L 778.2,284.3 L 776.7,285.3 L 774.6,286.2 L 772.1,287.1 L 769.2,287.9 L 766.0,288.6 L 762.6,289.3 L 759.2,289.8 L 755.7,290.1 L 752.4,290.3 L 749.3,290.3 L 746.5,290.2 L 744.1,289.9 L 742.2,289.5 L 740.8,288.9 L 740.0,288.2 L 739.8,287.4 L 740.2,286.6 L 741.2,285.7 L 742.7,284.7 L 744.8,283.8 L 747.3,282.9 L 750.2,282.1 L 753.4,281.4 L 756.8,280.7 L 760.2,280.2 L 763.7,279.9 L 767.0,279.7 L 770.1,279.6 L 772.9,279.8 L 775.3,280.1 L 777.2,280.5 Z" fill="rgba(37,99,235,0.12)" stroke="#2563eb" stroke-width="1.3"/>
+  <line x1="739.8" y1="283.1" x2="739.8" y2="287.4" stroke="#2563eb" stroke-width="1.4"/>
+  <line x1="779.6" y1="278.2" x2="779.6" y2="282.6" stroke="#2563eb" stroke-width="1.4"/>
+  <path d="M 778.6,276.8 L 779.4,277.5 L 779.6,278.2 L 779.2,279.1 L 778.2,280.0 L 776.7,280.9 L 774.6,281.9 L 772.1,282.8 L 769.2,283.6 L 766.0,284.3 L 762.6,284.9 L 759.2,285.4 L 755.7,285.8 L 752.4,286.0 L 749.3,286.0 L 746.5,285.9 L 744.1,285.6 L 742.2,285.2 L 740.8,284.6 L 740.0,283.9 L 739.8,283.1 L 740.2,282.3 L 741.2,281.3 L 742.7,280.4 L 744.8,279.5 L 747.3,278.6 L 750.2,277.8 L 753.4,277.0 L 756.8,276.4 L 760.2,275.9 L 763.7,275.6 L 767.0,275.4 L 770.1,275.3 L 772.9,275.5 L 775.3,275.8 L 777.2,276.2 Z" fill="rgba(147,197,253,0.45)" stroke="#1d4ed8" stroke-width="1.6"/>
+  <circle cx="759.7" cy="280.7" r="3.2" fill="#d62728"/>
+
+
+  <text class="math" x="365" y="240" font-size="12" fill="#ffffff" stroke="#ffffff" stroke-width="4.0" stroke-linejoin="round" >1/p = 1/q</text>
+  <text class="math" x="365" y="240" font-size="12" fill="#64748b" >1/p = 1/q</text>
+  <text class="txt" x="218" y="214" font-size="12" fill="#ffffff" stroke="#ffffff" stroke-width="4.0" stroke-linejoin="round" font-weight="bold">超临界天堑: 缺失 1/2 阶导数</text>
+  <text class="txt" x="218" y="214" font-size="12" fill="#b91c1c" font-weight="bold">超临界天堑: 缺失 1/2 阶导数</text>
+  <text class="txt" x="218" y="230" font-size="11.5" fill="#ffffff" stroke="#ffffff" stroke-width="4.0" stroke-linejoin="round" >（缩放因子 <tspan class="math">λ</tspan><tspan class="math-up" dy="-4" font-size="9">−1/2</tspan><tspan dy="4">）</tspan></text>
+  <text class="txt" x="218" y="230" font-size="11.5" fill="#b91c1c" >（缩放因子 <tspan class="math">λ</tspan><tspan class="math-up" dy="-4" font-size="9">−1/2</tspan><tspan dy="4">）</tspan></text>
+  <text class="math" x="85" y="172" font-size="12.5" fill="#ffffff" stroke="#ffffff" stroke-width="4.0" stroke-linejoin="round" font-weight="bold">L<tspan class="math-up" dy="-4" font-size="9">2</tspan><tspan dy="7" dx="-4" font-size="9.5">t</tspan><tspan dy="-3"> L</tspan><tspan class="math-up" dy="-4" font-size="9">∞</tspan><tspan dy="7" dx="-5" font-size="9.5">x</tspan></text>
+  <text class="math" x="85" y="172" font-size="12.5" fill="#b45309" font-weight="bold">L<tspan class="math-up" dy="-4" font-size="9">2</tspan><tspan dy="7" dx="-4" font-size="9.5">t</tspan><tspan dy="-3"> L</tspan><tspan class="math-up" dy="-4" font-size="9">∞</tspan><tspan dy="7" dx="-5" font-size="9.5">x</tspan></text>
+  <text class="math" x="148" y="304" font-size="12" fill="#ffffff" stroke="#ffffff" stroke-width="4.0" stroke-linejoin="round" text-anchor="end">L<tspan class="math-up" dy="-4" font-size="8.5">4</tspan><tspan dy="7" dx="-4" font-size="9">t</tspan><tspan dy="-3"> L</tspan><tspan class="math-up" dy="-4" font-size="8.5">6</tspan><tspan dy="7" dx="-4" font-size="9">x</tspan></text>
+  <text class="math" x="148" y="304" font-size="12" fill="#b45309" text-anchor="end">L<tspan class="math-up" dy="-4" font-size="8.5">4</tspan><tspan dy="7" dx="-4" font-size="9">t</tspan><tspan dy="-3"> L</tspan><tspan class="math-up" dy="-4" font-size="8.5">6</tspan><tspan dy="7" dx="-4" font-size="9">x</tspan></text>
+  <text class="math" x="184" y="328" font-size="12.5" fill="#ffffff" stroke="#ffffff" stroke-width="4.0" stroke-linejoin="round" font-weight="bold" text-anchor="end">L<tspan class="math-up" dy="-4" font-size="9">5</tspan><tspan dy="7" dx="-4" font-size="9">t,x</tspan></text>
+  <text class="math" x="184" y="328" font-size="12.5" fill="#92400e" font-weight="bold" text-anchor="end">L<tspan class="math-up" dy="-4" font-size="9">5</tspan><tspan dy="7" dx="-4" font-size="9">t,x</tspan></text>
+  <text class="math" x="278" y="378" font-size="12.5" fill="#ffffff" stroke="#ffffff" stroke-width="4.0" stroke-linejoin="round" font-weight="bold" text-anchor="end">L<tspan class="math-up" dy="-4" font-size="9">∞</tspan><tspan dy="7" dx="-5" font-size="9">t</tspan><tspan dy="-3"> L</tspan><tspan class="math-up" dy="-4" font-size="9">3</tspan><tspan dy="7" dx="-4" font-size="9">x</tspan><tspan class="txt" dy="-3" font-size="10.5"> (ESS)</tspan></text>
+  <text class="math" x="278" y="378" font-size="12.5" fill="#059669" font-weight="bold" text-anchor="end">L<tspan class="math-up" dy="-4" font-size="9">∞</tspan><tspan dy="7" dx="-5" font-size="9">t</tspan><tspan dy="-3"> L</tspan><tspan class="math-up" dy="-4" font-size="9">3</tspan><tspan dy="7" dx="-4" font-size="9">x</tspan><tspan class="txt" dy="-3" font-size="10.5"> (ESS)</tspan></text>
+  <text class="math" x="176" y="170" font-size="12.5" fill="#ffffff" stroke="#ffffff" stroke-width="4.0" stroke-linejoin="round" font-weight="bold" text-anchor="middle">L<tspan class="math-up" dy="-4" font-size="9">2</tspan><tspan dy="7" dx="-4" font-size="9">t</tspan><tspan dy="-3"> L</tspan><tspan class="math-up" dy="-4" font-size="9">6</tspan><tspan dy="7" dx="-4" font-size="9">x</tspan></text>
+  <text class="math" x="176" y="170" font-size="12.5" fill="#b91c1c" font-weight="bold" text-anchor="middle">L<tspan class="math-up" dy="-4" font-size="9">2</tspan><tspan dy="7" dx="-4" font-size="9">t</tspan><tspan dy="-3"> L</tspan><tspan class="math-up" dy="-4" font-size="9">6</tspan><tspan dy="7" dx="-4" font-size="9">x</tspan></text>
+  <text class="math" x="272" y="272" font-size="12.5" fill="#ffffff" stroke="#ffffff" stroke-width="4.0" stroke-linejoin="round" font-weight="bold">L<tspan class="math-up" dy="-4" font-size="9">10/3</tspan><tspan dy="7" dx="-14" font-size="9">t,x</tspan></text>
+  <text class="math" x="272" y="272" font-size="12.5" fill="#b91c1c" font-weight="bold">L<tspan class="math-up" dy="-4" font-size="9">10/3</tspan><tspan dy="7" dx="-14" font-size="9">t,x</tspan></text>
+  <text class="math" x="394" y="382" font-size="12.5" fill="#ffffff" stroke="#ffffff" stroke-width="4.0" stroke-linejoin="round" font-weight="bold">L<tspan class="math-up" dy="-4" font-size="9">∞</tspan><tspan dy="7" dx="-5" font-size="9">t</tspan><tspan dy="-3"> L</tspan><tspan class="math-up" dy="-4" font-size="9">2</tspan><tspan dy="7" dx="-4" font-size="9">x</tspan></text>
+  <text class="math" x="394" y="382" font-size="12.5" fill="#b91c1c" font-weight="bold">L<tspan class="math-up" dy="-4" font-size="9">∞</tspan><tspan dy="7" dx="-5" font-size="9">t</tspan><tspan dy="-3"> L</tspan><tspan class="math-up" dy="-4" font-size="9">2</tspan><tspan dy="7" dx="-4" font-size="9">x</tspan></text>
+  <text class="txt" x="138" y="362" font-size="12" fill="#ffffff" stroke="#ffffff" stroke-width="4.0" stroke-linejoin="round" font-weight="bold" text-anchor="middle">次临界安全区</text>
+  <text class="txt" x="138" y="362" font-size="12" fill="#047857" font-weight="bold" text-anchor="middle">次临界安全区</text>
+  <text class="math" x="138" y="378" font-size="11" fill="#ffffff" stroke="#ffffff" stroke-width="4.0" stroke-linejoin="round" text-anchor="middle">(λ → 0 <tspan class="txt">归零</tspan>)</text>
+  <text class="math" x="138" y="378" font-size="11" fill="#047857" text-anchor="middle">(λ → 0 <tspan class="txt">归零</tspan>)</text>
+  <text class="txt" x="348" y="318" font-size="12" fill="#ffffff" stroke="#ffffff" stroke-width="4.0" stroke-linejoin="round" font-weight="bold" text-anchor="middle">超临界危险区</text>
+  <text class="txt" x="348" y="318" font-size="12" fill="#b91c1c" font-weight="bold" text-anchor="middle">超临界危险区</text>
+  <text class="math" x="348" y="335" font-size="11.5" fill="#ffffff" stroke="#ffffff" stroke-width="4.0" stroke-linejoin="round" text-anchor="middle">2/p + 3/q = 3/2</text>
+  <text class="math" x="348" y="335" font-size="11.5" fill="#b91c1c" text-anchor="middle">2/p + 3/q = 3/2</text>
+  <text class="math" x="815" y="382" font-size="13.5" fill="#ffffff" stroke="#ffffff" stroke-width="4.0" stroke-linejoin="round" >(x<tspan class="math-up" dy="3" font-size="9.5">1</tspan><tspan dy="-3">, x</tspan><tspan class="math-up" dy="3" font-size="9.5">2</tspan><tspan dy="-3">)</tspan></text>
+  <text class="math" x="815" y="382" font-size="13.5" fill="#475569" >(x<tspan class="math-up" dy="3" font-size="9.5">1</tspan><tspan dy="-3">, x</tspan><tspan class="math-up" dy="3" font-size="9.5">2</tspan><tspan dy="-3">)</tspan></text>
+  <text class="math" x="670" y="84" font-size="16" fill="#ffffff" stroke="#ffffff" stroke-width="4.0" stroke-linejoin="round" font-weight="bold">t</text>
+  <text class="math" x="670" y="84" font-size="16" fill="#1e293b" font-weight="bold">t</text>
+  <text class="math" x="522" y="138" font-size="13" fill="#ffffff" stroke="#ffffff" stroke-width="4.0" stroke-linejoin="round" >γ(t) = (x(t), t)</text>
+  <text class="math" x="522" y="138" font-size="13" fill="#b91c1c" >γ(t) = (x(t), t)</text>
+  <text class="txt" x="522" y="250" font-size="13" fill="#ffffff" stroke="#ffffff" stroke-width="4.0" stroke-linejoin="round" font-weight="bold" text-anchor="middle">禁止!</text>
+  <text class="txt" x="522" y="250" font-size="13" fill="#d62728" font-weight="bold" text-anchor="middle">禁止!</text>
+  <text class="math" x="522" y="268" font-size="12.5" fill="#ffffff" stroke="#ffffff" stroke-width="4.0" stroke-linejoin="round" text-anchor="middle">𝒫<tspan class="math-up" dy="-4" font-size="9.5">1</tspan><tspan dy="4">(γ) &gt; 0</tspan></text>
+  <text class="math" x="522" y="268" font-size="12.5" fill="#b91c1c" text-anchor="middle">𝒫<tspan class="math-up" dy="-4" font-size="9.5">1</tspan><tspan dy="4">(γ) &gt; 0</tspan></text>
+  <text class="math" x="795" y="112" font-size="12.5" fill="#ffffff" stroke="#ffffff" stroke-width="4.0" stroke-linejoin="round" font-weight="bold" text-anchor="middle">Q<tspan dy="3" font-size="9">r</tspan><tspan dy="-3">(x</tspan><tspan class="math-up" dy="3" font-size="9">0</tspan><tspan dy="-3">, t</tspan><tspan class="math-up" dy="3" font-size="9">0</tspan><tspan dy="-3">) = B</tspan><tspan dy="3" font-size="9">r</tspan><tspan dy="-3">(x</tspan><tspan class="math-up" dy="3" font-size="9">0</tspan><tspan dy="-3">) × (t</tspan><tspan class="math-up" dy="3" font-size="9">0</tspan><tspan dy="-3"> − r², t</tspan><tspan class="math-up" dy="3" font-size="9">0</tspan><tspan dy="-3">)</tspan></text>
+  <text class="math" x="795" y="112" font-size="12.5" fill="#1d4ed8" font-weight="bold" text-anchor="middle">Q<tspan dy="3" font-size="9">r</tspan><tspan dy="-3">(x</tspan><tspan class="math-up" dy="3" font-size="9">0</tspan><tspan dy="-3">, t</tspan><tspan class="math-up" dy="3" font-size="9">0</tspan><tspan dy="-3">) = B</tspan><tspan dy="3" font-size="9">r</tspan><tspan dy="-3">(x</tspan><tspan class="math-up" dy="3" font-size="9">0</tspan><tspan dy="-3">) × (t</tspan><tspan class="math-up" dy="3" font-size="9">0</tspan><tspan dy="-3"> − r², t</tspan><tspan class="math-up" dy="3" font-size="9">0</tspan><tspan dy="-3">)</tspan></text>
+  <text class="txt" x="785" y="160" font-size="11.5" fill="#ffffff" stroke="#ffffff" stroke-width="4.0" stroke-linejoin="round" >宽 <tspan class="math">2r</tspan>，高 <tspan class="math">r² ≪ r</tspan></text>
+  <text class="txt" x="785" y="160" font-size="11.5" fill="#1e40af" >宽 <tspan class="math">2r</tspan>，高 <tspan class="math">r² ≪ r</tspan></text>
+  <text class="math" x="775" y="218" font-size="12" fill="#ffffff" stroke="#ffffff" stroke-width="4.0" stroke-linejoin="round" >(1/r) ∬<tspan dy="4" font-size="8.5">Q</tspan><tspan dy="2" font-size="7">r</tspan><tspan dy="-6"> |∇u|² &lt; ε</tspan><tspan class="math-up" dy="3" font-size="8.5">CKN</tspan></text>
+  <text class="math" x="775" y="218" font-size="12" fill="#003324" >(1/r) ∬<tspan dy="4" font-size="8.5">Q</tspan><tspan dy="2" font-size="7">r</tspan><tspan dy="-6"> |∇u|² &lt; ε</tspan><tspan class="math-up" dy="3" font-size="8.5">CKN</tspan></text>
+  <text class="math" x="780" y="248" font-size="13.5" fill="#ffffff" stroke="#ffffff" stroke-width="4.0" stroke-linejoin="round" font-weight="bold">𝒫<tspan class="math-up" dy="-4" font-size="9.5">1</tspan><tspan dy="4">(𝒮) = 0</tspan></text>
+  <text class="math" x="780" y="248" font-size="13.5" fill="#d62728" font-weight="bold">𝒫<tspan class="math-up" dy="-4" font-size="9.5">1</tspan><tspan dy="4">(𝒮) = 0</tspan></text>
+  <text class="txt" x="780" y="266" font-size="11.5" fill="#ffffff" stroke="#ffffff" stroke-width="4.0" stroke-linejoin="round" >（分形 Cantor 尘埃）</text>
+  <text class="txt" x="780" y="266" font-size="11.5" fill="#b91c1c" >（分形 Cantor 尘埃）</text>
+
+</svg>
+</body>
+</html>

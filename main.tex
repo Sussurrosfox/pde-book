@@ -1,0 +1,212 @@
+% !TEX program = xelatex
+\documentclass[lang=cn,color=blue,mode=fancy,math=cm,chinesefont=ctexfont]{elegantbook}
+
+% ==================== 数学与排版扩展宏包 ====================
+\usepackage{mathtools}
+\usepackage{extarrows}
+\let\iint\relax\let\iiint\relax\let\iiiint\relax\let\idotsint\relax\let\oint\relax
+\usepackage{esint}
+\usepackage{fvextra}
+\usepackage{longtable,array}
+\usepackage[section]{placeins}
+
+% 代码高亮样式（Pygments 静态编译宏定义）
+\input{tex/pygments_style}
+
+% 插图检索路径
+\graphicspath{{./}{./img/}}
+
+% ==================== 全局版式与断行精调 ====================
+\renewcommand{\thepart}{第\zhnumber{\arabic{part}}卷}
+\setcounter{tocdepth}{2}
+\setlength{\cftsecnumwidth}{2.9em}
+\setlength{\cftsubsecnumwidth}{3.8em}
+\makeatletter
+\renewcommand{\@pnumwidth}{2.4em}
+\renewcommand{\@tocrmarg}{3.2em}
+\makeatother
+
+\allowdisplaybreaks[3]
+\emergencystretch=2.5em
+\tolerance=1500
+\hbadness=5000
+\vbadness=5000
+\hfuzz=2pt
+\vfuzz=2pt
+
+% 定理类 tcolorbox 计数器精确同步宏（确保与全书交叉引用编号 100% 吻合）
+\makeatletter
+\newcommand{\syncenvcnt}[2]{\setcounter{tcb@cnt@#1}{\numexpr#2-1\relax}}
+\makeatother
+
+% 超宽行间公式自适应防溢出宏（常规宽度公式保持 100% 原始字号，仅对超宽公式平滑微缩至版心宽度内）
+\newsavebox{\ebmathbox}
+\newcommand{\autoscalemath}[1]{%
+  \sbox{\ebmathbox}{$\displaystyle #1$}%
+  \ifdim\wd\ebmathbox>\linewidth
+    \resizebox{\linewidth}{!}{\usebox{\ebmathbox}}%
+  \else
+    \usebox{\ebmathbox}%
+  \fi
+}
+\newcommand{\autoscaletagmath}[1]{%
+  \sbox{\ebmathbox}{$\displaystyle #1$}%
+  \ifdim\wd\ebmathbox>\dimexpr\linewidth-4.2em\relax
+    \resizebox{\dimexpr\linewidth-4.2em\relax}{!}{\usebox{\ebmathbox}}%
+  \else
+    \usebox{\ebmathbox}%
+  \fi
+}
+
+% 优化证明环境（支持可选证明副标题，正文采用清晰正体衬线/宋体混排公式）
+\renewenvironment{proof}[1][]{%
+  \par\vspace{4pt}\noindent\textbf{\color{second}\proofname\ifblank{#1}{}{~#1}\;}%
+  \color{black!92}\normalfont\ignorespaces
+}{%
+  \par\vspace{4pt}\ignorespacesafterend
+}
+
+% ==================== 定制学术框体环境 ====================
+% 1. 章首名人箴言引语框
+\newtcolorbox{epigraphbox}{
+  enhanced,
+  breakable,
+  colback=structurecolor!4,
+  colframe=structurecolor!75,
+  boxrule=0pt,
+  leftrule=2.8pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=10pt,
+  right=10pt,
+  top=6pt,
+  bottom=6pt,
+  before skip=8pt,
+  after skip=10pt,
+  fontupper=\citshape
+}
+
+% 2. 物理洞察 / 几何透视 / 证明策略 / 延伸视野 专题框
+\newtcolorbox{insightbox}{
+  enhanced,
+  breakable,
+  colback=structurecolor!4,
+  colframe=structurecolor!80,
+  boxrule=0.45pt,
+  leftrule=3.0pt,
+  arc=2pt,
+  left=9pt,
+  right=9pt,
+  top=6pt,
+  bottom=6pt,
+  before skip=8pt,
+  after skip=8pt
+}
+
+% 3. 习题思路提示框
+\newtcolorbox{hintbox}{
+  enhanced,
+  breakable,
+  colback=main!4,
+  colframe=main!75,
+  boxrule=0pt,
+  leftrule=2.6pt,
+  arc=0pt,
+  outer arc=0pt,
+  left=8pt,
+  right=8pt,
+  top=5pt,
+  bottom=5pt,
+  before skip=4pt,
+  after skip=8pt,
+  fontupper=\small
+}
+
+% 4. 计算实验室代码框（支持跨页断行与中文注释）
+\newtcolorbox{codebox}{
+  enhanced,
+  breakable,
+  colback=gray!4,
+  colframe=structurecolor!45,
+  boxrule=0.45pt,
+  arc=2pt,
+  left=6pt,
+  right=6pt,
+  top=4pt,
+  bottom=4pt,
+  before skip=6pt,
+  after skip=8pt
+}
+
+% ==================== 书籍封面元数据 ====================
+\title{流形、场与演化}
+\subtitle{偏微分方程的物理图景、几何结构与计算实验}
+\author{Gemini 数学物理与科学计算编写组}
+\institute{现代偏微分方程几何与计算实验室}
+\date{2026 年 12 月}
+\version{第一版（全八卷·三十二章完整珍藏版）}
+\bioinfo{核心特色}{物理原型驱动 $\cdot$ 微分/度量几何贯通 $\cdot$ 可复现计算实验}
+\extrainfo{每一个方程都从真实的物理系统生长出来，每一个定理都翻译为清晰的几何图像，每一类演化都用高精度代码算出来、画出来。}
+\cover{img/cover_banner.pdf}
+
+\begin{document}
+
+% ==================== 封面、前言、符号表与总目录 ====================
+\maketitle
+\frontmatter
+\hypersetup{pageanchor=true}
+\input{tex/preface}
+\tableofcontents
+
+% ==================== 正文八卷三十二章 ====================
+\mainmatter
+
+\part{物理本源、外微分与一阶方程的接触几何}
+\input{tex/chap_1}
+\input{tex/chap_2}
+\input{tex/chap_3}
+\input{tex/chap_4}
+
+\part{四大经典线性原型——随机游走、势场、波锥与谱几何}
+\input{tex/chap_5}
+\input{tex/chap_6}
+\input{tex/chap_7}
+\input{tex/chap_8}
+\input{tex/chap_9}
+
+\part{现代偏微分方程的分析引擎——分布、Sobolev 空间与多尺度几何}
+\input{tex/chap_10}
+\input{tex/chap_11}
+\input{tex/chap_12}
+\input{tex/chap_13}
+
+\part{非线性波、激波物理与粘性解几何}
+\input{tex/chap_14}
+\input{tex/chap_15}
+\input{tex/chap_16}
+\input{tex/chap_17}
+
+\part{流体、斑图生成与自由边界——自然界的宏观形态发生学}
+\input{tex/chap_18}
+\input{tex/chap_19}
+\input{tex/chap_20}
+\input{tex/chap_21}
+
+\part{几何偏微分方程与几何流——用热流雕刻空间与拓扑}
+\input{tex/chap_22}
+\input{tex/chap_23}
+\input{tex/chap_24}
+\input{tex/chap_25}
+
+\part{多尺度现代前沿——微局部、最优传输、动理学与随机场}
+\input{tex/chap_26}
+\input{tex/chap_27}
+\input{tex/chap_28}
+\input{tex/chap_29}
+
+\part{保结构计算几何与 AI 驱动的偏微分方程新纪元}
+\input{tex/chap_30}
+\input{tex/chap_31}
+\input{tex/chap_32}
+
+\end{document}

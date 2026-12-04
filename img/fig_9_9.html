@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  svg {
+    display: block;
+    margin: auto;
+  }
+  .math {
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-style: italic;
+  }
+  .math-up {
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-style: normal;
+  }
+  .txt {
+    font-family: "PingFang SC", "Microsoft YaHei", "SimSun", sans-serif;
+  }
+  .halo {
+    paint-order: stroke;
+    stroke: #ffffff;
+    stroke-width: 3.8px;
+    stroke-linejoin: round;
+  }
+</style>
+</head>
+<body>
+<svg width="960" height="620" viewBox="0 0 960 620" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arr-purple" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+      <path d="M0,0.5 L6,3 L0,5.5 L1.5,3 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arr-amber" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+      <path d="M0,0.5 L6,3 L0,5.5 L1.5,3 z" fill="#d97706"/>
+    </marker>
+  </defs>
+
+  <!-- ================= UPPER TIER (a1)-(a2) ================= -->
+  <text class="txt" x="237" y="28" font-size="15" font-weight="600" fill="#1e293b" text-anchor="middle">(a1) 双折翼鼓 <tspan class="math">Ω</tspan><tspan class="math-up" dy="3" font-size="10.5">1</tspan><tspan class="math" dy="-3"> （|Ω</tspan><tspan class="math-up" dy="3" font-size="10.5">1</tspan><tspan class="math" dy="-3">| = 3.5, |∂Ω</tspan><tspan class="math-up" dy="3" font-size="10.5">1</tspan><tspan class="math" dy="-3">| = 6+3√2）</tspan></text>
+  <text class="txt" x="707" y="28" font-size="15" font-weight="600" fill="#1e293b" text-anchor="middle">(a2) 十字风车鼓 <tspan class="math">Ω</tspan><tspan class="math-up" dy="3" font-size="10.5">2</tspan><tspan class="math" dy="-3"> （|Ω</tspan><tspan class="math-up" dy="3" font-size="10.5">2</tspan><tspan class="math" dy="-3">| = 3.5, |∂Ω</tspan><tspan class="math-up" dy="3" font-size="10.5">2</tspan><tspan class="math" dy="-3">| = 6+3√2）</tspan></text>
+
+  <line x1="120.0" y1="78.0" x2="120.0" y2="312.0" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="120.0" y1="312.0" x2="354.0" y2="312.0" stroke="#e2e8f0" stroke-width="1"/>
+<text class="math-up" x="120.0" y="328.0" font-size="11.5" fill="#64748b" text-anchor="middle">0</text>
+<text class="math-up" x="110.0" y="316.0" font-size="11.5" fill="#64748b" text-anchor="end">0</text>
+<line x1="198.0" y1="78.0" x2="198.0" y2="312.0" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="120.0" y1="234.0" x2="354.0" y2="234.0" stroke="#e2e8f0" stroke-width="1"/>
+<text class="math-up" x="198.0" y="328.0" font-size="11.5" fill="#64748b" text-anchor="middle">1</text>
+<text class="math-up" x="110.0" y="238.0" font-size="11.5" fill="#64748b" text-anchor="end">1</text>
+<line x1="276.0" y1="78.0" x2="276.0" y2="312.0" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="120.0" y1="156.0" x2="354.0" y2="156.0" stroke="#e2e8f0" stroke-width="1"/>
+<text class="math-up" x="276.0" y="328.0" font-size="11.5" fill="#64748b" text-anchor="middle">2</text>
+<text class="math-up" x="110.0" y="160.0" font-size="11.5" fill="#64748b" text-anchor="end">2</text>
+<line x1="354.0" y1="78.0" x2="354.0" y2="312.0" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="120.0" y1="78.0" x2="354.0" y2="78.0" stroke="#e2e8f0" stroke-width="1"/>
+<text class="math-up" x="354.0" y="328.0" font-size="11.5" fill="#64748b" text-anchor="middle">3</text>
+<text class="math-up" x="110.0" y="82.0" font-size="11.5" fill="#64748b" text-anchor="end">3</text>
+<polygon points="120.0,312.0 120.0,234.0 276.0,78.0 276.0,156.0 354.0,156.0 276.0,234.0 198.0,234.0 198.0,312.0" fill="rgba(241,245,249,0.72)" stroke="none"/>
+<line x1="120.0" y1="234.0" x2="198.0" y2="312.0" stroke="#d62728" stroke-width="2.0" stroke-dasharray="5,3.5" opacity="0.85"/>
+<line x1="120.0" y1="234.0" x2="198.0" y2="234.0" stroke="#059669" stroke-width="2.0" stroke-dasharray="5,3.5" opacity="0.85"/>
+<line x1="198.0" y1="234.0" x2="198.0" y2="156.0" stroke="#2563eb" stroke-width="2.0" stroke-dasharray="5,3.5" opacity="0.85"/>
+<line x1="198.0" y1="156.0" x2="276.0" y2="234.0" stroke="#d62728" stroke-width="2.0" stroke-dasharray="5,3.5" opacity="0.85"/>
+<line x1="198.0" y1="156.0" x2="276.0" y2="156.0" stroke="#2563eb" stroke-width="2.0" stroke-dasharray="5,3.5" opacity="0.85"/>
+<line x1="276.0" y1="234.0" x2="276.0" y2="156.0" stroke="#059669" stroke-width="2.0" stroke-dasharray="5,3.5" opacity="0.85"/>
+<polygon points="120.0,312.0 120.0,234.0 276.0,78.0 276.0,156.0 354.0,156.0 276.0,234.0 198.0,234.0 198.0,312.0" fill="none" stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M 212.0,234.0 A 14.0,14.0 0 1 0 198.0,248.0" fill="none" stroke="#d97706" stroke-width="1.7"/>
+<path d="M 276.0,142.0 A 14.0,14.0 0 1 0 290.0,156.0" fill="none" stroke="#d97706" stroke-width="1.7"/>
+<line x1="120.0" y1="312.0" x2="276.0" y2="78.0" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="4,3" opacity="0.78"/>
+<circle cx="120.0" cy="312.0" r="3.2" fill="#7c3aed"/>
+<circle cx="276.0" cy="78.0" r="3.2" fill="#7c3aed"/>
+<text class="math halo" x="176.2" y="103.0" font-size="11.5" font-weight="600" fill="#7c3aed" text-anchor="middle">diam(Ω₁) = √13</text>
+<line x1="146.0" y1="286.0" x2="172.0" y2="260.0" stroke="#d62728" stroke-width="2.2"/>
+<line x1="172.0" y1="260.0" x2="172.0" y2="208.0" stroke="#059669" stroke-width="2.2"/>
+<line x1="172.0" y1="208.0" x2="224.0" y2="208.0" stroke="#2563eb" stroke-width="2.2"/>
+<line x1="224.0" y1="208.0" x2="250.0" y2="182.0" stroke="#d62728" stroke-width="2.2"/>
+<line x1="250.0" y1="182.0" x2="250.0" y2="130.0" stroke="#2563eb" stroke-width="2.2"/>
+<line x1="250.0" y1="182.0" x2="302.0" y2="182.0" stroke="#059669" stroke-width="2.2"/>
+<circle cx="146.0" cy="286.0" r="11.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+<text class="math" x="146.0" y="290.0" font-size="11.5" font-weight="600" fill="#0f172a" text-anchor="middle">T<tspan class="math-up" dy="2.5" font-size="8.5">1</tspan></text>
+<circle cx="172.0" cy="260.0" r="11.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+<text class="math" x="172.0" y="264.0" font-size="11.5" font-weight="600" fill="#0f172a" text-anchor="middle">T<tspan class="math-up" dy="2.5" font-size="8.5">2</tspan></text>
+<circle cx="172.0" cy="208.0" r="11.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+<text class="math" x="172.0" y="212.0" font-size="11.5" font-weight="600" fill="#0f172a" text-anchor="middle">T<tspan class="math-up" dy="2.5" font-size="8.5">3</tspan></text>
+<circle cx="224.0" cy="208.0" r="11.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+<text class="math" x="224.0" y="212.0" font-size="11.5" font-weight="600" fill="#0f172a" text-anchor="middle">T<tspan class="math-up" dy="2.5" font-size="8.5">4</tspan></text>
+<circle cx="250.0" cy="182.0" r="11.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+<text class="math" x="250.0" y="186.0" font-size="11.5" font-weight="600" fill="#0f172a" text-anchor="middle">T<tspan class="math-up" dy="2.5" font-size="8.5">5</tspan></text>
+<circle cx="250.0" cy="130.0" r="11.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+<text class="math" x="250.0" y="134.0" font-size="11.5" font-weight="600" fill="#0f172a" text-anchor="middle">T<tspan class="math-up" dy="2.5" font-size="8.5">6</tspan></text>
+<circle cx="302.0" cy="182.0" r="11.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+<text class="math" x="302.0" y="186.0" font-size="11.5" font-weight="600" fill="#0f172a" text-anchor="middle">T<tspan class="math-up" dy="2.5" font-size="8.5">7</tspan></text>
+
+  <line x1="590.0" y1="78.0" x2="590.0" y2="312.0" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="590.0" y1="312.0" x2="824.0" y2="312.0" stroke="#e2e8f0" stroke-width="1"/>
+<text class="math-up" x="590.0" y="328.0" font-size="11.5" fill="#64748b" text-anchor="middle">0</text>
+<text class="math-up" x="580.0" y="316.0" font-size="11.5" fill="#64748b" text-anchor="end">0</text>
+<line x1="668.0" y1="78.0" x2="668.0" y2="312.0" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="590.0" y1="234.0" x2="824.0" y2="234.0" stroke="#e2e8f0" stroke-width="1"/>
+<text class="math-up" x="668.0" y="328.0" font-size="11.5" fill="#64748b" text-anchor="middle">1</text>
+<text class="math-up" x="580.0" y="238.0" font-size="11.5" fill="#64748b" text-anchor="end">1</text>
+<line x1="746.0" y1="78.0" x2="746.0" y2="312.0" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="590.0" y1="156.0" x2="824.0" y2="156.0" stroke="#e2e8f0" stroke-width="1"/>
+<text class="math-up" x="746.0" y="328.0" font-size="11.5" fill="#64748b" text-anchor="middle">2</text>
+<text class="math-up" x="580.0" y="160.0" font-size="11.5" fill="#64748b" text-anchor="end">2</text>
+<line x1="824.0" y1="78.0" x2="824.0" y2="312.0" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="590.0" y1="78.0" x2="824.0" y2="78.0" stroke="#e2e8f0" stroke-width="1"/>
+<text class="math-up" x="824.0" y="328.0" font-size="11.5" fill="#64748b" text-anchor="middle">3</text>
+<text class="math-up" x="580.0" y="82.0" font-size="11.5" fill="#64748b" text-anchor="end">3</text>
+<polygon points="668.0,312.0 590.0,234.0 590.0,156.0 746.0,156.0 746.0,78.0 824.0,156.0 746.0,234.0 668.0,234.0" fill="rgba(241,245,249,0.72)" stroke="none"/>
+<line x1="590.0" y1="234.0" x2="668.0" y2="156.0" stroke="#d62728" stroke-width="2.0" stroke-dasharray="5,3.5" opacity="0.85"/>
+<line x1="590.0" y1="234.0" x2="668.0" y2="234.0" stroke="#059669" stroke-width="2.0" stroke-dasharray="5,3.5" opacity="0.85"/>
+<line x1="668.0" y1="234.0" x2="668.0" y2="156.0" stroke="#2563eb" stroke-width="2.0" stroke-dasharray="5,3.5" opacity="0.85"/>
+<line x1="668.0" y1="156.0" x2="746.0" y2="234.0" stroke="#d62728" stroke-width="2.0" stroke-dasharray="5,3.5" opacity="0.85"/>
+<line x1="746.0" y1="234.0" x2="746.0" y2="156.0" stroke="#059669" stroke-width="2.0" stroke-dasharray="5,3.5" opacity="0.85"/>
+<line x1="746.0" y1="156.0" x2="824.0" y2="156.0" stroke="#2563eb" stroke-width="2.0" stroke-dasharray="5,3.5" opacity="0.85"/>
+<polygon points="668.0,312.0 590.0,234.0 590.0,156.0 746.0,156.0 746.0,78.0 824.0,156.0 746.0,234.0 668.0,234.0" fill="none" stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M 682.0,234.0 A 14.0,14.0 0 1 0 668.0,248.0" fill="none" stroke="#d97706" stroke-width="1.7"/>
+<path d="M 732.0,156.0 A 14.0,14.0 0 1 0 746.0,142.0" fill="none" stroke="#d97706" stroke-width="1.7"/>
+<line x1="668.0" y1="312.0" x2="746.0" y2="78.0" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="4,3" opacity="0.78"/>
+<circle cx="668.0" cy="312.0" r="3.2" fill="#7c3aed"/>
+<circle cx="746.0" cy="78.0" r="3.2" fill="#7c3aed"/>
+<text class="math halo" x="646.2" y="103.0" font-size="11.5" font-weight="600" fill="#7c3aed" text-anchor="middle">diam(Ω₂) = √10</text>
+<line x1="616.0" y1="182.0" x2="642.0" y2="208.0" stroke="#d62728" stroke-width="2.2"/>
+<line x1="642.0" y1="260.0" x2="642.0" y2="208.0" stroke="#059669" stroke-width="2.2"/>
+<line x1="642.0" y1="208.0" x2="694.0" y2="208.0" stroke="#2563eb" stroke-width="2.2"/>
+<line x1="694.0" y1="208.0" x2="720.0" y2="182.0" stroke="#d62728" stroke-width="2.2"/>
+<line x1="720.0" y1="182.0" x2="772.0" y2="182.0" stroke="#059669" stroke-width="2.2"/>
+<line x1="772.0" y1="182.0" x2="772.0" y2="130.0" stroke="#2563eb" stroke-width="2.2"/>
+<circle cx="616.0" cy="182.0" r="11.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+<text class="math" x="616.0" y="186.0" font-size="11.5" font-weight="600" fill="#0f172a" text-anchor="middle">S<tspan class="math-up" dy="2.5" font-size="8.5">1</tspan></text>
+<circle cx="642.0" cy="260.0" r="11.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+<text class="math" x="642.0" y="264.0" font-size="11.5" font-weight="600" fill="#0f172a" text-anchor="middle">S<tspan class="math-up" dy="2.5" font-size="8.5">2</tspan></text>
+<circle cx="642.0" cy="208.0" r="11.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+<text class="math" x="642.0" y="212.0" font-size="11.5" font-weight="600" fill="#0f172a" text-anchor="middle">S<tspan class="math-up" dy="2.5" font-size="8.5">3</tspan></text>
+<circle cx="694.0" cy="208.0" r="11.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+<text class="math" x="694.0" y="212.0" font-size="11.5" font-weight="600" fill="#0f172a" text-anchor="middle">S<tspan class="math-up" dy="2.5" font-size="8.5">4</tspan></text>
+<circle cx="720.0" cy="182.0" r="11.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+<text class="math" x="720.0" y="186.0" font-size="11.5" font-weight="600" fill="#0f172a" text-anchor="middle">S<tspan class="math-up" dy="2.5" font-size="8.5">5</tspan></text>
+<circle cx="772.0" cy="182.0" r="11.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+<text class="math" x="772.0" y="186.0" font-size="11.5" font-weight="600" fill="#0f172a" text-anchor="middle">S<tspan class="math-up" dy="2.5" font-size="8.5">6</tspan></text>
+<circle cx="772.0" cy="130.0" r="11.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+<text class="math" x="772.0" y="134.0" font-size="11.5" font-weight="600" fill="#0f172a" text-anchor="middle">S<tspan class="math-up" dy="2.5" font-size="8.5">7</tspan></text>
+
+
+  <!-- Leader lines from diameter label to diameter segment -->
+  <line x1="176.2" y1="113.9" x2="227.6" y2="150.5" stroke="#7c3aed" stroke-width="1.1" stroke-dasharray="2,2" marker-end="url(#arr-purple)"/>
+  <line x1="646.2" y1="113.9" x2="718.7" y2="159.9" stroke="#7c3aed" stroke-width="1.1" stroke-dasharray="2,2" marker-end="url(#arr-purple)"/>
+
+  <!-- 270° Concave Corner Annotation pointing cleanly to (1,1) arc -->
+  <text class="math-up halo" x="271.2" y="267.8" font-size="11.5" fill="#b45309">270° 凹角</text>
+  <line x1="267.2" y1="263.8" x2="206.0" y2="246.0" stroke="#d97706" stroke-width="1.1" marker-end="url(#arr-amber)"/>
+
+  <!-- Edge Legend Strip -->
+  <line x1="255" y1="352" x2="285" y2="352" stroke="#d62728" stroke-width="2.4" stroke-dasharray="5,3"/>
+  <text class="txt" x="292" y="356" font-size="12.5" fill="#d62728">斜边 <tspan class="math">a</tspan></text>
+
+  <line x1="390" y1="352" x2="420" y2="352" stroke="#2563eb" stroke-width="2.4" stroke-dasharray="5,3"/>
+  <text class="txt" x="427" y="356" font-size="12.5" fill="#2563eb">直角边 <tspan class="math">b</tspan></text>
+
+  <line x1="535" y1="352" x2="565" y2="352" stroke="#059669" stroke-width="2.4" stroke-dasharray="5,3"/>
+  <text class="txt" x="572" y="356" font-size="12.5" fill="#059669">直角边 <tspan class="math">c</tspan></text>
+
+  <circle cx="676" cy="352" r="5" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+  <text class="txt" x="688" y="356" font-size="12.5" fill="#1e293b">展开对偶树</text>
+
+  <!-- Divider -->
+  <line x1="35" y1="372" x2="925" y2="372" stroke="#cbd5e1" stroke-width="1.3"/>
+
+  <!-- ================= LOWER TIER (b) ================= -->
+  <text class="txt" x="480" y="396" font-size="15" font-weight="600" fill="#1e293b" text-anchor="middle">(b) Chapman 三片移植法则：<tspan class="math">v</tspan><tspan class="math-up" dy="3" font-size="10.5">1</tspan><tspan class="math" dy="-3"> = u</tspan><tspan class="math-up" dy="3" font-size="10.5">2</tspan><tspan class="math" dy="-3"> − u</tspan><tspan class="math-up" dy="3" font-size="10.5">3</tspan><tspan class="math" dy="-3"> + u</tspan><tspan class="math-up" dy="3" font-size="10.5">4</tspan><tspan class="math" dy="-3"> 与 v</tspan><tspan class="math-up" dy="3" font-size="10.5">3</tspan><tspan class="math" dy="-3"> = u</tspan><tspan class="math-up" dy="3" font-size="10.5">1</tspan><tspan class="math" dy="-3"> + u</tspan><tspan class="math-up" dy="3" font-size="10.5">3</tspan><tspan class="math" dy="-3"> + u</tspan><tspan class="math-up" dy="3" font-size="10.5">5</tspan></text>
+
+  <!-- Vertical divider in lower tier -->
+  <line x1="406" y1="414" x2="406" y2="600" stroke="#e2e8f0" stroke-width="1.4"/>
+
+  <!-- (b1) Left: Outer boundary cancellation on S1 -->
+  <text class="txt" x="215" y="424" font-size="13" font-weight="600" fill="#334155" text-anchor="middle">外边界自动归零（瓷砖 <tspan class="math">S</tspan><tspan class="math-up" dy="3" font-size="9.5">1</tspan><tspan dy="-3">）</tspan></text>
+
+  <polygon points="62,452 62,554 164,452" fill="rgba(37,99,235,0.06)" stroke="none"/>
+  <line x1="62" y1="452" x2="164" y2="452" stroke="#2563eb" stroke-width="2.6"/>
+  <line x1="62" y1="452" x2="62" y2="554" stroke="#059669" stroke-width="2.6"/>
+  <line x1="62" y1="554" x2="164" y2="452" stroke="#d62728" stroke-width="2.1" stroke-dasharray="5,3"/>
+  <text class="math" x="93" y="490" font-size="14" font-weight="600" fill="#0f172a" text-anchor="middle">S<tspan class="math-up" dy="3" font-size="10">1</tspan></text>
+  <text class="math" x="113" y="444" font-size="12.5" font-weight="600" fill="#2563eb" text-anchor="middle">b</text>
+  <text class="math" x="50" y="508" font-size="12.5" font-weight="600" fill="#059669" text-anchor="end">c</text>
+  <text class="math" x="122" y="516" font-size="12.5" font-weight="600" fill="#d62728" text-anchor="start">a</text>
+
+  <text class="math" x="184" y="468" font-size="12.5" fill="#2563eb">边 b：<tspan class="math">u</tspan><tspan class="math-up" dy="2.5" font-size="9">2</tspan><tspan dy="-2.5">|</tspan><tspan dy="2.5" font-size="9">b</tspan><tspan dy="-2.5"> = 0, (u</tspan><tspan class="math-up" dy="2.5" font-size="9">3</tspan><tspan dy="-2.5"> − u</tspan><tspan class="math-up" dy="2.5" font-size="9">4</tspan><tspan dy="-2.5">)|</tspan><tspan dy="2.5" font-size="9">b</tspan><tspan dy="-2.5"> = 0</tspan></text>
+  <text class="math" x="218" y="490" font-size="12.5" font-weight="600" fill="#1e293b">⇒  v<tspan class="math-up" dy="2.5" font-size="9">1</tspan><tspan dy="-2.5">|</tspan><tspan dy="2.5" font-size="9">b</tspan><tspan dy="-2.5"> ≡ 0</tspan></text>
+
+  <text class="math" x="184" y="530" font-size="12.5" fill="#059669">边 c：<tspan class="math">u</tspan><tspan class="math-up" dy="2.5" font-size="9">4</tspan><tspan dy="-2.5">|</tspan><tspan dy="2.5" font-size="9">c</tspan><tspan dy="-2.5"> = 0, (u</tspan><tspan class="math-up" dy="2.5" font-size="9">2</tspan><tspan dy="-2.5"> − u</tspan><tspan class="math-up" dy="2.5" font-size="9">3</tspan><tspan dy="-2.5">)|</tspan><tspan dy="2.5" font-size="9">c</tspan><tspan dy="-2.5"> = 0</tspan></text>
+  <text class="math" x="218" y="552" font-size="12.5" font-weight="600" fill="#1e293b">⇒  v<tspan class="math-up" dy="2.5" font-size="9">1</tspan><tspan dy="-2.5">|</tspan><tspan dy="2.5" font-size="9">c</tspan><tspan dy="-2.5"> ≡ 0</tspan></text>
+
+  <!-- (b2) Right: Interior seam matching & Schwarz odd reflection -->
+  <text class="txt" x="680" y="424" font-size="13" font-weight="600" fill="#334155" text-anchor="middle">跨共享斜边 <tspan class="math" fill="#d62728">a</tspan> 的无折痕拼接与 Schwarz 奇延拓</text>
+
+  <!-- Glued S1 + S3 square (100x100) -->
+  <polygon points="434,448 434,548 534,448" fill="rgba(37,99,235,0.06)" stroke="#1e293b" stroke-width="1.6"/>
+  <polygon points="534,548 434,548 534,448" fill="rgba(214,39,40,0.05)" stroke="#1e293b" stroke-width="1.6"/>
+  <line x1="434" y1="548" x2="534" y2="448" stroke="#d62728" stroke-width="2.5"/>
+  <text class="math" x="462" y="482" font-size="13" font-weight="600" fill="#2563eb" text-anchor="middle">S<tspan class="math-up" dy="2.5" font-size="9">1</tspan></text>
+  <text class="math" x="462" y="499" font-size="11.5" fill="#1e293b" text-anchor="middle">v<tspan class="math-up" dy="2.5" font-size="8.5">1</tspan></text>
+  <text class="math" x="506" y="520" font-size="13" font-weight="600" fill="#d62728" text-anchor="middle">S<tspan class="math-up" dy="2.5" font-size="9">3</tspan></text>
+  <text class="math" x="506" y="537" font-size="11.5" fill="#1e293b" text-anchor="middle">v<tspan class="math-up" dy="2.5" font-size="8.5">3</tspan></text>
+  <text class="math halo" x="485" y="504" font-size="12" font-weight="600" fill="#d62728" text-anchor="middle">a</text>
+
+  <!-- Matching rules list (cleanly between square 534 and inset 784) -->
+  <text class="math" x="554" y="468" font-size="12" fill="#334155">(+u<tspan class="math-up" dy="2.5" font-size="8.5">2</tspan><tspan dy="-2.5">, +u</tspan><tspan class="math-up" dy="2.5" font-size="8.5">1</tspan><tspan dy="-2.5">) 原生对接</tspan></text>
+  <text class="math" x="554" y="490" font-size="12" fill="#334155">(+u<tspan class="math-up" dy="2.5" font-size="8.5">4</tspan><tspan dy="-2.5">, +u</tspan><tspan class="math-up" dy="2.5" font-size="8.5">5</tspan><tspan dy="-2.5">) 原生对接</tspan></text>
+  <text class="math" x="554" y="516" font-size="12" font-weight="600" fill="#d62728">(−u<tspan class="math-up" dy="2.5" font-size="8.5">3</tspan><tspan dy="-2.5">, +u</tspan><tspan class="math-up" dy="2.5" font-size="8.5">3</tspan><tspan dy="-2.5">) 奇反射延拓</tspan></text>
+  <text class="math" x="554" y="542" font-size="11.5" fill="#475569">u<tspan class="math-up" dy="2.5" font-size="8.5">3</tspan><tspan dy="-2.5">|</tspan><tspan dy="2.5" font-size="8.5">a</tspan><tspan dy="-2.5"> = 0,  ∂</tspan><tspan dy="2.5" font-size="8.5">ν</tspan><tspan dy="-2.5">(−u</tspan><tspan class="math-up" dy="2.5" font-size="8.5">3</tspan><tspan dy="-2.5">) = −∂</tspan><tspan dy="2.5" font-size="8.5">ν</tspan><tspan dy="-2.5">(+u</tspan><tspan class="math-up" dy="2.5" font-size="8.5">3</tspan><tspan dy="-2.5">)</tspan></text>
+
+  <!-- 1D Schwarz Odd Reflection Cross-section Inset -->
+  <rect x="784" y="446" width="144" height="100" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1"/>
+  <line x1="791" y1="496" x2="921" y2="496" stroke="#94a3b8" stroke-width="1"/>
+  <line x1="856" y1="452" x2="856" y2="540" stroke="#d62728" stroke-width="1.6" stroke-dasharray="3,2"/>
+  <path d="M 794.0,526.9 L 795.5,527.4 L 797.1,527.9 L 798.6,528.3 L 800.2,528.6 L 801.8,528.9 L 803.3,529.1 L 804.9,529.3 L 806.4,529.3 L 808.0,529.3 L 809.5,529.2 L 811.0,529.1 L 812.6,528.9 L 814.1,528.5 L 815.7,528.2 L 817.2,527.7 L 818.8,527.2 L 820.4,526.5 L 821.9,525.8 L 823.5,525.1 L 825.0,524.2 L 826.5,523.3 L 828.1,522.3 L 829.6,521.3 L 831.2,520.2 L 832.8,519.0 L 834.3,517.7 L 835.9,516.4 L 837.4,515.1 L 839.0,513.7 L 840.5,512.2 L 842.0,510.7 L 843.6,509.2 L 845.1,507.6 L 846.7,506.0 L 848.2,504.4 L 849.8,502.8 L 851.4,501.1 L 852.9,499.4 L 854.5,497.7 L 856.0,496.0" fill="none" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="3,2"/>
+  <path d="M 794.0,465.1 L 795.5,464.6 L 797.1,464.1 L 798.6,463.7 L 800.2,463.4 L 801.8,463.1 L 803.3,462.9 L 804.9,462.7 L 806.4,462.7 L 808.0,462.7 L 809.5,462.8 L 811.0,462.9 L 812.6,463.1 L 814.1,463.5 L 815.7,463.8 L 817.2,464.3 L 818.8,464.8 L 820.4,465.5 L 821.9,466.2 L 823.5,466.9 L 825.0,467.8 L 826.5,468.7 L 828.1,469.7 L 829.6,470.7 L 831.2,471.8 L 832.8,473.0 L 834.3,474.3 L 835.9,475.6 L 837.4,476.9 L 839.0,478.3 L 840.5,479.8 L 842.0,481.3 L 843.6,482.8 L 845.1,484.4 L 846.7,486.0 L 848.2,487.6 L 849.8,489.2 L 851.4,490.9 L 852.9,492.6 L 854.5,494.3 L 856.0,496.0 L 857.5,497.7 L 859.1,499.4 L 860.6,501.1 L 862.2,502.8 L 863.8,504.4 L 865.3,506.0 L 866.9,507.6 L 868.4,509.2 L 870.0,510.7 L 871.5,512.2 L 873.0,513.7 L 874.6,515.1 L 876.1,516.4 L 877.7,517.7 L 879.2,519.0 L 880.8,520.2 L 882.4,521.3 L 883.9,522.3 L 885.5,523.3 L 887.0,524.2 L 888.5,525.1 L 890.1,525.8 L 891.6,526.5 L 893.2,527.2 L 894.8,527.7 L 896.3,528.2 L 897.9,528.5 L 899.4,528.9 L 901.0,529.1 L 902.5,529.2 L 904.0,529.3 L 905.6,529.3 L 907.1,529.3 L 908.7,529.1 L 910.2,528.9 L 911.8,528.6 L 913.4,528.3 L 914.9,527.9 L 916.5,527.4 L 918.0,526.9" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+  <circle cx="856" cy="496" r="3" fill="#d62728"/>
+  <text class="math" x="802" y="486" font-size="11" fill="#2563eb" text-anchor="middle">−u<tspan class="math-up" dy="2.5" font-size="8">3</tspan></text>
+  <text class="math" x="820" y="514" font-size="10.5" fill="#94a3b8" text-anchor="middle">+u<tspan class="math-up" dy="2.5" font-size="8">3</tspan></text>
+  <text class="math" x="908" y="516" font-size="11" fill="#2563eb" text-anchor="middle">+u<tspan class="math-up" dy="2.5" font-size="8">3</tspan></text>
+  <text class="txt" x="856" y="562" font-size="11" fill="#475569" text-anchor="middle">跨缝 <tspan class="math" fill="#d62728">a</tspan> 光滑无折痕 (<tspan class="math">C</tspan><tspan class="math-up" dy="-4" font-size="8">1</tspan><tspan dy="4">)</tspan></text>
+
+  <text class="math" x="680" y="596" font-size="12.5" fill="#475569" text-anchor="middle">v ∈ H<tspan class="math-up" dy="3" font-size="9">0</tspan><tspan class="math-up" dy="-6" font-size="9">1</tspan><tspan dy="3">(Ω</tspan><tspan class="math-up" dy="3" font-size="9">2</tspan><tspan dy="-3">),   |det 𝒯| = 24 ≠ 0</tspan></text>
+</svg>
+</body>
+</html>

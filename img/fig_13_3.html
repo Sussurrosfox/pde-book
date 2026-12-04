@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; padding: 0; background: #ffffff; display: flex; justify-content: center; align-items: center; }
+  svg { display: block; margin: auto; }
+  .math { font-family: "Cambria Math", "Times New Roman", serif; font-style: italic; }
+  .math-up { font-family: "Cambria Math", "Times New Roman", serif; font-style: normal; }
+  .txt { font-family: "PingFang SC", "Microsoft YaHei", "SimSun", sans-serif; }
+  .halo { paint-order: stroke; stroke: #ffffff; stroke-width: 2.2px; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<svg width="960" height="460" viewBox="0 0 960 460" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arr-dark" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 L2,3 z" fill="#1e293b"/>
+    </marker>
+    <clipPath id="lens-clip">
+      <circle cx="355" cy="255" r="90"/>
+    </clipPath>
+  </defs>
+
+  <line x1="472" y1="22" x2="472" y2="438" stroke="#e2e8f0" stroke-width="1.2" stroke-dasharray="4,4"/>
+
+  <!-- ==================== PANEL (a) ==================== -->
+  <text x="236" y="28" text-anchor="middle" font-size="14.5" font-weight="600" fill="#0f172a" class="txt">(a) <tspan class="math">Korn–Schauder</tspan> 切空间“冻结系数”放大镜</text>
+
+  <!-- Left macro domain Omega -->
+  <rect x="42" y="82" width="196" height="196" rx="22" fill="rgba(30,41,59,0.03)" stroke="#1e293b" stroke-width="2.0"/>
+  <text x="54" y="102" font-size="15" fill="#1e293b" class="math">Ω</text>
+  <g>
+    <ellipse cx="82.8" cy="237.2" rx="10.3" ry="12.6" transform="rotate(-16.2 82.8 237.2)" fill="rgba(37,99,235,0.09)" stroke="#2563eb" stroke-width="1.35"/>
+    <ellipse cx="82.8" cy="199.4" rx="10.0" ry="12.0" transform="rotate(27.5 82.8 199.4)" fill="rgba(37,99,235,0.09)" stroke="#2563eb" stroke-width="1.35"/>
+    <ellipse cx="82.8" cy="160.6" rx="10.0" ry="11.5" transform="rotate(27.5 82.8 160.6)" fill="rgba(37,99,235,0.09)" stroke="#2563eb" stroke-width="1.35"/>
+    <ellipse cx="82.8" cy="122.8" rx="10.3" ry="11.1" transform="rotate(-16.2 82.8 122.8)" fill="rgba(37,99,235,0.09)" stroke="#2563eb" stroke-width="1.35"/>
+    <ellipse cx="120.6" cy="237.2" rx="10.0" ry="12.0" transform="rotate(-11.6 120.6 237.2)" fill="rgba(37,99,235,0.09)" stroke="#2563eb" stroke-width="1.35"/>
+    <ellipse cx="120.6" cy="199.4" rx="9.4" ry="12.6" transform="rotate(19.7 120.6 199.4)" fill="rgba(37,99,235,0.09)" stroke="#2563eb" stroke-width="1.35"/>
+    <ellipse cx="120.6" cy="160.6" rx="9.4" ry="11.9" transform="rotate(19.7 120.6 160.6)" fill="rgba(37,99,235,0.09)" stroke="#2563eb" stroke-width="1.35"/>
+    <ellipse cx="120.6" cy="122.8" rx="10.0" ry="11.5" transform="rotate(-11.6 120.6 122.8)" fill="rgba(37,99,235,0.09)" stroke="#2563eb" stroke-width="1.35"/>
+    <ellipse cx="159.4" cy="237.2" rx="10.0" ry="11.5" transform="rotate(11.6 159.4 237.2)" fill="rgba(37,99,235,0.09)" stroke="#2563eb" stroke-width="1.35"/>
+    <ellipse cx="159.4" cy="199.4" rx="9.4" ry="11.9" transform="rotate(-19.7 159.4 199.4)" fill="rgba(37,99,235,0.09)" stroke="#2563eb" stroke-width="1.35"/>
+    <ellipse cx="159.4" cy="160.6" rx="9.4" ry="12.6" transform="rotate(-19.7 159.4 160.6)" fill="rgba(37,99,235,0.09)" stroke="#2563eb" stroke-width="1.35"/>
+    <ellipse cx="159.4" cy="122.8" rx="10.0" ry="12.0" transform="rotate(11.6 159.4 122.8)" fill="rgba(37,99,235,0.09)" stroke="#2563eb" stroke-width="1.35"/>
+    <ellipse cx="197.2" cy="237.2" rx="10.3" ry="11.1" transform="rotate(16.2 197.2 237.2)" fill="rgba(37,99,235,0.09)" stroke="#2563eb" stroke-width="1.35"/>
+    <ellipse cx="197.2" cy="199.4" rx="10.0" ry="11.5" transform="rotate(-27.5 197.2 199.4)" fill="rgba(37,99,235,0.09)" stroke="#2563eb" stroke-width="1.35"/>
+    <ellipse cx="197.2" cy="160.6" rx="10.0" ry="12.0" transform="rotate(-27.5 197.2 160.6)" fill="rgba(37,99,235,0.09)" stroke="#2563eb" stroke-width="1.35"/>
+    <ellipse cx="197.2" cy="122.8" rx="10.3" ry="12.6" transform="rotate(16.2 197.2 122.8)" fill="rgba(37,99,235,0.09)" stroke="#2563eb" stroke-width="1.35"/>
+  </g>
+  <!-- Highlighted point x0 and micro ball -->
+  <circle cx="157.6" cy="162.4" r="11" fill="rgba(217,119,6,0.18)" stroke="#d97706" stroke-width="1.8"/>
+  <circle cx="157.6" cy="162.4" r="2.8" fill="#d97706"/>
+  <text x="157.6" y="145" text-anchor="middle" font-size="13.5" fill="#b45309" class="math">x<tspan class="math-up" dy="3" font-size="10">0</tspan></text>
+
+  <!-- Magnifying cone lines -->
+  <line x1="164" y1="153" x2="338" y2="165" stroke="#d97706" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <line x1="160" y1="173" x2="278" y2="305" stroke="#d97706" stroke-width="1.4" stroke-dasharray="4,3"/>
+
+  <!-- Right magnifying glass -->
+  <circle cx="355" cy="255" r="92" fill="#fffdf7" stroke="#d97706" stroke-width="2.4"/>
+  <circle cx="355" cy="255" r="88" fill="none" stroke="#fde68a" stroke-width="1.2"/>
+  <g clip-path="url(#lens-clip)">
+    <ellipse cx="320.1" cy="289.9" rx="14.3" ry="19.3" transform="rotate(-19.1 320.1 289.9)" fill="none" stroke="#d97706" stroke-width="1.5" stroke-dasharray="3,2"/>
+    <ellipse cx="320.1" cy="289.9" rx="14.1" ry="19.3" transform="rotate(-16.6 320.1 289.9)" fill="rgba(37,99,235,0.09)" stroke="#2563eb" stroke-width="1.4"/>
+    <ellipse cx="320.1" cy="255.0" rx="14.3" ry="19.3" transform="rotate(-19.1 320.1 255.0)" fill="none" stroke="#d97706" stroke-width="1.5" stroke-dasharray="3,2"/>
+    <ellipse cx="320.1" cy="255.0" rx="14.2" ry="19.1" transform="rotate(-15.2 320.1 255.0)" fill="rgba(37,99,235,0.09)" stroke="#2563eb" stroke-width="1.4"/>
+    <ellipse cx="320.1" cy="220.1" rx="14.3" ry="19.3" transform="rotate(-19.1 320.1 220.1)" fill="none" stroke="#d97706" stroke-width="1.5" stroke-dasharray="3,2"/>
+    <ellipse cx="320.1" cy="220.1" rx="14.3" ry="19.0" transform="rotate(-13.5 320.1 220.1)" fill="rgba(37,99,235,0.09)" stroke="#2563eb" stroke-width="1.4"/>
+    <ellipse cx="355.0" cy="289.9" rx="14.3" ry="19.3" transform="rotate(-19.1 355.0 289.9)" fill="none" stroke="#d97706" stroke-width="1.5" stroke-dasharray="3,2"/>
+    <ellipse cx="355.0" cy="289.9" rx="14.2" ry="19.1" transform="rotate(-20.8 355.0 289.9)" fill="rgba(37,99,235,0.09)" stroke="#2563eb" stroke-width="1.4"/>
+    <ellipse cx="355.0" cy="255.0" rx="14.3" ry="19.3" transform="rotate(-19.1 355.0 255.0)" fill="none" stroke="#d97706" stroke-width="1.5" stroke-dasharray="3,2"/>
+    <ellipse cx="355.0" cy="255.0" rx="14.3" ry="19.3" transform="rotate(-19.1 355.0 255.0)" fill="rgba(37,99,235,0.09)" stroke="#2563eb" stroke-width="1.4"/>
+    <ellipse cx="355.0" cy="220.1" rx="14.3" ry="19.3" transform="rotate(-19.1 355.0 220.1)" fill="none" stroke="#d97706" stroke-width="1.5" stroke-dasharray="3,2"/>
+    <ellipse cx="355.0" cy="220.1" rx="14.4" ry="19.1" transform="rotate(-16.9 355.0 220.1)" fill="rgba(37,99,235,0.09)" stroke="#2563eb" stroke-width="1.4"/>
+    <ellipse cx="389.9" cy="289.9" rx="14.3" ry="19.3" transform="rotate(-19.1 389.9 289.9)" fill="none" stroke="#d97706" stroke-width="1.5" stroke-dasharray="3,2"/>
+    <ellipse cx="389.9" cy="289.9" rx="14.3" ry="19.0" transform="rotate(-24.7 389.9 289.9)" fill="rgba(37,99,235,0.09)" stroke="#2563eb" stroke-width="1.4"/>
+    <ellipse cx="389.9" cy="255.0" rx="14.3" ry="19.3" transform="rotate(-19.1 389.9 255.0)" fill="none" stroke="#d97706" stroke-width="1.5" stroke-dasharray="3,2"/>
+    <ellipse cx="389.9" cy="255.0" rx="14.4" ry="19.1" transform="rotate(-22.6 389.9 255.0)" fill="rgba(37,99,235,0.09)" stroke="#2563eb" stroke-width="1.4"/>
+    <ellipse cx="389.9" cy="220.1" rx="14.3" ry="19.3" transform="rotate(-19.1 389.9 220.1)" fill="none" stroke="#d97706" stroke-width="1.5" stroke-dasharray="3,2"/>
+    <ellipse cx="389.9" cy="220.1" rx="14.5" ry="19.3" transform="rotate(-20.0 389.9 220.1)" fill="rgba(37,99,235,0.09)" stroke="#2563eb" stroke-width="1.4"/>
+  </g>
+  <text x="355" y="365" text-anchor="middle" font-size="13.5" fill="#b45309" class="math">B<tspan dy="3" font-size="10">r<tspan class="math-up" dy="2" font-size="8">0</tspan></tspan><tspan dy="-5">(x</tspan><tspan class="math-up" dy="3" font-size="10">0</tspan><tspan dy="-3">)  (r</tspan><tspan class="math-up" dy="3" font-size="10">0</tspan><tspan dy="-3"> ≪ 1)</tspan></text>
+
+  <!-- Enlarged crescent perturbation inset at top-right of Panel (a) -->
+  <rect x="262" y="50" width="190" height="98" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <ellipse cx="308" cy="92" rx="16.8" ry="22.7" transform="rotate(-19.1 308 92)" fill="rgba(217,119,6,0.16)" stroke="#d97706" stroke-width="2.0"/>
+  <ellipse cx="308" cy="92" rx="16.9" ry="22.1" transform="rotate(-40.7 308 92)" fill="rgba(37,99,235,0.10)" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="3,2"/>
+  <text x="348" y="78" font-size="12" fill="#b45309" class="math">A(x<tspan class="math-up" dy="3" font-size="9">0</tspan><tspan dy="-3">) </tspan><tspan class="txt">冻结主部</tspan></text>
+  <text x="348" y="100" font-size="12" fill="#2563eb" class="math">A(x) </text>
+  <text x="380" y="100" font-size="12" fill="#2563eb" class="txt">微扰椭球</text>
+  <text x="357" y="135" text-anchor="middle" font-size="11.5" fill="#475569" class="txt">月牙偏差 ∝ <tspan class="math">r</tspan><tspan class="math-up" dy="3" font-size="9">0</tspan><tspan dy="-6" font-size="9" class="math">γ</tspan></text>
+
+  <!-- Bottom formulas for Panel (a) -->
+  <text x="236" y="408" text-anchor="middle" font-size="13.5" fill="#0f172a" class="math">L<tspan dy="3" font-size="10">x<tspan class="math-up" dy="2" font-size="8">0</tspan></tspan><tspan dy="-5"> u = −a</tspan><tspan class="math-up" dy="-4" font-size="10">ij</tspan><tspan dy="4">(x</tspan><tspan class="math-up" dy="3" font-size="10">0</tspan><tspan dy="-3">) ∂</tspan><tspan class="math-up" dy="-4" font-size="10">2</tspan><tspan dy="7" font-size="10">x<tspan dy="2" font-size="8">i</tspan><tspan dy="-2">x</tspan><tspan dy="2" font-size="8">j</tspan></tspan><tspan dy="-5"> u</tspan></text>
+  <text x="236" y="434" text-anchor="middle" font-size="12.5" fill="#b45309" class="math">|a<tspan class="math-up" dy="-4" font-size="9.5">ij</tspan><tspan dy="4">(x) − a</tspan><tspan class="math-up" dy="-4" font-size="9.5">ij</tspan><tspan dy="4">(x</tspan><tspan class="math-up" dy="3" font-size="9.5">0</tspan><tspan dy="-3">)| ≤ [a]</tspan><tspan dy="3" font-size="9.5">C<tspan class="math-up" dy="-2" font-size="8">0,γ</tspan></tspan><tspan dy="-1"> r</tspan><tspan class="math-up" dy="3" font-size="9.5">0</tspan><tspan dy="-6" font-size="9.5">γ</tspan><tspan dy="3"> ≪ 1</tspan></text>
+
+  <!-- ==================== PANEL (b) ==================== -->
+  <text x="720" y="28" text-anchor="middle" font-size="14.5" font-weight="600" fill="#0f172a" class="txt">(b) <tspan class="math">Calderón–Zygmund</tspan> 好/坏函数水平集分解</text>
+
+  <!-- Shaded dyadic cubes Q1, Q2 across Rows 1 & 2 -->
+  <rect x="615.0" y="46" width="26.25" height="258" fill="rgba(214,39,40,0.07)"/>
+  <rect x="798.75" y="46" width="26.25" height="258" fill="rgba(214,39,40,0.07)"/>
+  <!-- Shaded isolation zones 2Q1, 2Q2 in Row 3 -->
+  <rect x="601.9" y="330" width="52.5" height="106" fill="rgba(100,116,139,0.12)"/>
+  <rect x="785.6" y="330" width="52.5" height="106" fill="rgba(100,116,139,0.12)"/>
+
+  <!-- Row 1: Original f in L^1 -->
+  <line x1="505" y1="155" x2="938" y2="155" stroke="#475569" stroke-width="1.3" marker-end="url(#arr-dark)"/>
+  <line x1="510" y1="125" x2="930" y2="125" stroke="#d62728" stroke-width="1.4" stroke-dasharray="5,3"/>
+  <path d="M 510.0,152.9 L 514.2,152.8 L 518.4,152.7 L 522.6,152.6 L 526.8,152.4 L 531.0,152.2 L 535.2,152.0 L 539.4,151.8 L 543.6,151.5 L 547.8,151.2 L 552.0,150.9 L 556.2,150.6 L 560.4,150.2 L 564.6,149.8 L 568.8,149.4 L 573.0,149.0 L 577.2,148.6 L 581.4,148.2 L 585.6,147.7 L 589.8,147.3 L 594.0,146.8 L 598.2,146.3 L 602.4,145.9 L 606.6,145.4 L 610.8,144.9 L 612.9,144.7 L 614.0,144.6 L 615.0,144.4 L 616.0,144.3 L 617.1,144.2 L 618.1,144.1 L 619.2,144.0 L 620.2,143.8 L 621.3,143.7 L 622.4,143.6 L 623.4,143.5 L 624.4,129.9 L 625.5,129.0 L 626.5,127.8 L 627.6,126.5 L 628.6,124.9 L 629.7,122.9 L 630.8,120.2 L 631.8,116.6 L 632.8,111.2 L 633.9,101.6 L 635.0,78.4 L 636.0,43.0 L 637.0,78.1 L 638.1,101.2 L 639.1,110.5 L 640.2,115.7 L 641.2,119.1 L 642.3,121.5 L 643.4,123.3 L 644.4,124.7 L 648.6,140.8 L 652.8,140.4 L 657.0,140.0 L 661.2,139.7 L 665.4,139.3 L 669.6,139.0 L 673.8,138.7 L 678.0,138.4 L 682.2,138.1 L 686.4,137.9 L 690.6,137.7 L 694.8,137.5 L 699.0,137.4 L 703.2,137.2 L 707.4,137.1 L 711.6,137.1 L 715.8,137.0 L 720.0,137.0 L 724.2,137.0 L 728.4,137.1 L 732.6,137.1 L 736.8,137.2 L 741.0,137.4 L 745.2,137.5 L 749.4,137.7 L 753.6,137.9 L 757.8,138.1 L 762.0,138.4 L 766.2,138.7 L 770.4,139.0 L 774.6,139.3 L 778.8,139.7 L 783.0,140.0 L 787.2,140.4 L 791.4,140.8 L 795.6,141.2 L 796.6,141.3 L 797.7,141.4 L 798.8,141.6 L 799.8,141.7 L 799.8,141.7 L 800.8,141.8 L 801.9,141.9 L 803.0,142.0 L 804.0,142.1 L 804.0,142.1 L 805.0,126.5 L 806.1,125.5 L 807.2,124.2 L 808.2,122.5 L 809.2,120.3 L 810.3,117.3 L 811.4,112.6 L 812.4,104.3 L 813.4,84.5 L 814.5,43.0 L 815.5,84.7 L 816.6,104.8 L 817.6,113.3 L 818.7,118.2 L 819.8,121.5 L 820.8,123.9 L 821.8,125.8 L 822.9,127.4 L 824.0,128.6 L 825.0,144.4 L 826.0,144.6 L 827.1,144.7 L 829.2,144.9 L 833.4,145.4 L 837.6,145.9 L 841.8,146.3 L 846.0,146.8 L 850.2,147.3 L 854.4,147.7 L 858.6,148.2 L 862.8,148.6 L 867.0,149.0 L 871.2,149.4 L 875.4,149.8 L 879.6,150.2 L 883.8,150.6 L 888.0,150.9 L 892.2,151.2 L 896.4,151.5 L 900.6,151.8 L 904.8,152.0 L 909.0,152.2 L 913.2,152.4 L 917.4,152.6 L 921.6,152.7 L 925.8,152.8 L 930.0,152.9" fill="none" stroke="#1e293b" stroke-width="2.1"/>
+  <text x="515" y="64" font-size="13.5" fill="#1e293b" class="math">f ∈ L<tspan class="math-up" dy="-4" font-size="10">1</tspan></text>
+  <text x="932" y="120" text-anchor="end" font-size="13" fill="#d62728" class="math">λ</text>
+  <text x="628" y="170" text-anchor="middle" font-size="12" fill="#991b1b" class="math">Q<tspan class="math-up" dy="3" font-size="9">1</tspan></text>
+  <text x="812" y="170" text-anchor="middle" font-size="12" fill="#991b1b" class="math">Q<tspan class="math-up" dy="3" font-size="9">2</tspan></text>
+
+  <!-- Row 2: Good function g + Zero-mean bad dipoles -->
+  <line x1="505" y1="278" x2="938" y2="278" stroke="#475569" stroke-width="1.3" marker-end="url(#arr-dark)"/>
+  <path d="M 615.0,301.6 L 615.4,301.5 L 615.8,301.5 L 616.3,301.4 L 616.7,301.4 L 617.1,301.3 L 617.5,301.3 L 617.9,301.3 L 618.4,301.2 L 618.8,301.2 L 619.2,301.1 L 619.6,301.1 L 620.0,301.0 L 620.5,301.0 L 620.9,300.9 L 621.3,300.9 L 621.7,300.8 L 622.1,300.8 L 622.6,300.8 L 623.0,300.7 L 623.4,300.7 L 623.8,288.3 L 624.2,288.0 L 624.7,287.6 L 625.1,287.3 L 625.5,286.9 L 625.9,286.5 L 626.3,286.0 L 626.8,285.6 L 627.2,285.1 L 627.6,284.5 L 628.0,283.9 L 628.4,283.3 L 628.9,282.6 L 629.3,281.9 L 629.7,281.1 L 630.1,280.2 L 630.5,279.1 L 631.0,278.0 L 631.4,276.7 L 631.8,275.2 L 632.2,273.4 L 632.6,271.2 L 633.1,268.6 L 633.5,265.3 L 633.9,260.9 L 634.3,254.8 L 634.7,245.6 L 635.2,229.3 L 635.6,209.6 L 636.0,209.6 L 636.4,209.6 L 636.8,229.1 L 637.3,245.4 L 637.7,254.5 L 638.1,260.5 L 638.5,264.8 L 638.9,268.0 L 639.4,270.5 L 639.8,272.6 L 640.2,274.3 L 640.6,275.7 L 641.0,277.0 L 641.0,278.0 L 615.0,278.0 Z" fill="rgba(214,39,40,0.18)" stroke="none"/>
+  <path d="M 798.8,300.0 L 799.2,300.0 L 799.6,300.1 L 800.0,300.1 L 800.4,300.2 L 800.8,300.2 L 801.3,300.3 L 801.7,300.3 L 802.1,300.3 L 802.5,300.4 L 803.0,300.4 L 803.4,300.5 L 803.8,300.5 L 804.2,286.4 L 804.6,286.1 L 805.0,285.7 L 805.5,285.4 L 805.9,285.0 L 806.3,284.5 L 806.7,284.0 L 807.2,283.5 L 807.6,282.9 L 808.0,282.3 L 808.4,281.6 L 808.8,280.8 L 809.2,279.9 L 809.7,278.8 L 810.1,277.6 L 810.5,276.2 L 810.9,274.5 L 811.4,272.5 L 811.8,269.9 L 812.2,266.7 L 812.6,262.3 L 813.0,255.9 L 813.4,245.8 L 813.9,225.9 L 814.3,209.6 L 814.7,209.6 L 815.1,226.0 L 815.5,246.0 L 816.0,256.2 L 816.4,262.7 L 816.8,267.2 L 817.2,270.5 L 817.6,273.1 L 818.1,275.3 L 818.5,277.0 L 818.9,278.5 L 819.3,279.8 L 819.8,281.0 L 820.2,282.0 L 820.6,282.9 L 821.0,283.7 L 821.4,284.4 L 821.8,285.1 L 822.3,285.7 L 822.7,286.3 L 823.1,286.8 L 823.5,287.3 L 824.0,287.7 L 824.4,288.2 L 824.8,288.6 L 824.8,278.0 L 798.8,278.0 Z" fill="rgba(214,39,40,0.18)" stroke="none"/>
+  <path d="M 510.0,276.0 L 514.2,275.9 L 518.4,275.8 L 522.6,275.7 L 526.8,275.6 L 531.0,275.4 L 535.2,275.2 L 539.4,274.9 L 543.6,274.7 L 547.8,274.4 L 552.0,274.1 L 556.2,273.8 L 560.4,273.4 L 564.6,273.1 L 568.8,272.7 L 573.0,272.3 L 577.2,271.9 L 581.4,271.5 L 585.6,271.1 L 589.8,270.7 L 594.0,270.2 L 598.2,269.8 L 602.4,269.3 L 606.6,268.9 L 610.8,268.4 L 612.9,268.2 L 614.0,268.1 L 615.0,244.4 L 616.0,244.4 L 617.1,244.4 L 618.1,244.4 L 619.2,244.4 L 620.2,244.4 L 621.3,244.4 L 622.4,244.4 L 623.4,244.4 L 624.4,244.4 L 625.5,244.4 L 626.5,244.4 L 627.6,244.4 L 628.6,244.4 L 629.7,244.4 L 630.8,244.4 L 631.8,244.4 L 632.8,244.4 L 633.9,244.4 L 635.0,244.4 L 636.0,244.4 L 637.0,244.4 L 638.1,244.4 L 639.1,244.4 L 640.2,244.4 L 641.2,244.4 L 642.3,246.2 L 643.4,247.9 L 644.4,249.2 L 648.6,264.5 L 652.8,264.1 L 657.0,263.8 L 661.2,263.4 L 665.4,263.1 L 669.6,262.8 L 673.8,262.5 L 678.0,262.2 L 682.2,262.0 L 686.4,261.8 L 690.6,261.6 L 694.8,261.4 L 699.0,261.2 L 703.2,261.1 L 707.4,261.0 L 711.6,261.0 L 715.8,260.9 L 720.0,260.9 L 724.2,260.9 L 728.4,261.0 L 732.6,261.0 L 736.8,261.1 L 741.0,261.2 L 745.2,261.4 L 749.4,261.6 L 753.6,261.8 L 757.8,262.0 L 762.0,262.2 L 766.2,262.5 L 770.4,262.8 L 774.6,263.1 L 778.8,263.4 L 783.0,263.8 L 787.2,264.1 L 791.4,264.5 L 795.6,264.9 L 796.6,265.0 L 797.7,265.1 L 798.8,243.2 L 799.8,243.2 L 799.8,243.2 L 800.8,243.2 L 801.9,243.2 L 803.0,243.2 L 804.0,243.2 L 804.0,243.2 L 805.0,243.2 L 806.1,243.2 L 807.2,243.2 L 808.2,243.2 L 809.2,243.2 L 810.3,243.2 L 811.4,243.2 L 812.4,243.2 L 813.4,243.2 L 814.5,243.2 L 815.5,243.2 L 816.6,243.2 L 817.6,243.2 L 818.7,243.2 L 819.8,243.2 L 820.8,243.2 L 821.8,243.2 L 822.9,243.2 L 824.0,243.2 L 825.0,243.2 L 826.0,268.1 L 827.1,268.2 L 829.2,268.4 L 833.4,268.9 L 837.6,269.3 L 841.8,269.8 L 846.0,270.2 L 850.2,270.7 L 854.4,271.1 L 858.6,271.5 L 862.8,271.9 L 867.0,272.3 L 871.2,272.7 L 875.4,273.1 L 879.6,273.4 L 883.8,273.8 L 888.0,274.1 L 892.2,274.4 L 896.4,274.7 L 900.6,274.9 L 904.8,275.2 L 909.0,275.4 L 913.2,275.6 L 917.4,275.7 L 921.6,275.8 L 925.8,275.9 L 930.0,276.0" fill="none" stroke="#059669" stroke-width="2.2"/>
+  <path d="M 615.0,301.6 L 615.4,301.5 L 615.8,301.5 L 616.3,301.4 L 616.7,301.4 L 617.1,301.3 L 617.5,301.3 L 617.9,301.3 L 618.4,301.2 L 618.8,301.2 L 619.2,301.1 L 619.6,301.1 L 620.0,301.0 L 620.5,301.0 L 620.9,300.9 L 621.3,300.9 L 621.7,300.8 L 622.1,300.8 L 622.6,300.8 L 623.0,300.7 L 623.4,300.7 L 623.8,288.3 L 624.2,288.0 L 624.7,287.6 L 625.1,287.3 L 625.5,286.9 L 625.9,286.5 L 626.3,286.0 L 626.8,285.6 L 627.2,285.1 L 627.6,284.5 L 628.0,283.9 L 628.4,283.3 L 628.9,282.6 L 629.3,281.9 L 629.7,281.1 L 630.1,280.2 L 630.5,279.1 L 631.0,278.0 L 631.4,276.7 L 631.8,275.2 L 632.2,273.4 L 632.6,271.2 L 633.1,268.6 L 633.5,265.3 L 633.9,260.9 L 634.3,254.8 L 634.7,245.6 L 635.2,229.3 L 635.6,209.6 L 636.0,209.6 L 636.4,209.6 L 636.8,229.1 L 637.3,245.4 L 637.7,254.5 L 638.1,260.5 L 638.5,264.8 L 638.9,268.0 L 639.4,270.5 L 639.8,272.6 L 640.2,274.3 L 640.6,275.7 L 641.0,277.0" fill="none" stroke="#d62728" stroke-width="1.9"/>
+  <path d="M 798.8,300.0 L 799.2,300.0 L 799.6,300.1 L 800.0,300.1 L 800.4,300.2 L 800.8,300.2 L 801.3,300.3 L 801.7,300.3 L 802.1,300.3 L 802.5,300.4 L 803.0,300.4 L 803.4,300.5 L 803.8,300.5 L 804.2,286.4 L 804.6,286.1 L 805.0,285.7 L 805.5,285.4 L 805.9,285.0 L 806.3,284.5 L 806.7,284.0 L 807.2,283.5 L 807.6,282.9 L 808.0,282.3 L 808.4,281.6 L 808.8,280.8 L 809.2,279.9 L 809.7,278.8 L 810.1,277.6 L 810.5,276.2 L 810.9,274.5 L 811.4,272.5 L 811.8,269.9 L 812.2,266.7 L 812.6,262.3 L 813.0,255.9 L 813.4,245.8 L 813.9,225.9 L 814.3,209.6 L 814.7,209.6 L 815.1,226.0 L 815.5,246.0 L 816.0,256.2 L 816.4,262.7 L 816.8,267.2 L 817.2,270.5 L 817.6,273.1 L 818.1,275.3 L 818.5,277.0 L 818.9,278.5 L 819.3,279.8 L 819.8,281.0 L 820.2,282.0 L 820.6,282.9 L 821.0,283.7 L 821.4,284.4 L 821.8,285.1 L 822.3,285.7 L 822.7,286.3 L 823.1,286.8 L 823.5,287.3 L 824.0,287.7 L 824.4,288.2 L 824.8,288.6" fill="none" stroke="#d62728" stroke-width="1.9"/>
+  <text x="515" y="208" font-size="13" fill="#059669" class="math">g ∈ L<tspan class="math-up" dy="-4" font-size="9.5">2</tspan><tspan dy="4">  (|g| ≤ 2</tspan><tspan dy="-4" font-size="9.5">n</tspan><tspan dy="4">λ)</tspan></text>
+  <text x="720" y="218" text-anchor="middle" font-size="12.5" fill="#d62728" class="math">b<tspan dy="3" font-size="9.5">Q<tspan dy="2" font-size="8">ℓ</tspan></tspan><tspan dy="-5"> : ∫</tspan><tspan dy="3" font-size="9.5">Q<tspan dy="2" font-size="8">ℓ</tspan></tspan><tspan dy="-5"> b</tspan><tspan dy="3" font-size="9.5">Q<tspan dy="2" font-size="8">ℓ</tspan></tspan><tspan dy="-5"> = 0</tspan></text>
+  <text x="628" y="294" text-anchor="middle" font-size="11" fill="#d62728" class="math">+ / −</text>
+
+  <!-- Row 3: Singular integral far-field decay -->
+  <line x1="505" y1="408" x2="938" y2="408" stroke="#475569" stroke-width="1.3" marker-end="url(#arr-dark)"/>
+  <path d="M 657.0,371.8 L 660.1,375.4 L 663.3,378.2 L 666.4,380.6 L 669.6,382.8 L 672.8,384.6 L 675.9,386.0 L 679.0,387.4 L 682.2,388.6 L 685.4,389.8 L 688.5,390.6 L 691.6,391.6 L 694.8,392.4 L 698.0,393.0 L 701.1,393.6 L 704.2,394.2 L 707.4,394.8 L 710.5,395.4 L 713.7,395.8 L 716.8,396.2 L 720.0,396.6 L 723.2,397.0 L 726.3,397.4 L 729.4,397.6 L 732.6,398.0 L 735.8,398.2 L 738.9,398.6 L 742.0,398.8 L 745.2,399.0 L 748.4,399.2 L 751.5,399.6 L 754.6,399.8 L 757.8,400.0 L 761.0,400.2 L 764.1,400.4 L 767.2,400.4" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="5,4"/>
+  <path d="M 657.0,371.8 L 660.1,378.6 L 663.3,383.6 L 666.4,387.4 L 669.6,390.4 L 672.8,392.8 L 675.9,394.8 L 679.0,396.4 L 682.2,397.6 L 685.4,398.8 L 688.5,399.8 L 691.6,400.6 L 694.8,401.2 L 698.0,401.8 L 701.1,402.4 L 704.2,402.8 L 707.4,403.2 L 710.5,403.6 L 713.7,403.8 L 716.8,404.2 L 720.0,404.4 L 723.2,404.6 L 726.3,404.8 L 729.4,405.0 L 732.6,405.2 L 735.8,405.4 L 738.9,405.6 L 742.0,405.6 L 745.2,405.8 L 748.4,406.0 L 751.5,406.0 L 754.6,406.2 L 757.8,406.2 L 761.0,406.2 L 764.1,406.4 L 767.2,406.4" fill="none" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="3,2"/>
+  <path d="M 510.0,405.8 L 513.1,405.8 L 516.3,405.6 L 519.4,405.4 L 522.6,405.4 L 525.8,405.2 L 528.9,405.0 L 532.0,404.8 L 535.2,404.6 L 538.4,404.4 L 541.5,404.0 L 544.6,403.8 L 547.8,403.4 L 551.0,403.0 L 554.1,402.6 L 557.2,402.2 L 560.4,401.6 L 563.5,401.0 L 566.7,400.2 L 569.8,399.4 L 573.0,398.4 L 576.1,397.2 L 579.3,395.6 L 582.4,393.8 L 585.6,391.6 L 588.8,388.6 L 591.9,385.0 L 595.0,380.0 L 598.2,373.0" fill="none" stroke="#2563eb" stroke-width="2.3"/>
+  <path d="M 657.0,371.2 L 660.1,378.6 L 663.3,383.8 L 666.4,387.6 L 669.6,390.6 L 672.8,393.0 L 675.9,394.8 L 679.0,396.4 L 682.2,397.6 L 685.4,398.6 L 688.5,399.4 L 691.6,400.2 L 694.8,400.8 L 698.0,401.4 L 701.1,401.8 L 704.2,402.2 L 707.4,402.4 L 710.5,402.8 L 713.7,403.0 L 716.8,403.2 L 720.0,403.2 L 723.2,403.4 L 726.3,403.4 L 729.4,403.4 L 732.6,403.4 L 735.8,403.4 L 738.9,403.4 L 742.0,403.2 L 745.2,403.0 L 748.4,402.8 L 751.5,402.6 L 754.6,402.2 L 757.8,401.8 L 761.0,401.2 L 764.1,400.4 L 767.2,399.4 L 770.4,398.2 L 773.5,396.6 L 776.7,394.2 L 779.8,391.0 L 783.0,386.4" fill="none" stroke="#2563eb" stroke-width="2.3"/>
+  <path d="M 839.7,399.2 L 842.8,400.4 L 846.0,401.2 L 849.2,402.0 L 852.3,402.8 L 855.4,403.2 L 858.6,403.8 L 861.8,404.2 L 864.9,404.6 L 868.0,404.8 L 871.2,405.0 L 874.3,405.2 L 877.5,405.4 L 880.6,405.6 L 883.8,405.8 L 887.0,406.0 L 890.1,406.2 L 893.2,406.2 L 896.4,406.4 L 899.5,406.4 L 902.7,406.4 L 905.8,406.6 L 909.0,406.6 L 912.2,406.8 L 915.3,406.8 L 918.4,406.8 L 921.6,406.8 L 924.8,407.0 L 927.9,407.0" fill="none" stroke="#2563eb" stroke-width="2.3"/>
+
+  <text x="628" y="428" text-anchor="middle" font-size="11.5" fill="#475569" class="math">2Q<tspan class="math-up" dy="3" font-size="9">1</tspan></text>
+  <text x="812" y="428" text-anchor="middle" font-size="11.5" fill="#475569" class="math">2Q<tspan class="math-up" dy="3" font-size="9">2</tspan></text>
+  <text x="720" y="348" text-anchor="middle" font-size="12" fill="#64748b" class="math">|x − y<tspan dy="3" font-size="9">ℓ</tspan><tspan dy="-3">|</tspan><tspan class="math-up" dy="-4" font-size="9">−n</tspan><tspan dy="4" class="txt">（未抵消）</tspan></text>
+  <rect x="662" y="360" width="116" height="20" rx="4" fill="rgba(255,255,255,0.85)"/>
+  <text x="720" y="374" text-anchor="middle" font-size="11.5" fill="#2563eb" class="math">|K*b<tspan dy="3" font-size="8.5">Q<tspan dy="2" font-size="7">ℓ</tspan></tspan><tspan dy="-5">| ≲ |x−y</tspan><tspan dy="3" font-size="8.5">ℓ</tspan><tspan dy="-3">|</tspan><tspan class="math-up" dy="-4" font-size="8.5">−(n+1)</tspan></text>
+</svg>
+</body>
+</html>

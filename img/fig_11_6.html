@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  svg {
+    display: block;
+    margin: auto;
+  }
+  .math {
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-style: italic;
+  }
+  .math-up {
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-style: normal;
+  }
+  .txt {
+    font-family: "PingFang SC", "Microsoft YaHei", "SimSun", sans-serif;
+  }
+  .halo {
+    paint-order: stroke;
+    stroke: #ffffff;
+    stroke-width: 3.0px;
+    stroke-linejoin: round;
+  }
+</style>
+</head>
+<body>
+<svg width="980" height="425" viewBox="0 0 980 425" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 固定夹持边界斜纹 -->
+    <pattern id="wall-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#64748b" stroke-width="1.6"/>
+    </pattern>
+
+    <!-- 波导第一横模渐变 cos(π x_1 / d) -->
+    <linearGradient id="waveguide-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#eff6ff"/>
+      <stop offset="25%" stop-color="#60a5fa"/>
+      <stop offset="50%" stop-color="#1d4ed8"/>
+      <stop offset="75%" stop-color="#60a5fa"/>
+      <stop offset="100%" stop-color="#eff6ff"/>
+    </linearGradient>
+
+    <!-- 哑铃瓶颈渐变 -tanh(x_1 / 0.18) -->
+    <linearGradient id="dumbbell-grad" gradientUnits="userSpaceOnUse" x1="474" y1="0" x2="506" y2="0">
+      <stop offset="0%" stop-color="#dc2626" stop-opacity="0.88"/>
+      <stop offset="35%" stop-color="#f87171" stop-opacity="0.72"/>
+      <stop offset="50%" stop-color="#f8fafc" stop-opacity="0.95"/>
+      <stop offset="65%" stop-color="#60a5fa" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#2563eb" stop-opacity="0.88"/>
+    </linearGradient>
+
+    <clipPath id="clip-dumbbell">
+      <path d="M 469.10,162.33 A 48,48 0 1,0 469.10,187.67 A 12,12 0 0,1 480.67,178.84 L 499.33,178.84 A 12,12 0 0,1 510.90,187.67 A 48,48 0 1,0 510.90,162.33 A 12,12 0 0,1 499.33,171.16 L 480.67,171.16 A 12,12 0 0,1 469.10,162.33 Z"/>
+    </clipPath>
+
+    <marker id="arr-red" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto">
+      <path d="M0,0.5 L6.5,3 L0,5.5 L1.8,3 z" fill="#d62728"/>
+    </marker>
+    <marker id="arr-red-rev" markerWidth="7" markerHeight="7" refX="1.5" refY="3" orient="auto">
+      <path d="M7,0.5 L0.5,3 L7,5.5 L5.2,3 z" fill="#d62728"/>
+    </marker>
+    <marker id="arr-dark" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto">
+      <path d="M0,0.5 L6.5,3 L0,5.5 L1.8,3 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <!-- 子图标题 -->
+  <text class="txt" x="172" y="30" font-size="14.5" font-weight="600" fill="#1e293b" text-anchor="middle">
+    (a) 细窄波导夹持 (<tspan class="math">Tu</tspan> = 0)
+  </text>
+  <text class="txt" x="490" y="30" font-size="14.5" font-weight="600" fill="#1e293b" text-anchor="middle">
+    (b) 连通细颈哑铃域 (<tspan class="math">ε</tspan> ≪ 1)
+  </text>
+  <text class="txt" x="808" y="30" font-size="14.5" font-weight="600" fill="#1e293b" text-anchor="middle">
+    (c) 不连通孤岛失效 (<tspan class="math">ε</tspan> = 0)
+  </text>
+
+  <!-- ==================== 子图 (a) ==================== -->
+  <rect x="22" y="48" width="300" height="352" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <rect x="54" y="132" width="236" height="10" fill="url(#wall-hatch)"/>
+  <rect x="54" y="198" width="236" height="10" fill="url(#wall-hatch)"/>
+  <rect x="54" y="142" width="236" height="56" fill="url(#waveguide-grad)" opacity="0.82"/>
+  <line x1="54" y1="156" x2="290" y2="156" stroke="#ffffff" stroke-width="1.0" stroke-dasharray="4,3" opacity="0.7"/>
+  <line x1="54" y1="170" x2="290" y2="170" stroke="#ffffff" stroke-width="1.2" opacity="0.85"/>
+  <line x1="54" y1="184" x2="290" y2="184" stroke="#ffffff" stroke-width="1.0" stroke-dasharray="4,3" opacity="0.7"/>
+  <line x1="54" y1="142" x2="290" y2="142" stroke="#1e293b" stroke-width="2.2"/>
+  <line x1="54" y1="198" x2="290" y2="198" stroke="#1e293b" stroke-width="2.2"/>
+  <line x1="54" y1="142" x2="54" y2="198" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <line x1="290" y1="142" x2="290" y2="198" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <line x1="74" y1="144" x2="74" y2="196" stroke="#d62728" stroke-width="1.8" marker-start="url(#arr-red-rev)" marker-end="url(#arr-red)"/>
+  <text class="math halo" x="87" y="175" font-size="16" fill="#d62728" text-anchor="start">d</text>
+
+  <text class="math halo" x="172" y="116" font-size="14" fill="#1e293b" text-anchor="middle">Tu = 0,  u ∈ W<tspan class="math-up" dy="3.5" font-size="10">0</tspan><tspan dy="-8.5" font-size="10" dx="-5.5">1,p</tspan><tspan dy="5" dx="2">(Ω)</tspan></text>
+  <text class="math halo" x="172" y="226" font-size="13.5" fill="#475569" text-anchor="middle">Ω ⊂ (−d/2, d/2) × <tspan class="math-up">ℝ</tspan><tspan dy="-4.5" font-size="10">n−1</tspan></text>
+
+  <!-- 下部横向驻波剖面图 -->
+  <line x1="88" y1="344" x2="264" y2="344" stroke="#475569" stroke-width="1.3" marker-end="url(#arr-dark)"/>
+  <line x1="172" y1="354" x2="172" y2="266" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="3,3"/>
+  <path d="M 114,344 C 132,344 146,282 172,282 C 198,282 212,344 230,344 Z"
+        fill="rgba(37,99,235,0.16)" stroke="#1d4ed8" stroke-width="2.2"/>
+  <circle cx="114" cy="344" r="3" fill="#1e293b"/>
+  <circle cx="230" cy="344" r="3" fill="#1e293b"/>
+  <text class="math" x="114" y="361" font-size="12.5" fill="#475569" text-anchor="middle">−d/2</text>
+  <text class="math" x="230" y="361" font-size="12.5" fill="#475569" text-anchor="middle">+d/2</text>
+  <text class="math" x="262" y="336" font-size="13" fill="#475569" text-anchor="end">x<tspan class="math-up" dy="3" font-size="9.5">1</tspan></text>
+  <text class="math halo" x="172" y="274" font-size="13.5" fill="#1d4ed8" text-anchor="middle">cos(πx<tspan class="math-up" dy="3" font-size="9.5">1</tspan><tspan dy="-3">/d)</tspan></text>
+  <text class="math" x="172" y="385" font-size="14" fill="#003324" text-anchor="middle">C<tspan class="math-up" dy="3.5" font-size="10">P</tspan><tspan class="math-up" dy="-8" font-size="10" dx="-6">*</tspan><tspan dy="4.5" dx="4">= λ</tspan><tspan class="math-up" dy="3.5" font-size="10">1</tspan><tspan class="math-up" dy="-8" font-size="10" dx="-5">−1/2</tspan><tspan dy="4.5" dx="2"> ≤ d/π</tspan></text>
+
+  <!-- ==================== 子图 (b) ==================== -->
+  <rect x="340" y="48" width="300" height="352" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <g clip-path="url(#clip-dumbbell)">
+    <rect x="360" y="110" width="260" height="130" fill="url(#dumbbell-grad)"/>
+    <line x1="481" y1="150" x2="481" y2="200" stroke="#ffffff" stroke-width="1.0" opacity="0.82"/>
+    <line x1="485.5" y1="150" x2="485.5" y2="200" stroke="#ffffff" stroke-width="1.1" opacity="0.90"/>
+    <line x1="490" y1="150" x2="490" y2="200" stroke="#ffffff" stroke-width="1.4" opacity="0.98"/>
+    <line x1="494.5" y1="150" x2="494.5" y2="200" stroke="#ffffff" stroke-width="1.1" opacity="0.90"/>
+    <line x1="499" y1="150" x2="499" y2="200" stroke="#ffffff" stroke-width="1.0" opacity="0.82"/>
+  </g>
+  <path d="M 469.10,162.33 A 48,48 0 1,0 469.10,187.67 A 12,12 0 0,1 480.67,178.84 L 499.33,178.84 A 12,12 0 0,1 510.90,187.67 A 48,48 0 1,0 510.90,162.33 A 12,12 0 0,1 499.33,171.16 L 480.67,171.16 A 12,12 0 0,1 469.10,162.33 Z"
+        fill="none" stroke="#1e293b" stroke-width="2.0"/>
+
+  <text class="math" x="422.8" y="180" font-size="14" fill="#ffffff" font-weight="600" text-anchor="middle">u<tspan class="math-up" dy="3" font-size="10">ε</tspan><tspan dy="-3"> ≈ +1</tspan></text>
+  <text class="math" x="557.2" y="180" font-size="14" fill="#ffffff" font-weight="600" text-anchor="middle">u<tspan class="math-up" dy="3" font-size="10">ε</tspan><tspan dy="-3"> ≈ −1</tspan></text>
+  <text class="math halo" x="490" y="146" font-size="13.5" fill="#1e293b" text-anchor="middle">2ε</text>
+  <line x1="490" y1="151" x2="490" y2="170" stroke="#1e293b" stroke-width="1.1" stroke-dasharray="2,2"/>
+  <text class="math halo" x="490" y="108" font-size="14" fill="#1e293b" text-anchor="middle">Ω<tspan class="math-up" dy="3" font-size="10">ε</tspan><tspan dy="-3">,  ū</tspan><tspan class="math-up" dy="3" font-size="10">ε</tspan><tspan dy="-3"> = 0</tspan></text>
+
+  <!-- 下部中心轴剖面线 -->
+  <rect x="478" y="286" width="24" height="78" fill="rgba(214,39,40,0.08)"/>
+  <line x1="364" y1="330" x2="618" y2="330" stroke="#475569" stroke-width="1.2" marker-end="url(#arr-dark)"/>
+  <line x1="490" y1="366" x2="490" y2="278" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="3,3"/>
+  <path d="M 375.00,298.00 L 380.00,298.00 L 385.00,298.00 L 390.00,298.00 L 395.00,298.00 L 400.00,298.00 L 405.00,298.00 L 410.00,298.00 L 415.00,298.00 L 420.00,298.00 L 425.00,298.00 L 430.00,298.00 L 435.00,298.00 L 440.00,298.00 L 445.00,298.00 L 450.00,298.01 L 455.00,298.03 L 460.00,298.08 L 465.00,298.25 L 470.00,298.74 L 475.00,300.20 L 480.00,304.26 L 485.00,313.85 L 490.00,330.00 L 495.00,346.15 L 500.00,355.74 L 505.00,359.80 L 510.00,361.26 L 515.00,361.75 L 520.00,361.92 L 525.00,361.97 L 530.00,361.99 L 535.00,362.00 L 540.00,362.00 L 545.00,362.00 L 550.00,362.00 L 555.00,362.00 L 560.00,362.00 L 565.00,362.00 L 570.00,362.00 L 575.00,362.00 L 580.00,362.00 L 585.00,362.00 L 590.00,362.00 L 595.00,362.00 L 600.00,362.00 L 605.00,362.00"
+        fill="none" stroke="#1e293b" stroke-width="2.4"/>
+  <text class="math halo" x="422" y="288" font-size="13" fill="#b91c1c" text-anchor="middle"><tspan class="math-up">‖</tspan>u<tspan class="math-up" dy="3" font-size="9.5">ε</tspan><tspan class="math-up" dy="-3">‖</tspan><tspan class="math-up" dy="-4" font-size="9.5">2</tspan><tspan dy="4"> ≈ 2π</tspan></text>
+  <text class="math halo" x="556" y="314" font-size="12.5" fill="#d62728" text-anchor="middle">∫|∇u<tspan class="math-up" dy="3" font-size="9">ε</tspan><tspan dy="-3">|² ~ ε → 0</tspan></text>
+  <text class="math" x="490" y="385" font-size="14" fill="#d62728" text-anchor="middle">C<tspan class="math-up" dy="3" font-size="10">P</tspan><tspan dy="-3">(Ω</tspan><tspan class="math-up" dy="3" font-size="10">ε</tspan><tspan dy="-3">) ~ ε⁻¹/² → ∞</tspan></text>
+
+  <!-- ==================== 子图 (c) ==================== -->
+  <rect x="658" y="48" width="300" height="352" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <!-- 两座不连通孤岛 Ω_1 (面积1) 与 Ω_2 (面积2) -->
+  <circle cx="744" cy="175" r="33.6" fill="rgba(220,38,38,0.82)" stroke="#1e293b" stroke-width="2.0"/>
+  <circle cx="865" cy="175" r="47.5" fill="rgba(37,99,235,0.82)" stroke="#1e293b" stroke-width="2.0"/>
+  <!-- 断裂处红色叉号 -->
+  <line x1="792" y1="169" x2="804" y2="181" stroke="#d62728" stroke-width="2.2"/>
+  <line x1="804" y1="169" x2="792" y2="181" stroke="#d62728" stroke-width="2.2"/>
+
+  <text class="math" x="744" y="180" font-size="14.5" fill="#ffffff" font-weight="600" text-anchor="middle">u = +2</text>
+  <text class="math" x="865" y="180" font-size="14.5" fill="#ffffff" font-weight="600" text-anchor="middle">u = −1</text>
+  <text class="math halo" x="744" y="128" font-size="14" fill="#b91c1c" text-anchor="middle">Ω<tspan class="math-up" dy="3" font-size="10">1</tspan></text>
+  <text class="math halo" x="865" y="114" font-size="14" fill="#1d4ed8" text-anchor="middle">Ω<tspan class="math-up" dy="3" font-size="10">2</tspan></text>
+  <text class="math halo" x="808" y="242" font-size="13.5" fill="#475569" text-anchor="middle">Ω = Ω<tspan class="math-up" dy="3" font-size="10">1</tspan><tspan dy="-3"> ⊔ Ω</tspan><tspan class="math-up" dy="3" font-size="10">2</tspan><tspan dy="-3"> (|Ω</tspan><tspan class="math-up" dy="3" font-size="10">2</tspan><tspan dy="-3">| = 2|Ω</tspan><tspan class="math-up" dy="3" font-size="10">1</tspan><tspan dy="-3">|)</tspan></text>
+
+  <!-- 下部分片常数剖面图 -->
+  <line x1="686" y1="331" x2="934" y2="331" stroke="#475569" stroke-width="1.2" marker-end="url(#arr-dark)"/>
+  <!-- 左岛 +2 平台 -->
+  <rect x="710.4" y="289" width="67.2" height="42" fill="rgba(220,38,38,0.16)"/>
+  <line x1="710.4" y1="289" x2="777.6" y2="289" stroke="#dc2626" stroke-width="2.8"/>
+  <circle cx="710.4" cy="289" r="3" fill="#dc2626"/>
+  <circle cx="777.6" cy="289" r="3" fill="#dc2626"/>
+  <!-- 右岛 -1 平台 -->
+  <rect x="817.5" y="331" width="95.0" height="21" fill="rgba(37,99,235,0.16)"/>
+  <line x1="817.5" y1="352" x2="912.5" y2="352" stroke="#2563eb" stroke-width="2.8"/>
+  <circle cx="817.5" cy="352" r="3" fill="#2563eb"/>
+  <circle cx="912.5" cy="352" r="3" fill="#2563eb"/>
+
+  <text class="math halo" x="744" y="281" font-size="13" fill="#b91c1c" text-anchor="middle">+2</text>
+  <text class="math halo" x="865" y="368" font-size="13" fill="#1d4ed8" text-anchor="middle">−1</text>
+  <text class="math" x="808" y="385" font-size="13.5" fill="#d62728" text-anchor="middle">∇u ≡ 0,  ū = 0,  <tspan class="math-up">‖</tspan>u<tspan class="math-up">‖</tspan><tspan dy="3" font-size="9.5">L<tspan class="math-up" dy="-3" font-size="7.5">2</tspan></tspan><tspan dy="0" dx="2">&gt; 0</tspan></text>
+</svg>
+</body>
+</html>

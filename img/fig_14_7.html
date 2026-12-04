@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  svg {
+    display: block;
+    margin: auto;
+  }
+  .math {
+    font-family: "Times New Roman", "Cambria Math", serif;
+    font-style: italic;
+  }
+  .math-up {
+    font-family: "Times New Roman", "Cambria Math", serif;
+    font-style: normal;
+  }
+  .txt {
+    font-family: "PingFang SC", "Microsoft YaHei", "SimSun", sans-serif;
+  }
+  .halo {
+    paint-order: stroke fill;
+    stroke: #ffffff;
+    stroke-width: 2.2px;
+    stroke-linejoin: round;
+  }
+</style>
+</head>
+<body>
+<svg width="940" height="460" viewBox="0 0 940 460" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="clipA">
+      <rect x="60" y="45" width="385" height="360"/>
+    </clipPath>
+    <clipPath id="clipB">
+      <rect x="530" y="45" width="385" height="360"/>
+    </clipPath>
+    <marker id="arr-axis" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 L1.8,3 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arr-blue-sm" markerWidth="6" markerHeight="6" refX="5" refY="2.5" orient="auto">
+      <path d="M0,0 L6,2.5 L0,5 L1.5,2.5 z" fill="#3b82f6"/>
+    </marker>
+    <marker id="arr-red-sm" markerWidth="6" markerHeight="6" refX="5" refY="2.5" orient="auto">
+      <path d="M0,0 L6,2.5 L0,5 L1.5,2.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-green-sm" markerWidth="6" markerHeight="6" refX="5" refY="2.5" orient="auto">
+      <path d="M0,0 L6,2.5 L0,5 L1.5,2.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-rho" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 L1.8,3 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <!-- ==================== PANEL (a): (p, v) PHASE PLANE ==================== -->
+  <text class="txt" x="252" y="26" font-size="14.5" font-weight="600" fill="#1e293b" text-anchor="middle">
+    (a) (<tspan class="math">p</tspan>, <tspan class="math">v</tspan>) 相平面横截相交与 <tspan class="math">C</tspan><tspan class="math-up" dy="-4" font-size="10.5">2</tspan><tspan dy="4"> 密切</tspan>
+  </text>
+
+  <!-- Gridlines Panel A -->
+  <g stroke="#f1f5f9" stroke-width="1">
+    <line x1="149.77" y1="45" x2="149.77" y2="405"/>
+    <line x1="208.08" y1="45" x2="208.08" y2="405"/>
+    <line x1="356.15" y1="45" x2="356.15" y2="405"/>
+    <line x1="415.38" y1="45" x2="415.38" y2="405"/>
+    <line x1="60" y1="212.59" x2="445" y2="212.59"/>
+    <line x1="60" y1="88.45" x2="445" y2="88.45"/>
+    <line x1="60" y1="398.79" x2="445" y2="398.79"/>
+  </g>
+  <!-- v = 0 reference line -->
+  <line x1="60" y1="336.72" x2="445" y2="336.72" stroke="#cbd5e1" stroke-width="1.2"/>
+
+  <!-- Clipped curves in Panel A -->
+  <g clip-path="url(#clipA)">
+    <!-- Isentropic continuations showing C^2 osculation and O(|tau|^3) separation -->
+    <polyline fill="none" stroke="#93c5fd" stroke-width="1.7" stroke-dasharray="6,3,1.5,3"
+      points="356.15,336.72 363.56,339.32 370.96,341.86 378.37,344.35 385.77,346.79 393.17,349.19 400.58,351.53 407.98,353.84 415.38,356.10 422.79,358.33 430.19,360.51 437.60,362.66 445.00,364.77"/>
+    <polyline fill="none" stroke="#fca5a5" stroke-width="1.8" stroke-dasharray="6,3,1.5,3"
+      points="89.62,336.72 101.46,304.38 113.31,279.18 125.15,258.41 137.00,240.65 148.85,225.10 160.69,211.24 172.54,198.71 184.38,187.26 196.23,176.71 208.08,166.92 219.92,157.78 231.77,149.21 243.62,141.12 255.46,133.48 267.31,126.22 279.15,119.30 291.00,112.70 302.85,106.39 314.69,100.33 326.54,94.51 338.38,88.91 350.23,83.50 362.08,78.29 373.92,73.24 385.77,68.36 397.62,63.63 409.46,59.04 421.31,54.57 433.15,50.24 445.00,46.02"/>
+
+    <!-- 1-wave curve Phi_L(p) -->
+    <polyline fill="none" stroke="#2563eb" stroke-width="2.5"
+      points="68.64,45.55 69.87,54.09 71.11,61.75 72.34,68.72 73.57,75.12 74.81,81.03 76.04,86.53 77.28,91.69 78.51,96.54 79.74,101.11 80.98,105.45 82.21,109.58 83.45,113.51 84.68,117.27 85.91,120.87 87.15,124.33 88.38,127.65 89.62,130.86 96.28,146.41 102.94,159.67 109.61,171.28 116.27,181.61 122.93,190.95 129.60,199.47 136.26,207.33 142.92,214.61 149.59,221.41 156.25,227.79 162.91,233.80 169.58,239.48 176.24,244.88 182.90,250.01 189.57,254.92 196.23,259.61 202.89,264.11 209.56,268.43 216.22,272.59 222.88,276.61 229.55,280.48 236.21,284.22 242.88,287.85 249.54,291.36 256.20,294.77 262.87,298.08 269.53,301.30 276.19,304.44 282.86,307.49 289.52,310.46 296.18,313.36 302.85,316.20 309.51,318.96 316.17,321.67 322.84,324.31 329.50,326.90 336.16,329.43 342.83,331.91 349.49,334.34 356.15,336.72"/>
+    <polyline fill="none" stroke="#2563eb" stroke-width="1.6"
+      points="356.15,336.72 362.08,338.80 368.00,340.85 373.92,342.86 379.85,344.84 385.77,346.79 391.69,348.71 397.62,350.60 403.54,352.47 409.46,354.30 415.38,356.11 421.31,357.90 427.23,359.66 433.15,361.39 439.08,363.10 445.00,364.80"/>
+
+    <!-- 3-wave curve Phi_R(p) -->
+    <polyline fill="none" stroke="#d62728" stroke-width="1.6"
+      points="74.81,398.65 76.04,391.81 77.28,385.41 78.51,379.38 79.74,373.69 80.98,368.30 82.21,363.17 83.45,358.28 84.68,353.61 85.91,349.14 87.15,344.84 88.38,340.71 89.62,336.72"/>
+    <polyline fill="none" stroke="#d62728" stroke-width="2.5"
+      points="89.62,336.72 96.28,317.39 102.94,300.85 109.61,286.31 116.27,273.27 122.93,261.40 129.60,250.47 136.26,240.31 142.92,230.80 149.59,221.84 156.25,213.35 162.91,205.27 169.58,197.55 176.24,190.16 182.90,183.05 189.57,176.21 196.23,169.59 202.89,163.20 209.56,157.00 216.22,150.97 222.88,145.12 229.55,139.42 236.21,133.86 242.88,128.43 249.54,123.13 256.20,117.95 262.87,112.88 269.53,107.91 276.19,103.04 282.86,98.26 289.52,93.56 296.18,88.96 302.85,84.43 309.51,79.97 316.17,75.59 322.84,71.27 329.50,67.02 336.16,62.84 342.83,58.71 349.49,54.64 356.15,50.63 362.08,47.11"/>
+
+    <!-- Projection dashed lines from star point (p*, v*) = (0.3031, 0.9275) -->
+    <line x1="149.77" y1="221.59" x2="149.77" y2="405" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,3"/>
+    <line x1="60" y1="221.59" x2="149.77" y2="221.59" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,3"/>
+  </g>
+
+  <!-- Axes Panel A -->
+  <rect x="60" y="45" width="385" height="360" fill="none" stroke="#1e293b" stroke-width="1.4"/>
+  <!-- Ticks Panel A -->
+  <g stroke="#1e293b" stroke-width="1.2">
+    <line x1="60" y1="405" x2="60" y2="410"/>
+    <line x1="208.08" y1="405" x2="208.08" y2="410"/>
+    <line x1="356.15" y1="405" x2="356.15" y2="410"/>
+    <line x1="415.38" y1="405" x2="415.38" y2="410"/>
+    <line x1="55" y1="398.79" x2="60" y2="398.79"/>
+    <line x1="55" y1="336.72" x2="60" y2="336.72"/>
+    <line x1="55" y1="212.59" x2="60" y2="212.59"/>
+    <line x1="55" y1="88.45" x2="60" y2="88.45"/>
+  </g>
+  <g class="math-up" font-size="12" fill="#334155">
+    <text x="60" y="424" text-anchor="middle">0</text>
+    <text x="149.77" y="424" text-anchor="middle" fill="#b45309" font-weight="600">0.303</text>
+    <text x="208.08" y="424" text-anchor="middle">0.5</text>
+    <text x="356.15" y="424" text-anchor="middle">1.0</text>
+    <text x="415.38" y="424" text-anchor="middle">1.2</text>
+    <text x="51" y="403" text-anchor="end">−0.5</text>
+    <text x="51" y="341" text-anchor="end">0.0</text>
+    <text x="51" y="217" text-anchor="end">1.0</text>
+    <text x="51" y="93" text-anchor="end">2.0</text>
+  </g>
+  <text class="math" x="252" y="445" font-size="16" fill="#1e293b" text-anchor="middle">p</text>
+  <text class="math" x="22" y="225" font-size="16" fill="#1e293b" text-anchor="middle" transform="rotate(-90 22 225)">v</text>
+  <text class="math halo" x="102" y="216" font-size="11.5" fill="#b45309" text-anchor="middle" font-weight="600">v<tspan class="math-up" dy="2.5" font-size="9">*</tspan><tspan class="math-up" dy="-2.5"> = 0.927</tspan></text>
+
+  <!-- 3D Density Axis emerging from (p*, v*) showing 2-Contact Jump -->
+  <line x1="149.77" y1="221.59" x2="262" y2="256" stroke="#059669" stroke-width="1.6" stroke-dasharray="4,2" marker-end="url(#arr-rho)"/>
+  <circle cx="192" cy="234.6" r="3.4" fill="#059669"/>
+  <circle cx="230" cy="246.3" r="3.4" fill="#059669" stroke="#ffffff" stroke-width="1"/>
+  <text class="math halo" x="268" y="261" font-size="14" fill="#059669">ρ</text>
+  <text class="txt halo" x="278" y="280" font-size="11.5" fill="#047857" text-anchor="middle">
+    2-接触跳跃 <tspan class="math">ρ</tspan><tspan class="math-up" dy="3" font-size="9">*L</tspan><tspan class="math-up" dy="-3">=0.426 → </tspan><tspan class="math">ρ</tspan><tspan class="math-up" dy="3" font-size="9">*R</tspan><tspan class="math-up" dy="-3">=0.266</tspan>
+  </text>
+
+  <!-- Initial states W_L, W_R and Star intersection -->
+  <circle cx="356.15" cy="336.72" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="89.62" cy="336.72" r="4.5" fill="#d62728" stroke="#ffffff" stroke-width="1.2"/>
+  <!-- Gold 5-point star at (149.77, 221.59) -->
+  <polygon points="149.77,212.59 152.27,218.69 158.85,219.15 153.80,223.39 155.38,229.80 149.77,226.29 144.16,229.80 145.74,223.39 140.69,219.15 147.27,218.69"
+           fill="#fbbf24" stroke="#92400e" stroke-width="1.3"/>
+
+  <!-- Labels Panel A -->
+  <text class="math halo" x="372" y="321" font-size="13.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">
+    W<tspan class="math-up" dy="3" font-size="10">L</tspan><tspan class="math-up" dy="-3" font-size="12"> (1.0, 0)</tspan>
+  </text>
+  <text class="math halo" x="105" y="357" font-size="13.5" font-weight="700" fill="#b91c1c" text-anchor="start">
+    W<tspan class="math-up" dy="3" font-size="10">R</tspan><tspan class="math-up" dy="-3" font-size="12"> (0.1, 0)</tspan>
+  </text>
+  <text class="math halo" x="148" y="202" font-size="13.5" font-weight="700" fill="#92400e" text-anchor="end">
+    (p<tspan class="math-up" dy="3" font-size="10">*</tspan><tspan dy="-3">, v</tspan><tspan class="math-up" dy="3" font-size="10">*</tspan><tspan dy="-3">)</tspan>
+  </text>
+  <text class="math halo" x="98" y="138" font-size="13.5" fill="#2563eb" text-anchor="start">
+    Φ<tspan class="math-up" dy="3" font-size="10">L</tspan><tspan class="math-up" dy="-3">(p)</tspan>
+    <tspan class="txt" font-size="11.5"> (1-稀疏支 </tspan><tspan class="math">R</tspan><tspan class="math-up" dy="3" font-size="9.5">1</tspan><tspan class="txt" dy="-3" font-size="11.5">)</tspan>
+  </text>
+  <text class="txt halo" x="403" y="378" font-size="11.5" fill="#2563eb" text-anchor="middle">
+    1-激波支 <tspan class="math">S</tspan><tspan class="math-up" dy="3" font-size="9.5">1</tspan>
+  </text>
+  <text class="math halo" x="282" y="75" font-size="13.5" fill="#d62728" text-anchor="end">
+    Φ<tspan class="math-up" dy="3" font-size="10">R</tspan><tspan class="math-up" dy="-3">(p)</tspan>
+    <tspan class="txt" font-size="11.5"> (3-激波支 </tspan><tspan class="math">S</tspan><tspan class="math-up" dy="3" font-size="9.5">3</tspan><tspan class="txt" dy="-3" font-size="11.5">)</tspan>
+  </text>
+  <text class="txt halo" x="108" y="388" font-size="11" fill="#d62728" text-anchor="start">
+    3-稀疏支 <tspan class="math">R</tspan><tspan class="math-up" dy="3" font-size="9">3</tspan>
+  </text>
+  <text class="txt halo" x="348" y="128" font-size="11.5" fill="#b91c1c" text-anchor="middle">
+    等熵延拓 <tspan class="math">R</tspan><tspan class="math-up" dy="3" font-size="9">3</tspan>
+  </text>
+  <line x1="348" y1="115" x2="348" y2="88" stroke="#ef4444" stroke-width="1" stroke-dasharray="2,2"/>
+
+  <!-- Compact C^2 osculation badge in open top-right corner of Panel A -->
+  <rect x="242" y="150" width="194" height="44" rx="5" fill="rgba(248,250,252,0.94)" stroke="#cbd5e1" stroke-width="1"/>
+  <text class="math" x="339" y="168" font-size="12.5" fill="#1e293b" text-anchor="middle">
+    S<tspan class="math-up" dy="3" font-size="9.5">k</tspan><tspan dy="-3">, R</tspan><tspan class="math-up" dy="3" font-size="9.5">k</tspan><tspan class="math-up" dy="-3"> ∈ C</tspan><tspan class="math-up" dy="-4" font-size="9.5">2</tspan><tspan class="math-up" dy="4"> : |S</tspan><tspan class="math-up" dy="3" font-size="9.5">k</tspan><tspan class="math-up" dy="-3"> − R</tspan><tspan class="math-up" dy="3" font-size="9.5">k</tspan><tspan class="math-up" dy="-3">| = O(|τ|</tspan><tspan class="math-up" dy="-4" font-size="9.5">3</tspan><tspan class="math-up" dy="4">)</tspan>
+  </text>
+  <text class="txt" x="339" y="186" font-size="11" fill="#475569" text-anchor="middle">
+    二阶密切吻合，三阶分岔
+  </text>
+
+
+  <!-- ==================== PANEL (b): (x, t) SPACETIME WAVE FAN ==================== -->
+  <text class="txt" x="722" y="26" font-size="14.5" font-weight="600" fill="#1e293b" text-anchor="middle">
+    (b) Sod 激波管 (<tspan class="math">x</tspan>, <tspan class="math">t</tspan>) 时空波扇与特征流场
+  </text>
+
+  <g clip-path="url(#clipB)">
+    <!-- Region fills -->
+    <polygon points="530,405 697.39,405 573.60,45 530,45" fill="rgba(37,99,235,0.04)"/>
+    <polygon points="697.39,405 573.60,45 690.04,45" fill="rgba(37,99,235,0.12)"/>
+    <polygon points="697.39,405 690.04,45 794.42,45" fill="rgba(5,150,105,0.06)"/>
+    <polygon points="697.39,405 794.42,45 880.70,45" fill="rgba(217,119,6,0.06)"/>
+    <polygon points="697.39,405 880.70,45 915,45 915,405" fill="rgba(100,116,139,0.04)"/>
+
+    <!-- 1-rarefaction interior fan rays -->
+    <g stroke="#3b82f6" stroke-width="1.2" opacity="0.8">
+      <line x1="697.39" y1="405" x2="593.01" y2="45"/>
+      <line x1="697.39" y1="405" x2="612.42" y2="45"/>
+      <line x1="697.39" y1="405" x2="631.82" y2="45"/>
+      <line x1="697.39" y1="405" x2="651.23" y2="45"/>
+      <line x1="697.39" y1="405" x2="670.63" y2="45"/>
+    </g>
+
+    <!-- 1-characteristics in W_L -->
+    <g stroke="#60a5fa" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#arr-blue-sm)">
+      <line x1="655.54" y1="405" x2="545" y2="83"/>
+      <line x1="613.70" y1="405" x2="538" y2="185"/>
+      <line x1="571.85" y1="405" x2="534" y2="295"/>
+    </g>
+
+    <!-- 2-characteristics (particle paths) on both sides of 2-contact -->
+    <g stroke="#10b981" stroke-width="1.2" stroke-dasharray="3,2.5">
+      <line x1="695.63" y1="318.6" x2="769.37" y2="45" marker-end="url(#arr-green-sm)"/>
+      <line x1="693.86" y1="232.2" x2="744.32" y2="45" marker-end="url(#arr-green-sm)"/>
+      <line x1="692.10" y1="145.8" x2="719.27" y2="45" marker-end="url(#arr-green-sm)"/>
+      <polyline fill="none" points="730.87,405 730.87,339.25 810.18,45" marker-end="url(#arr-green-sm)"/>
+      <polyline fill="none" points="764.35,405 764.35,273.50 825.94,45" marker-end="url(#arr-green-sm)"/>
+      <polyline fill="none" points="797.83,405 797.83,207.76 841.69,45" marker-end="url(#arr-green-sm)"/>
+    </g>
+
+    <!-- 3-characteristics impinging into 3-shock from both sides -->
+    <g stroke="#ef4444" stroke-width="1.25" marker-end="url(#arr-red-sm)">
+      <line x1="712.92" y1="347.4" x2="778.5" y2="244.4"/>
+      <line x1="728.44" y1="289.8" x2="862.5" y2="79.2"/>
+      <line x1="722.50" y1="405" x2="759.2" y2="285.5"/>
+      <line x1="747.61" y1="405" x2="822.4" y2="161.5"/>
+      <line x1="772.72" y1="405" x2="880.0" y2="56.0"/>
+    </g>
+
+    <!-- Main wave boundaries -->
+    <line x1="697.39" y1="405" x2="573.60" y2="45" stroke="#1d4ed8" stroke-width="2.1"/>
+    <line x1="697.39" y1="405" x2="690.04" y2="45" stroke="#1d4ed8" stroke-width="2.1"/>
+    <line x1="697.39" y1="405" x2="794.42" y2="45" stroke="#059669" stroke-width="2.5" stroke-dasharray="7,4"/>
+    <line x1="697.39" y1="405" x2="880.70" y2="45" stroke="#d62728" stroke-width="2.7"/>
+  </g>
+
+  <!-- Axes Panel B -->
+  <rect x="530" y="45" width="385" height="360" fill="none" stroke="#1e293b" stroke-width="1.4"/>
+  <!-- Ticks Panel B -->
+  <g stroke="#1e293b" stroke-width="1.2">
+    <line x1="571.85" y1="405" x2="571.85" y2="410"/>
+    <line x1="613.70" y1="405" x2="613.70" y2="410"/>
+    <line x1="697.39" y1="405" x2="697.39" y2="410"/>
+    <line x1="781.09" y1="405" x2="781.09" y2="410"/>
+    <line x1="864.78" y1="405" x2="864.78" y2="410"/>
+    <line x1="525" y1="333" x2="530" y2="333"/>
+    <line x1="525" y1="261" x2="530" y2="261"/>
+    <line x1="525" y1="189" x2="530" y2="189"/>
+    <line x1="525" y1="117" x2="530" y2="117"/>
+    <line x1="525" y1="45" x2="530" y2="45"/>
+  </g>
+  <g class="math-up" font-size="12" fill="#334155">
+    <text x="571.85" y="424" text-anchor="middle">−0.3</text>
+    <text x="613.70" y="424" text-anchor="middle">−0.2</text>
+    <text x="697.39" y="424" text-anchor="middle" font-weight="600">0</text>
+    <text x="781.09" y="424" text-anchor="middle">0.2</text>
+    <text x="864.78" y="424" text-anchor="middle">0.4</text>
+    <text x="521" y="409" text-anchor="end">0</text>
+    <text x="521" y="337" text-anchor="end">0.05</text>
+    <text x="521" y="265" text-anchor="end">0.10</text>
+    <text x="521" y="193" text-anchor="end">0.15</text>
+    <text x="521" y="121" text-anchor="end">0.20</text>
+    <text x="521" y="49" text-anchor="end">0.25</text>
+  </g>
+  <text class="math" x="722" y="445" font-size="16" fill="#1e293b" text-anchor="middle">x</text>
+  <text class="math" x="484" y="225" font-size="16" fill="#1e293b" text-anchor="middle" transform="rotate(-90 484 225)">t</text>
+
+  <!-- Diaphragm origin dot -->
+  <circle cx="697.39" cy="405" r="4" fill="#1e293b"/>
+
+  <!-- Wedge State Labels -->
+  <text class="math halo" x="562" y="345" font-size="15" font-weight="700" fill="#1e3a8a" text-anchor="middle">
+    W<tspan class="math-up" dy="3" font-size="10.5">L</tspan>
+  </text>
+  <text class="math halo" x="716" y="125" font-size="14" font-weight="700" fill="#047857" text-anchor="middle">
+    W<tspan class="math-up" dy="3" font-size="10">*L</tspan>
+  </text>
+  <text class="math halo" x="795" y="138" font-size="14" font-weight="700" fill="#b45309" text-anchor="middle">
+    W<tspan class="math-up" dy="3" font-size="10">*R</tspan>
+  </text>
+  <text class="math halo" x="886" y="338" font-size="15" font-weight="700" fill="#334155" text-anchor="middle">
+    W<tspan class="math-up" dy="3" font-size="10.5">R</tspan>
+  </text>
+
+  <!-- Wave Labels Panel B -->
+  <text class="txt halo" x="631" y="88" font-size="12" font-weight="600" fill="#1d4ed8" text-anchor="middle">1-稀疏扇</text>
+  <text class="math-up halo" x="631" y="103" font-size="10.5" fill="#1e40af" text-anchor="middle">[−1.183, −0.070]</text>
+
+  <text class="txt halo" x="742" y="66" font-size="12" font-weight="600" fill="#059669" text-anchor="middle">2-接触间断</text>
+  <text class="math halo" x="742" y="81" font-size="10.5" fill="#047857" text-anchor="middle">
+    v<tspan class="math-up" dy="2.5" font-size="8.5">*</tspan><tspan class="math-up" dy="-2.5"> = 0.927</tspan>
+  </text>
+
+  <text class="txt halo" x="886" y="135" font-size="12" font-weight="600" fill="#d62728" text-anchor="middle">3-激波</text>
+  <text class="math halo" x="886" y="150" font-size="10.5" fill="#b91c1c" text-anchor="middle">
+    s<tspan class="math-up" dy="2.5" font-size="8.5">3</tspan><tspan class="math-up" dy="-2.5"> = 1.752</tspan>
+  </text>
+</svg>
+</body>
+</html>

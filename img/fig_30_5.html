@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  svg {
+    display: block;
+    margin: auto;
+  }
+  .math {
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-style: italic;
+  }
+  .math-up {
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-style: normal;
+  }
+  .txt {
+    font-family: "PingFang SC", "Microsoft YaHei", "SimSun", sans-serif;
+  }
+  .halo {
+    paint-order: stroke;
+    stroke: #ffffff;
+    stroke-width: 2.4px;
+    stroke-linejoin: round;
+  }
+</style>
+</head>
+<body>
+<svg width="960" height="440" viewBox="0 0 960 440" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arr-emerald" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 L2,3 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-red" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 L2,3 z" fill="#d62728"/>
+    </marker>
+    <marker id="arr-blue" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto">
+      <path d="M0,0 L6.5,3 L0,6 L1.8,3 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-slate" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto">
+      <path d="M0,0 L6.5,3 L0,6 L1.8,3 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arr-amber" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto">
+      <path d="M0,0 L6.5,3 L0,6 L1.8,3 z" fill="#b45309"/>
+    </marker>
+  </defs>
+  <line x1="508" y1="22" x2="508" y2="418" stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text class="math-up" x="22" y="34" font-size="18" font-weight="bold" fill="#1e293b">(a)</text>
+  <text class="math-up" x="526" y="34" font-size="18" font-weight="bold" fill="#1e293b">(b)</text>
+  <polygon points="206.95,254.14 265.25,284.56 318.12,251.29 315.08,187.53 262.17,158.26 204.73,194.16" fill="rgba(217,119,6,0.14)" stroke="#d97706" stroke-width="2.0" stroke-dasharray="5,3"/>
+  <polygon points="316.08,124.24 204.80,130.48 262.00,222.00" fill="rgba(37,99,235,0.13)" stroke="none"/>
+  <line x1="371.20" y1="216.80" x2="454.40" y2="123.20" stroke="#334155" stroke-width="1.5"/>
+  <line x1="371.20" y1="216.80" x2="461.68" y2="289.60" stroke="#334155" stroke-width="1.5"/>
+  <line x1="454.40" y1="123.20" x2="461.68" y2="289.60" stroke="#334155" stroke-width="1.5"/>
+  <line x1="212.08" y1="317.68" x2="142.40" y2="393.60" stroke="#334155" stroke-width="1.5"/>
+  <line x1="142.40" y1="393.60" x2="267.20" y2="407.12" stroke="#334155" stroke-width="1.5"/>
+  <line x1="212.08" y1="317.68" x2="267.20" y2="407.12" stroke="#334155" stroke-width="1.5"/>
+  <line x1="69.60" y1="300.00" x2="142.40" y2="393.60" stroke="#334155" stroke-width="1.5"/>
+  <line x1="212.08" y1="317.68" x2="69.60" y2="300.00" stroke="#334155" stroke-width="1.5"/>
+  <line x1="316.08" y1="124.24" x2="251.60" y2="40.00" stroke="#334155" stroke-width="1.5"/>
+  <line x1="316.08" y1="124.24" x2="360.80" y2="34.80" stroke="#334155" stroke-width="1.5"/>
+  <line x1="360.80" y1="34.80" x2="251.60" y2="40.00" stroke="#334155" stroke-width="1.5"/>
+  <line x1="371.20" y1="216.80" x2="316.08" y2="124.24" stroke="#334155" stroke-width="1.5"/>
+  <line x1="262.00" y1="222.00" x2="316.08" y2="124.24" stroke="#334155" stroke-width="1.5"/>
+  <line x1="316.08" y1="124.24" x2="454.40" y2="123.20" stroke="#334155" stroke-width="1.5"/>
+  <line x1="454.40" y1="123.20" x2="360.80" y2="34.80" stroke="#334155" stroke-width="1.5"/>
+  <line x1="371.20" y1="216.80" x2="320.24" y2="314.56" stroke="#334155" stroke-width="1.5"/>
+  <line x1="262.00" y1="222.00" x2="320.24" y2="314.56" stroke="#334155" stroke-width="1.5"/>
+  <line x1="212.08" y1="317.68" x2="320.24" y2="314.56" stroke="#334155" stroke-width="1.5"/>
+  <line x1="262.00" y1="222.00" x2="212.08" y2="317.68" stroke="#334155" stroke-width="1.5"/>
+  <line x1="320.24" y1="314.56" x2="267.20" y2="407.12" stroke="#334155" stroke-width="1.5"/>
+  <line x1="320.24" y1="314.56" x2="461.68" y2="289.60" stroke="#334155" stroke-width="1.5"/>
+  <line x1="149.68" y1="226.16" x2="212.08" y2="317.68" stroke="#334155" stroke-width="1.5"/>
+  <line x1="262.00" y1="222.00" x2="149.68" y2="226.16" stroke="#334155" stroke-width="1.5"/>
+  <line x1="149.68" y1="226.16" x2="69.60" y2="300.00" stroke="#334155" stroke-width="1.5"/>
+  <line x1="149.68" y1="226.16" x2="64.40" y2="154.40" stroke="#334155" stroke-width="1.5"/>
+  <line x1="64.40" y1="154.40" x2="69.60" y2="300.00" stroke="#334155" stroke-width="1.5"/>
+  <line x1="316.08" y1="124.24" x2="204.80" y2="130.48" stroke="#334155" stroke-width="1.5"/>
+  <line x1="262.00" y1="222.00" x2="204.80" y2="130.48" stroke="#334155" stroke-width="1.5"/>
+  <line x1="204.80" y1="130.48" x2="251.60" y2="40.00" stroke="#334155" stroke-width="1.5"/>
+  <line x1="204.80" y1="130.48" x2="132.00" y2="60.80" stroke="#334155" stroke-width="1.5"/>
+  <line x1="251.60" y1="40.00" x2="132.00" y2="60.80" stroke="#334155" stroke-width="1.5"/>
+  <line x1="204.80" y1="130.48" x2="149.68" y2="226.16" stroke="#334155" stroke-width="1.5"/>
+  <line x1="132.00" y1="60.80" x2="64.40" y2="154.40" stroke="#334155" stroke-width="1.5"/>
+  <line x1="204.80" y1="130.48" x2="64.40" y2="154.40" stroke="#334155" stroke-width="1.5"/>
+  <line x1="320.24" y1="314.56" x2="392.00" y2="383.20" stroke="#334155" stroke-width="1.5"/>
+  <line x1="392.00" y1="383.20" x2="461.68" y2="289.60" stroke="#334155" stroke-width="1.5"/>
+  <line x1="267.20" y1="407.12" x2="392.00" y2="383.20" stroke="#334155" stroke-width="1.5"/>
+  <line x1="453.95" y1="206.58" x2="385.40" y2="145.65" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <line x1="453.95" y1="206.58" x2="388.47" y2="287.96" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <line x1="206.71" y1="382.69" x2="139.35" y2="320.86" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <line x1="206.71" y1="382.69" x2="267.01" y2="345.53" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <line x1="139.35" y1="320.86" x2="142.14" y2="298.33" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <line x1="307.47" y1="64.03" x2="258.97" y2="101.16" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <line x1="307.47" y1="64.03" x2="385.08" y2="102.84" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <line x1="315.08" y1="187.53" x2="385.40" y2="145.65" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <line x1="315.08" y1="187.53" x2="262.17" y2="158.26" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <line x1="385.08" y1="102.84" x2="385.40" y2="145.65" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <line x1="318.12" y1="251.29" x2="388.47" y2="287.96" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <line x1="318.12" y1="251.29" x2="265.25" y2="284.56" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <line x1="265.25" y1="284.56" x2="267.01" y2="345.53" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <line x1="265.25" y1="284.56" x2="206.95" y2="254.14" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <line x1="267.01" y1="345.53" x2="326.64" y2="379.70" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <line x1="388.47" y1="287.96" x2="392.51" y2="310.84" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <line x1="206.95" y1="254.14" x2="142.14" y2="298.33" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <line x1="206.95" y1="254.14" x2="204.73" y2="194.16" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <line x1="142.14" y1="298.33" x2="76.25" y2="226.87" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <line x1="76.25" y1="226.87" x2="136.74" y2="154.99" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <line x1="262.17" y1="158.26" x2="258.97" y2="101.16" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <line x1="262.17" y1="158.26" x2="204.73" y2="194.16" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <line x1="258.97" y1="101.16" x2="194.86" y2="68.00" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <line x1="194.86" y1="68.00" x2="132.94" y2="132.69" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <line x1="204.73" y1="194.16" x2="136.74" y2="154.99" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <line x1="132.94" y1="132.69" x2="136.74" y2="154.99" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <line x1="392.51" y1="310.84" x2="326.64" y2="379.70" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <line x1="262.00" y1="222.00" x2="366.21" y2="217.04" stroke="#059669" stroke-width="2.8" marker-end="url(#arr-emerald)"/>
+  <line x1="318.12" y1="251.29" x2="315.27" y2="191.52" stroke="#d62728" stroke-width="2.3" stroke-dasharray="5,3" marker-end="url(#arr-red)"/>
+  <polyline points="325.59,218.97 325.16,209.98 316.17,210.41" fill="none" stroke="#d62728" stroke-width="1.5"/>
+  <path d="M 276.27,153.13 A 15.0,15.0 0 1,0 268.51,171.85" fill="none" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <circle cx="262.00" cy="222.00" r="5.0" fill="#d62728" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="371.20" cy="216.80" r="4.0" fill="#059669" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="316.08" cy="124.24" r="2.6" fill="#334155"/>
+  <circle cx="204.80" cy="130.48" r="2.6" fill="#334155"/>
+  <circle cx="149.68" cy="226.16" r="2.6" fill="#334155"/>
+  <circle cx="212.08" cy="317.68" r="2.6" fill="#334155"/>
+  <circle cx="320.24" cy="314.56" r="2.6" fill="#334155"/>
+  <circle cx="454.40" cy="123.20" r="2.6" fill="#334155"/>
+  <circle cx="360.80" cy="34.80" r="2.6" fill="#334155"/>
+  <circle cx="251.60" cy="40.00" r="2.6" fill="#334155"/>
+  <circle cx="132.00" cy="60.80" r="2.6" fill="#334155"/>
+  <circle cx="64.40" cy="154.40" r="2.6" fill="#334155"/>
+  <circle cx="69.60" cy="300.00" r="2.6" fill="#334155"/>
+  <circle cx="142.40" cy="393.60" r="2.6" fill="#334155"/>
+  <circle cx="267.20" cy="407.12" r="2.6" fill="#334155"/>
+  <circle cx="392.00" cy="383.20" r="2.6" fill="#334155"/>
+  <circle cx="461.68" cy="289.60" r="2.6" fill="#334155"/>
+  <polygon points="206.95,249.54 211.55,254.14 206.95,258.74 202.35,254.14" fill="#f59e0b" stroke="#92400e" stroke-width="1.2"/>
+  <polygon points="265.25,279.96 269.85,284.56 265.25,289.16 260.65,284.56" fill="#f59e0b" stroke="#92400e" stroke-width="1.2"/>
+  <polygon points="318.12,246.69 322.72,251.29 318.12,255.89 313.52,251.29" fill="#f59e0b" stroke="#92400e" stroke-width="1.2"/>
+  <polygon points="315.08,182.93 319.68,187.53 315.08,192.13 310.48,187.53" fill="#f59e0b" stroke="#92400e" stroke-width="1.2"/>
+  <polygon points="262.17,153.66 266.77,158.26 262.17,162.86 257.57,158.26" fill="#f59e0b" stroke="#92400e" stroke-width="1.2"/>
+  <polygon points="204.73,189.56 209.33,194.16 204.73,198.76 200.13,194.16" fill="#f59e0b" stroke="#92400e" stroke-width="1.2"/>
+  <text class="math halo" x="248.0" y="211.0" font-size="16" fill="#d62728" text-anchor="end">v<tspan dy="4" font-size="11">i</tspan><tspan dy="-4"> (φ</tspan><tspan dy="4" font-size="11">i</tspan><tspan dy="-4">)</tspan></text>
+  <text class="math halo" x="380.2" y="221.8" font-size="16" fill="#059669" text-anchor="start">v<tspan dy="4" font-size="11">j</tspan></text>
+  <text class="math halo" x="294.6" y="239.4" font-size="15" fill="#059669" text-anchor="middle">e<tspan dy="4" font-size="11">ij</tspan><tspan dy="-4"> (E</tspan><tspan dy="4" font-size="11">ij</tspan><tspan dy="-4">)</tspan></text>
+  <text class="math halo" x="324.1" y="181.5" font-size="15" fill="#92400e" text-anchor="start">c<tspan dy="4" font-size="11">+</tspan></text>
+  <text class="math halo" x="327.1" y="261.3" font-size="15" fill="#92400e" text-anchor="start">c<tspan dy="4" font-size="11">−</tspan></text>
+  <text class="math halo" x="305.1" y="205.5" font-size="15" fill="#d62728" text-anchor="end">⋆e<tspan dy="4" font-size="11">ij</tspan></text>
+  <text class="math halo" x="284.2" y="141.3" font-size="15" fill="#2563eb" text-anchor="start">f<tspan dy="4" font-size="11">ijk</tspan><tspan dy="-4"> (B</tspan><tspan dy="4" font-size="11">ijk</tspan><tspan dy="-4">)</tspan></text>
+  <text class="math halo" x="260.2" y="187.3" font-size="13" fill="#92400e" text-anchor="middle">⋆f<tspan dy="3" font-size="10">ijk</tspan></text>
+  <text class="math halo" x="204.8" y="268.8" font-size="16" fill="#b45309" text-anchor="middle">⋆v<tspan dy="4" font-size="11">i</tspan></text>
+  <text class="math halo" x="394" y="34" font-size="14" fill="#334155">K : <tspan class="txt" font-size="13">原始单纯网格</tspan></text>
+  <text class="math halo" x="394" y="54" font-size="14" fill="#b45309">⋆K : <tspan class="txt" font-size="13">Voronoi 对偶</tspan></text>
+  <rect x="530" y="180" width="412" height="100" rx="10" fill="rgba(217,119,6,0.07)" stroke="#d97706" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <text class="txt halo" x="736" y="200" font-size="12" fill="#b45309" text-anchor="middle">度量隔离带 · 对角 Hodge 星 <tspan class="math" font-size="13">⋆</tspan><tspan class="math" dy="3" font-size="10">k</tspan></text>
+  <path d="M 595,107 Q 735,44 875,107" fill="none" stroke="#d62728" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arr-red)"/>
+  <text class="math halo" x="735" y="69" font-size="16" fill="#d62728" text-anchor="middle">d<tspan dy="4" font-size="11">1</tspan><tspan dy="-4"> d</tspan><tspan dy="4" font-size="11">0</tspan><tspan dy="-4"> ≡ 0</tspan></text>
+  <rect x="547" y="111" width="76" height="48" rx="8" fill="#f8fafc" stroke="#1e293b" stroke-width="1.8"/>
+  <text class="math" x="585" y="133" font-size="18" fill="#1e293b" text-anchor="middle">C<tspan dy="-7" font-size="12">0</tspan><tspan dy="7">(K)</tspan></text>
+  <text class="math" x="585" y="152" font-size="12" fill="#475569" text-anchor="middle">φᵢ</text>
+  <rect x="697" y="111" width="76" height="48" rx="8" fill="#f8fafc" stroke="#1e293b" stroke-width="1.8"/>
+  <text class="math" x="735" y="133" font-size="18" fill="#1e293b" text-anchor="middle">C<tspan dy="-7" font-size="12">1</tspan><tspan dy="7">(K)</tspan></text>
+  <text class="math" x="735" y="152" font-size="12" fill="#475569" text-anchor="middle">Eᵢⱼ</text>
+  <rect x="847" y="111" width="76" height="48" rx="8" fill="#f8fafc" stroke="#1e293b" stroke-width="1.8"/>
+  <text class="math" x="885" y="133" font-size="18" fill="#1e293b" text-anchor="middle">C<tspan dy="-7" font-size="12">2</tspan><tspan dy="7">(K)</tspan></text>
+  <text class="math" x="885" y="152" font-size="12" fill="#475569" text-anchor="middle">Bᵢⱼₖ</text>
+  <line x1="625" y1="135" x2="691" y2="135" stroke="#1e293b" stroke-width="2.0" marker-end="url(#arr-slate)"/>
+  <text class="math halo" x="660.0" y="124" font-size="15" fill="#059669" text-anchor="middle">d<tspan dy="4" font-size="11">0</tspan></text>
+  <text class="math-up halo" x="660.0" y="153" font-size="11" fill="#64748b" text-anchor="middle">{−1,0,+1}</text>
+  <line x1="775" y1="135" x2="841" y2="135" stroke="#1e293b" stroke-width="2.0" marker-end="url(#arr-slate)"/>
+  <text class="math halo" x="810.0" y="124" font-size="15" fill="#2563eb" text-anchor="middle">d<tspan dy="4" font-size="11">1</tspan></text>
+  <text class="math-up halo" x="810.0" y="153" font-size="11" fill="#64748b" text-anchor="middle">{−1,0,+1}</text>
+  <rect x="547" y="303" width="76" height="44" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="1.8"/>
+  <text class="math" x="585" y="331" font-size="18" fill="#92400e" text-anchor="middle">C<tspan dy="-7" font-size="12">2</tspan><tspan dy="7">(⋆K)</tspan></text>
+  <rect x="697" y="303" width="76" height="44" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="1.8"/>
+  <text class="math" x="735" y="331" font-size="18" fill="#92400e" text-anchor="middle">C<tspan dy="-7" font-size="12">1</tspan><tspan dy="7">(⋆K)</tspan></text>
+  <rect x="847" y="303" width="76" height="44" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="1.8"/>
+  <text class="math" x="885" y="331" font-size="18" fill="#92400e" text-anchor="middle">C<tspan dy="-7" font-size="12">0</tspan><tspan dy="7">(⋆K)</tspan></text>
+  <line x1="845" y1="325" x2="779" y2="325" stroke="#b45309" stroke-width="2.0" marker-end="url(#arr-amber)"/>
+  <text class="math halo" x="810.0" y="314" font-size="15" fill="#b45309" text-anchor="middle">−d<tspan dy="4" font-size="11">1</tspan><tspan dy="-9" font-size="11">⊤</tspan></text>
+  <line x1="695" y1="325" x2="629" y2="325" stroke="#b45309" stroke-width="2.0" marker-end="url(#arr-amber)"/>
+  <text class="math halo" x="660.0" y="314" font-size="15" fill="#b45309" text-anchor="middle">d<tspan dy="4" font-size="11">0</tspan><tspan dy="-9" font-size="11">⊤</tspan></text>
+  <line x1="585" y1="161" x2="585" y2="297" stroke="#b45309" stroke-width="2.0" marker-end="url(#arr-amber)"/>
+  <text class="math halo" x="585" y="229" font-size="16" fill="#92400e" text-anchor="middle">⋆₀</text>
+  <text class="math-up halo" x="585" y="253" font-size="12" fill="#78350f" text-anchor="middle">diag<tspan class="math">(|⋆vᵢ|)</tspan></text>
+  <line x1="735" y1="161" x2="735" y2="297" stroke="#b45309" stroke-width="2.0" marker-end="url(#arr-amber)"/>
+  <text class="math halo" x="735" y="229" font-size="16" fill="#92400e" text-anchor="middle">⋆₁</text>
+  <text class="math-up halo" x="735" y="253" font-size="12" fill="#78350f" text-anchor="middle">diag<tspan class="math">(|⋆eᵢⱼ|/|eᵢⱼ|)</tspan></text>
+  <line x1="885" y1="161" x2="885" y2="297" stroke="#b45309" stroke-width="2.0" marker-end="url(#arr-amber)"/>
+  <text class="math halo" x="885" y="229" font-size="16" fill="#92400e" text-anchor="middle">⋆₂</text>
+  <text class="math-up halo" x="885" y="253" font-size="12" fill="#78350f" text-anchor="middle">diag<tspan class="math">(1/|fᵢⱼₖ|)</tspan></text>
+  <text class="math" x="735" y="388" font-size="15" fill="#1e293b" text-anchor="middle">Δ<tspan dy="4" font-size="11">H,DEC</tspan><tspan dy="-4"> = ⋆</tspan><tspan dy="4" font-size="11">0</tspan><tspan dy="-9" font-size="11">−1</tspan><tspan dy="5"> d</tspan><tspan dy="4" font-size="11">0</tspan><tspan dy="-9" font-size="11">⊤</tspan><tspan dy="5"> ⋆</tspan><tspan dy="4" font-size="11">1</tspan><tspan dy="-4"> d</tspan><tspan dy="4" font-size="11">0</tspan></text>
+</svg>
+</body>
+</html>

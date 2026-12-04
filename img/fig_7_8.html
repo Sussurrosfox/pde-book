@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  svg {
+    display: block;
+    margin: auto;
+  }
+  .math {
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-style: italic;
+  }
+  .math-up {
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-style: normal;
+  }
+  .txt {
+    font-family: "PingFang SC", "Microsoft YaHei", "SimSun", sans-serif;
+  }
+  .halo {
+    paint-order: stroke;
+    stroke: #ffffff;
+    stroke-width: 2.3px;
+    stroke-linejoin: round;
+  }
+</style>
+</head>
+<body>
+<svg width="940" height="450" viewBox="0 0 940 450" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="clip-a">
+      <rect x="35" y="55" width="405" height="350" rx="6"/>
+    </clipPath>
+    <clipPath id="clip-b">
+      <rect x="490" y="55" width="405" height="350" rx="6"/>
+    </clipPath>
+    <marker id="arr-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 L2,3 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-cyan" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 L2,3 z" fill="#0284c7"/>
+    </marker>
+    <marker id="arr-gold" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 L2,3 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-red" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto">
+      <path d="M0,0.5 L6.5,3 L0,5.5 L1.8,3 z" fill="#d62728"/>
+    </marker>
+    <radialGradient id="grad-blueshift" cx="80%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#2563eb" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#2563eb" stop-opacity="0.0"/>
+    </radialGradient>
+    <radialGradient id="grad-redshift" cx="20%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#d62728" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#d62728" stop-opacity="0.0"/>
+    </radialGradient>
+    <linearGradient id="mach-wake" x1="100%" y1="50%" x2="0%" y2="50%">
+      <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.32"/>
+      <stop offset="45%" stop-color="#38bdf8" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#bae6fd" stop-opacity="0.08"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 子图标题 -->
+  <text class="txt" x="237.5" y="34" font-size="15.5" font-weight="600" fill="#1e293b" text-anchor="middle">
+    (a) 亚光速/亚音速 <tspan class="math">v</tspan> = 0.6<tspan class="math">c</tspan> &lt; <tspan class="math">c</tspan>（多普勒频移，唯一推迟根）
+  </text>
+  <text class="txt" x="692.5" y="34" font-size="15.5" font-weight="600" fill="#1e293b" text-anchor="middle">
+    (b) 超光速/超音速 <tspan class="math">v</tspan> = 1.5<tspan class="math">c</tspan> &gt; <tspan class="math">c</tspan>（契伦科夫锥，双重推迟根）
+  </text>
+
+  <!-- ==================== 子图 (a) ==================== -->
+  <rect x="35" y="55" width="405" height="350" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <g clip-path="url(#clip-a)">
+    <!-- 前向蓝移与后向红移柔和晕染 -->
+    <ellipse cx="348" cy="230" rx="72" ry="110" fill="url(#grad-blueshift)"/>
+    <ellipse cx="115" cy="230" rx="95" ry="145" fill="url(#grad-redshift)"/>
+    <!-- 运动轴 -->
+    <line x1="35" y1="230" x2="440" y2="230" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="4,3"/>
+
+    <!-- 严格大套小历史波前圆 k=1..7 -->
+    <circle cx="210.2" cy="230" r="161" fill="none" stroke="#2563eb" stroke-width="1.3" opacity="0.32"/>
+    <circle cx="224.0" cy="230" r="138" fill="none" stroke="#2563eb" stroke-width="1.4" opacity="0.42"/>
+    <circle cx="237.8" cy="230" r="115" fill="none" stroke="#2563eb" stroke-width="1.5" opacity="0.52"/>
+    <circle cx="251.6" cy="230" r="92"  fill="none" stroke="#2563eb" stroke-width="1.6" opacity="0.64"/>
+    <circle cx="265.4" cy="230" r="69"  fill="none" stroke="#2563eb" stroke-width="1.8" opacity="0.76"/>
+    <circle cx="279.2" cy="230" r="46"  fill="none" stroke="#2563eb" stroke-width="2.0" opacity="0.88"/>
+    <circle cx="293.0" cy="230" r="23"  fill="none" stroke="#2563eb" stroke-width="2.2" opacity="1.0"/>
+
+    <!-- 历史发射点 -->
+    <circle cx="210.2" cy="230" r="2.6" fill="#64748b" opacity="0.5"/>
+    <circle cx="224.0" cy="230" r="2.6" fill="#64748b" opacity="0.58"/>
+    <circle cx="237.8" cy="230" r="2.8" fill="#64748b" opacity="0.66"/>
+    <circle cx="251.6" cy="230" r="2.9" fill="#475569" opacity="0.74"/>
+    <circle cx="265.4" cy="230" r="3.0" fill="#475569" opacity="0.82"/>
+    <circle cx="279.2" cy="230" r="3.1" fill="#334155" opacity="0.90"/>
+    <circle cx="293.0" cy="230" r="3.2" fill="#1e293b"/>
+
+    <!-- 当前粒子及速度矢量 -->
+    <line x1="306.8" y1="230" x2="365.0" y2="230" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arr-blue)"/>
+    <circle cx="306.8" cy="230" r="5.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.6"/>
+  </g>
+
+  <!-- 子图 (a) 标注 -->
+  <text class="math halo" x="345" y="218" font-size="16" fill="#1d4ed8" text-anchor="middle"><tspan font-weight="bold">v</tspan></text>
+  <text class="txt halo" x="392" y="138" font-size="13.5" fill="#1d4ed8" text-anchor="middle">前向蓝移</text>
+  <text class="math halo" x="392" y="160" font-size="15.5" fill="#1d4ed8" text-anchor="middle">ω<tspan class="math-up" dy="4" font-size="11">+</tspan><tspan dy="-4"> = </tspan><tspan class="math-up">ω</tspan><tspan class="math-up" dy="4" font-size="11">0</tspan><tspan dy="-4">/(1−v/c)</tspan></text>
+  <text class="txt halo" x="108" y="138" font-size="13.5" fill="#b91c1c" text-anchor="middle">后向红移</text>
+  <text class="math halo" x="108" y="160" font-size="15.5" fill="#b91c1c" text-anchor="middle">ω<tspan class="math-up" dy="4" font-size="11">−</tspan><tspan dy="-4"> = </tspan><tspan class="math-up">ω</tspan><tspan class="math-up" dy="4" font-size="11">0</tspan><tspan dy="-4">/(1+v/c)</tspan></text>
+  <text class="math halo" x="307" y="252" font-size="14.5" fill="#1e293b" text-anchor="middle"><tspan font-weight="bold">r</tspan><tspan class="math-up" dy="3" font-size="10">s</tspan><tspan dy="-3">(0)</tspan></text>
+
+  <!-- ==================== 子图 (b) ==================== -->
+  <rect x="490" y="55" width="405" height="350" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <g clip-path="url(#clip-b)">
+    <!-- 马赫锥内尾迹填充 (自 (784.4,230) 向左张开至面板上下界) -->
+    <polygon points="784.4,230 589.0,55.2 490,55.2 490,404.8 589.0,404.8" fill="url(#mach-wake)"/>
+
+    <!-- 运动轴 -->
+    <line x1="490" y1="230" x2="895" y2="230" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="4,3"/>
+
+    <!-- 历史波前圆环簇 k=1..8 -->
+    <circle cx="536.0" cy="230" r="165.6" fill="none" stroke="#0284c7" stroke-width="1.2" opacity="0.28"/>
+    <circle cx="567.0" cy="230" r="144.9" fill="none" stroke="#0284c7" stroke-width="1.3" opacity="0.35"/>
+    <circle cx="598.1" cy="230" r="124.2" fill="none" stroke="#0284c7" stroke-width="1.4" opacity="0.42"/>
+    <circle cx="629.1" cy="230" r="103.5" fill="none" stroke="#0284c7" stroke-width="1.5" opacity="0.50"/>
+    <circle cx="660.2" cy="230" r="82.8"  fill="none" stroke="#0284c7" stroke-width="1.6" opacity="0.58"/>
+    <circle cx="691.2" cy="230" r="62.1"  fill="none" stroke="#0284c7" stroke-width="1.7" opacity="0.68"/>
+    <circle cx="722.3" cy="230" r="41.4"  fill="none" stroke="#0284c7" stroke-width="1.8" opacity="0.78"/>
+    <circle cx="753.4" cy="230" r="20.7"  fill="none" stroke="#0284c7" stroke-width="1.9" opacity="0.88"/>
+
+    <!-- 马赫/契伦科夫激波包络母线 -->
+    <line x1="784.4" y1="230" x2="589.0" y2="55.2"  stroke="#0284c7" stroke-width="2.6"/>
+    <line x1="784.4" y1="230" x2="589.0" y2="404.8" stroke="#0284c7" stroke-width="2.6"/>
+
+    <!-- 垂直于上锥面的契伦科夫辐射射线与直角符号 -->
+    <polyline points="692.5,147.8 701.1,138.2 710.7,146.8" fill="none" stroke="#64748b" stroke-width="1.4"/>
+    <line x1="702.1" y1="156.4" x2="764.2" y2="156.4" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4,3"/>
+    <line x1="702.1" y1="156.4" x2="746.6" y2="106.7" stroke="#d97706" stroke-width="2.3" marker-end="url(#arr-gold)"/>
+    <!-- 马赫半顶角 theta_M 弧线 (在顶点 (784.4, 230) 左侧, 半径 34) -->
+    <path d="M750.4 230 A34 34 0 0 1 759.1 207.3" fill="none" stroke="#0284c7" stroke-width="1.6"/>
+    <!-- 契伦科夫角 theta_C 弧线 -->
+    <path d="M730.1 156.4 A28 28 0 0 0 720.8 135.5" fill="none" stroke="#d97706" stroke-width="1.6"/>
+
+    <!-- 下半锥内双根示范点 P(-1.6, -1.0) = (710.8, 276) 与唯二经过 P 的两只历史圆 -->
+    <circle cx="715.1" cy="230" r="46.2"  fill="none" stroke="#059669" stroke-width="2.1"/>
+    <circle cx="588.7" cy="230" r="130.4" fill="none" stroke="#d62728" stroke-width="2.1"/>
+    <line x1="715.1" y1="230" x2="710.8" y2="276.0" stroke="#059669" stroke-width="1.7" stroke-dasharray="4,3"/>
+    <line x1="588.7" y1="230" x2="710.8" y2="276.0" stroke="#d62728" stroke-width="1.7" stroke-dasharray="4,3"/>
+
+    <!-- 双根历史发射点 -->
+    <circle cx="715.1" cy="230" r="3.8" fill="#059669" stroke="#ffffff" stroke-width="1.2"/>
+    <circle cx="588.7" cy="230" r="3.8" fill="#d62728" stroke="#ffffff" stroke-width="1.2"/>
+
+    <!-- 双根观测点 P (红星) -->
+    <polygon points="710.8,269.2 712.7,273.5 717.4,274.0 713.9,277.1 714.9,281.7 710.8,279.3 706.7,281.7 707.7,277.1 704.2,274.0 708.9,273.5"
+             fill="#d62728" stroke="#ffffff" stroke-width="1.1"/>
+
+    <!-- 当前超光速粒子与速度矢量 -->
+    <line x1="784.4" y1="230" x2="862.0" y2="230" stroke="#0284c7" stroke-width="2.5" marker-end="url(#arr-cyan)"/>
+    <circle cx="784.4" cy="230" r="5.6" fill="#0284c7" stroke="#ffffff" stroke-width="1.6"/>
+  </g>
+
+  <!-- 子图 (b) 标注 -->
+  <text class="math halo" x="826" y="218" font-size="16" fill="#0284c7" text-anchor="middle"><tspan font-weight="bold">v</tspan> = 1.5<tspan class="math-up">c</tspan></text>
+  <text class="txt halo" x="816" y="114" font-size="13.5" fill="#475569" text-anchor="middle">绝对静默区</text>
+  <text class="math halo" x="816" y="134" font-size="15" fill="#475569" text-anchor="middle">u ≡ 0</text>
+
+  <text class="math halo" x="748" y="218" font-size="15" fill="#0369a1" text-anchor="end">θ<tspan class="math-up" dy="3" font-size="10.5">M</tspan></text>
+  <text class="math halo" x="752" y="142" font-size="15.5" fill="#b45309" text-anchor="start">θ<tspan class="math-up" dy="3" font-size="11">C</tspan></text>
+  <text class="math halo" x="752" y="96" font-size="14.5" fill="#b45309" text-anchor="middle">cos θ<tspan class="math-up" dy="3" font-size="10">C</tspan><tspan dy="-3"> = c/v</tspan></text>
+  <text class="math halo" x="625" y="76" font-size="14.5" fill="#0369a1" text-anchor="start">sin θ<tspan class="math-up" dy="3" font-size="10">M</tspan><tspan dy="-3"> = c/v</tspan></text>
+
+  <!-- 双根观测点 P 与两发射时刻标注 -->
+  <text class="math halo" x="701" y="294" font-size="16" fill="#d62728" text-anchor="end">P</text>
+  <text class="math halo" x="713" y="216" font-size="14" fill="#059669" text-anchor="end"><tspan font-weight="bold">r</tspan><tspan class="math-up" dy="3" font-size="10">s</tspan><tspan dy="-3">(τ</tspan><tspan class="math-up" dy="3" font-size="10">+</tspan><tspan dy="-3">)</tspan></text>
+  <text class="math halo" x="582" y="217" font-size="14" fill="#d62728" text-anchor="end"><tspan font-weight="bold">r</tspan><tspan class="math-up" dy="3" font-size="10">s</tspan><tspan dy="-3">(τ</tspan><tspan class="math-up" dy="3" font-size="10">−</tspan><tspan dy="-3">)</tspan></text>
+
+  <!-- 坐标轴微标 -->
+  <text class="math" x="432" y="423" font-size="15" fill="#475569" text-anchor="end">x<tspan class="math-up" dy="3" font-size="11">1</tspan></text>
+  <text class="math" x="887" y="423" font-size="15" fill="#475569" text-anchor="end">x<tspan class="math-up" dy="3" font-size="11">1</tspan></text>
+  <text class="math" x="24" y="68" font-size="15" fill="#475569" text-anchor="end">x<tspan class="math-up" dy="3" font-size="11">2</tspan></text>
+  <text class="math" x="480" y="68" font-size="15" fill="#475569" text-anchor="end">x<tspan class="math-up" dy="3" font-size="11">2</tspan></text>
+</svg>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  svg {
+    display: block;
+    margin: auto;
+  }
+  .math {
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-style: italic;
+  }
+  .math-up {
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-style: normal;
+  }
+  .txt {
+    font-family: "PingFang SC", "Microsoft YaHei", "SimSun", sans-serif;
+  }
+  .halo {
+    paint-order: stroke;
+    stroke: #ffffff;
+    stroke-width: 3.5px;
+    stroke-linejoin: round;
+  }
+</style>
+</head>
+<body>
+<svg width="980" height="500" viewBox="0 0 980 500" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="grad-cyl" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.22"/>
+      <stop offset="50%" stop-color="#fbbf24" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#d97706" stop-opacity="0.20"/>
+    </linearGradient>
+    <radialGradient id="grad-sph4" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.24"/>
+      <stop offset="70%" stop-color="#38bdf8" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0.24"/>
+    </radialGradient>
+    <marker id="arr-axis" markerWidth="6" markerHeight="6" refX="4.5" refY="2.5" orient="auto">
+      <path d="M0,0 L5.5,2.5 L0,5 L1.2,2.5 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arr-mag" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 L1.5,3 z" fill="#db2777"/>
+    </marker>
+  </defs>
+
+  <!-- ==================== 左侧：3D Hadamard 降维几何透视图 ==================== -->
+  <text x="340" y="28" font-size="16" font-weight="600" fill="#0f172a" text-anchor="middle" class="txt">
+    <tspan class="math-up" font-weight="700">(a)</tspan> 三维升维柱源与球壳斜交几何（<tspan class="math">ct &gt; |x| + δ</tspan>）
+  </text>
+
+  <!-- 1. 下半截发光圆柱 (y3 < 0) -->
+  <path d="M245.8,402.3 L292.6,402.3 L292.6,234.0 L245.8,234.0 Z" fill="url(#grad-cyl)" stroke="#d97706" stroke-width="1.2" stroke-opacity="0.65"/>
+  <path d="M287.1,408.0 L288.9,407.1 L290.4,406.1 L291.5,405.0 L292.2,403.9 L292.6,402.7 L292.5,401.6 L292.0,400.5 L291.2,399.3 L289.9,398.3 L288.4,397.3 L286.4,396.4 L284.2,395.6 L281.8,395.0 L279.1,394.4 L276.2,394.0 L273.3,393.7 L270.2,393.6 L267.2,393.6 L264.1,393.8 L261.2,394.1 L258.4,394.6 L255.8,395.2 L253.4,395.9 L251.3,396.7 L249.5,397.6 L248.0,398.6 L246.9,399.7 L246.1,400.8 L245.8,402.0 L245.9,403.1 L246.3,404.2 L247.2,405.3 L248.4,406.4 L250.0,407.4 L251.9,408.3 L254.1,409.1 L256.6,409.7 L259.3,410.3 L262.2,410.7 L265.1,411.0 L268.2,411.1 L271.2,411.1 L274.3,410.9 L277.2,410.6 L280.0,410.1 L282.6,409.5 L285.0,408.8 L287.1,408.0"
+        fill="rgba(251, 191, 36, 0.25)" stroke="#d97706" stroke-width="1.3" stroke-dasharray="3,2"/>
+
+  <!-- 2. 水平二维世界平面 {y3 = 0} -->
+  <path d="M61.2,259.8 L371.9,357.4 L612.6,250.0 L301.9,152.3 L61.2,259.8"
+        fill="rgba(226, 232, 240, 0.42)" stroke="#94a3b8" stroke-width="1.2"/>
+  <g stroke="#cbd5e1" stroke-width="0.8">
+    <path d="M69.2,262.3 L309.9,154.8"/><path d="M128.9,281.1 L369.6,173.6"/>
+    <path d="M188.7,299.8 L429.4,192.4"/><path d="M248.4,318.6 L489.1,211.2"/>
+    <path d="M308.2,337.4 L548.9,230.0"/><path d="M367.9,356.2 L608.6,248.7"/>
+    <path d="M81.3,250.8 L392.0,348.5"/><path d="M131.4,228.4 L442.1,326.1"/>
+    <path d="M181.6,206.1 L492.3,303.7"/><path d="M231.7,183.7 L542.4,281.3"/>
+    <path d="M281.8,161.3 L592.5,259.0"/>
+  </g>
+
+  <!-- 水平面上二维源圆盘 B2(0, δ) -->
+  <path d="M287.1,239.2 L288.9,238.3 L290.4,237.3 L291.5,236.2 L292.2,235.1 L292.6,234.0 L292.5,232.8 L292.0,231.7 L291.2,230.6 L289.9,229.6 L288.4,228.6 L286.4,227.7 L284.2,226.9 L281.8,226.2 L279.1,225.7 L276.2,225.2 L273.3,225.0 L270.2,224.8 L267.2,224.9 L264.1,225.0 L261.2,225.4 L258.4,225.8 L255.8,226.4 L253.4,227.1 L251.3,228.0 L249.5,228.9 L248.0,229.9 L246.9,231.0 L246.1,232.1 L245.8,233.2 L245.9,234.4 L246.3,235.5 L247.2,236.6 L248.4,237.6 L250.0,238.6 L251.9,239.5 L254.1,240.3 L256.6,241.0 L259.3,241.5 L262.2,242.0 L265.1,242.2 L268.2,242.4 L271.2,242.3 L274.3,242.2 L277.2,241.8 L280.0,241.4 L282.6,240.8 L285.0,240.1 L287.1,239.2"
+        fill="#f97316" fill-opacity="0.78" stroke="#c2410c" stroke-width="1.6"/>
+
+  <!-- 水平面坐标轴 y1, y2 -->
+  <line x1="269.2" y1="233.6" x2="321.0" y2="249.9" stroke="#1e293b" stroke-width="1.3" marker-end="url(#arr-axis)"/>
+  <line x1="269.2" y1="233.6" x2="312.6" y2="214.2" stroke="#1e293b" stroke-width="1.3" marker-end="url(#arr-axis)"/>
+
+  <!-- 3. 上半截发光圆柱 (y3 > 0) -->
+  <path d="M245.8,234.0 L292.6,234.0 L292.6,64.9 L245.8,64.9 Z" fill="url(#grad-cyl)" stroke="#d97706" stroke-width="1.2" stroke-opacity="0.75"/>
+  <path d="M287.1,70.5 L288.9,69.6 L290.4,68.6 L291.5,67.5 L292.2,66.4 L292.6,65.2 L292.5,64.1 L292.0,63.0 L291.2,61.9 L289.9,60.8 L288.4,59.8 L286.4,58.9 L284.2,58.1 L281.8,57.5 L279.1,56.9 L276.2,56.5 L273.3,56.2 L270.2,56.1 L267.2,56.1 L264.1,56.3 L261.2,56.6 L258.4,57.1 L255.8,57.7 L253.4,58.4 L251.3,59.2 L249.5,60.1 L248.0,61.1 L246.9,62.2 L246.1,63.3 L245.8,64.5 L245.9,65.6 L246.3,66.8 L247.2,67.9 L248.4,68.9 L250.0,69.9 L251.9,70.8 L254.1,71.6 L256.6,72.2 L259.3,72.8 L262.2,73.2 L265.1,73.5 L268.2,73.6 L271.2,73.6 L274.3,73.4 L277.2,73.1 L280.0,72.6 L282.6,72.0 L285.0,71.3 L287.1,70.5"
+        fill="rgba(251, 191, 36, 0.35)" stroke="#d97706" stroke-width="1.4"/>
+
+  <!-- 竖直虚拟升维轴 y3 -->
+  <line x1="269.2" y1="421.6" x2="269.2" y2="42" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#arr-axis)"/>
+
+  <!-- 4. 三维 Kirchhoff 球壳 ∂B3(x̄, ct) -->
+  <circle cx="356.8" cy="261.1" r="166.4" fill="url(#grad-sph4)" stroke="#0284c7" stroke-width="1.6"/>
+  <!-- 球面经纬线 -->
+  <g fill="none" stroke="rgba(2,132,199,0.28)" stroke-width="1.0">
+    <path d="M484.3,301.2 L483.8,287.6 L482.4,273.8 L480.0,259.9 L476.6,246.0 L472.4,232.3 L467.2,218.7 L461.2,205.5 L454.5,192.7 L447.0,180.4 L438.8,168.7 L429.9,157.7 L420.6,147.6 L410.7,138.3 L400.4,129.9 L389.8,122.5 L379.0,116.2 L367.9,110.9 L356.8,106.9 L345.7,104.0 L334.7,102.3 L323.8,101.8 L313.2,102.5 L303.0,104.4 L293.1,107.5 L283.7,111.8 L274.9,117.2 L266.7,123.7 L259.2,131.3 L252.4,139.8 L246.4,149.3 L241.3,159.6 L237.0,170.7 L233.7,182.5 L231.3,194.9 L229.8,207.8 L229.4,221.1 L229.8,234.7 L231.3,248.5 L233.7,262.4 L237.0,276.3 L241.3,290.0 L246.4,303.6 L252.4,316.8 L259.2,329.6 L266.7,341.9 L274.9,353.6 L283.7,364.5 L293.1,374.7 L303.0,384.0 L313.2,392.4 L323.8,399.8 L334.7,406.1 L345.7,411.4 L356.8,415.4 L367.9,418.3 L379.0,420.0 L389.8,420.5 L400.4,419.8 L410.7,417.9 L420.6,414.8 L429.9,410.5 L438.8,405.1 L447.0,398.6 L454.5,391.0 L461.2,382.5 L467.2,373.0 L472.4,362.7 L476.6,351.6 L480.0,339.8 L482.4,327.4 L483.8,314.5 L484.3,301.2"/>
+    <path d="M461.2,205.5 L468.5,201.9 L474.9,198.2 L480.4,194.2 L484.9,190.1 L488.5,185.9 L491.1,181.5 L492.6,177.1 L493.1,172.7 L492.6,168.2 L491.1,163.8 L488.5,159.4 L484.9,155.2 L480.4,151.1 L474.9,147.1 L468.5,143.4 L461.2,139.8 L453.2,136.5 L444.4,133.5 L435.0,130.8 L425.0,128.4 L414.4,126.4 L403.4,124.7 L392.1,123.3 L380.5,122.4 L368.7,121.8 L356.8,121.6 L344.9,121.8 L333.2,122.4 L321.5,123.3 L310.2,124.7 L299.2,126.4 L288.7,128.4 L278.6,130.8 L269.2,133.5 L260.4,136.5 L252.4,139.8 L245.2,143.4 L238.8,147.1 L233.3,151.1 L228.7,155.2 L225.2,159.4 L222.6,163.8 L221.0,168.2 L220.5,172.7 L221.0,177.1 L222.6,181.5 L225.2,185.9 L228.7,190.1 L233.3,194.2 L238.8,198.2 L245.2,201.9 L252.4,205.5 L260.4,208.8 L269.2,211.8 L278.6,214.5 L288.7,216.9 L299.2,218.9 L310.2,220.6 L321.5,222.0 L333.2,222.9 L344.9,223.5 L356.8,223.7 L368.7,223.5 L380.5,222.9 L392.1,222.0 L403.4,220.6 L414.4,218.9 L425.0,216.9 L435.0,214.5 L444.4,211.8 L453.2,208.8 L461.2,205.5"/>
+    <path d="M461.2,382.5 L468.5,378.9 L474.9,375.2 L480.4,371.2 L484.9,367.1 L488.5,362.9 L491.1,358.5 L492.6,354.1 L493.1,349.6 L492.6,345.2 L491.1,340.8 L488.5,336.4 L484.9,332.2 L480.4,328.1 L474.9,324.1 L468.5,320.4 L461.2,316.8 L453.2,313.5 L444.4,310.5 L435.0,307.8 L425.0,305.4 L414.4,303.4 L403.4,301.7 L392.1,300.3 L380.5,299.4 L368.7,298.8 L356.8,298.6 L344.9,298.8 L333.2,299.4 L321.5,300.3 L310.2,301.7 L299.2,303.4 L288.7,305.4 L278.6,307.8 L269.2,310.5 L260.4,313.5 L252.4,316.8 L245.2,320.4 L238.8,324.1 L233.3,328.1 L228.7,332.2 L225.2,336.4 L222.6,340.8 L221.0,345.2 L220.5,349.6 L221.0,354.1 L222.6,358.5 L225.2,362.9 L228.7,367.1 L233.3,371.2 L238.8,375.2 L245.2,378.9 L252.4,382.5 L260.4,385.7 L269.2,388.8 L278.6,391.5 L288.7,393.9 L299.2,395.9 L310.2,397.6 L321.5,399.0 L333.2,399.9 L344.9,400.5 L356.8,400.7 L368.7,400.5 L380.5,399.9 L392.1,399.0 L403.4,397.6 L414.4,395.9 L425.0,393.9 L435.0,391.5 L444.4,388.8 L453.2,385.7 L461.2,382.5"/>
+  </g>
+  <!-- 球面在水平面 {y3=0} 的赤道圆环 (深蓝色) -->
+  <path d="M484.3,301.2 L493.1,296.9 L500.9,292.3 L507.6,287.5 L513.2,282.5 L517.6,277.3 L520.7,272.0 L522.6,266.6 L523.2,261.1 L522.6,255.7 L520.7,250.3 L517.6,245.0 L513.2,239.8 L507.6,234.8 L500.9,230.0 L493.1,225.4 L484.3,221.1 L474.5,217.1 L463.8,213.4 L452.3,210.1 L440.0,207.2 L427.1,204.7 L413.7,202.6 L399.9,200.9 L385.7,199.8 L371.3,199.0 L356.8,198.8 L342.3,199.0 L327.9,199.8 L313.8,200.9 L299.9,202.6 L286.5,204.7 L273.6,207.2 L261.4,210.1 L249.9,213.4 L239.2,217.1 L229.4,221.1 L220.5,225.4 L212.7,230.0 L206.0,234.8 L200.5,239.8 L196.1,245.0 L193.0,250.3 L191.1,255.7 L190.4,261.1 L191.1,266.6 L193.0,272.0 L196.1,277.3 L200.5,282.5 L206.0,287.5 L212.7,292.3 L220.5,296.9 L229.4,301.2 L239.2,305.2 L249.9,308.9 L261.4,312.2 L273.6,315.1 L286.5,317.6 L299.9,319.7 L313.8,321.4 L327.9,322.5 L342.3,323.2 L356.8,323.5 L371.3,323.2 L385.7,322.5 L399.9,321.4 L413.7,319.7 L427.1,317.6 L440.0,315.1 L452.3,312.2 L463.8,308.9 L474.5,305.2 L484.3,301.2"
+        fill="none" stroke="#1d4ed8" stroke-width="2.2"/>
+
+  <!-- 5. 上下亮品红色鞍形相交曲面片 -->
+  <path d="M287.1,110.1 L288.6,109.4 L289.9,108.9 L290.9,108.6 L291.7,108.4 L292.2,108.4 L292.5,108.5 L292.6,108.8 L292.4,109.2 L291.9,109.9 L291.2,110.7 L290.2,111.6 L289.0,112.7 L287.6,114.0 L286.0,115.4 L284.2,117.0 L282.3,118.6 L280.2,120.4 L278.0,122.2 L275.6,124.1 L273.3,126.1 L270.8,128.0 L268.4,130.0 L265.9,131.9 L263.5,133.7 L261.2,135.4 L258.9,137.0 L256.8,138.4 L254.8,139.6 L252.9,140.7 L251.3,141.5 L249.8,142.1 L248.5,142.4 L247.5,142.5 L246.7,142.4 L246.1,142.1 L245.8,141.6 L245.8,140.8 L246.0,139.9 L246.5,138.9 L247.2,137.7 L248.2,136.4 L249.3,135.0 L250.8,133.5 L252.4,132.0 L254.1,130.4 L256.1,128.8 L258.2,127.2 L260.4,125.5 L262.7,123.9 L265.1,122.3 L267.6,120.7 L270.0,119.2 L272.4,117.8 L274.9,116.4 L277.2,115.1 L279.4,113.9 L281.6,112.7 L283.6,111.7 L285.4,110.8 L287.1,110.1"
+        fill="rgba(219, 39, 119, 0.50)" stroke="#db2777" stroke-width="2.2"/>
+  <path d="M287.1,368.4 L288.6,367.6 L289.9,366.5 L290.9,365.2 L291.7,363.6 L292.2,361.9 L292.5,359.9 L292.6,357.8 L292.4,355.5 L291.9,353.1 L291.2,350.5 L290.2,347.9 L289.0,345.2 L287.6,342.4 L286.0,339.6 L284.2,336.8 L282.3,334.0 L280.2,331.3 L278.0,328.7 L275.6,326.2 L273.3,323.9 L270.8,321.7 L268.4,319.7 L265.9,318.0 L263.5,316.5 L261.2,315.3 L258.9,314.5 L256.8,313.9 L254.8,313.8 L252.9,313.9 L251.3,314.4 L249.8,315.3 L248.5,316.5 L247.5,318.1 L246.7,319.9 L246.1,322.1 L245.8,324.4 L245.8,327.0 L246.0,329.7 L246.5,332.6 L247.2,335.5 L248.2,338.5 L249.3,341.5 L250.8,344.5 L252.4,347.4 L254.1,350.2 L256.1,353.0 L258.2,355.5 L260.4,357.9 L262.7,360.2 L265.1,362.2 L267.6,363.9 L270.0,365.5 L272.4,366.8 L274.9,367.8 L277.2,368.6 L279.4,369.1 L281.6,369.3 L283.6,369.3 L285.4,369.0 L287.1,368.4"
+        fill="rgba(219, 39, 119, 0.50)" stroke="#db2777" stroke-width="2.2"/>
+
+  <!-- 6. 垂足投影虚线与高空迟到斜距射线 -->
+  <line x1="292.6" y1="108.5" x2="292.6" y2="359.5" stroke="#0f172a" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <line x1="292.6" y1="108.5" x2="354.5" y2="255.7" stroke="#db2777" stroke-width="2.0" marker-end="url(#arr-mag)"/>
+  <line x1="292.6" y1="359.5" x2="354.5" y2="266.5" stroke="#db2777" stroke-width="2.0" marker-end="url(#arr-mag)"/>
+  <line x1="292.6" y1="234.0" x2="356.8" y2="261.1" stroke="#475569" stroke-width="1.3" stroke-dasharray="3,2"/>
+
+  <!-- 关键点标记 -->
+  <circle cx="292.6" cy="108.5" r="3.6" fill="#db2777" stroke="#ffffff" stroke-width="1.1"/>
+  <circle cx="292.6" cy="359.5" r="3.6" fill="#db2777" stroke="#ffffff" stroke-width="1.1"/>
+  <circle cx="292.6" cy="234.0" r="3.2" fill="#0f172a"/>
+  <circle cx="356.8" cy="261.1" r="4.8" fill="#d62728" stroke="#ffffff" stroke-width="1.4"/>
+
+  <!-- 3D 数学标签 -->
+  <text x="279" y="42" font-size="15" fill="#475569" class="math halo">y<tspan dy="3" font-size="11" class="math-up">3</tspan></text>
+  <text x="328" y="253" font-size="14" fill="#1e293b" class="math halo">y<tspan dy="3" font-size="10.5" class="math-up">1</tspan></text>
+  <text x="319" y="213" font-size="14" fill="#1e293b" class="math halo">y<tspan dy="3" font-size="10.5" class="math-up">2</tspan></text>
+
+  <text x="155" y="72" font-size="13.5" fill="#b45309" text-anchor="middle" class="math halo">
+    B<tspan dy="3" font-size="10" class="math-up">2</tspan><tspan dy="-3">(0, δ) × </tspan><tspan class="math-up">ℝ</tspan>
+  </text>
+  <text x="176" y="220" font-size="13.5" fill="#c2410c" text-anchor="end" class="math halo">
+    B<tspan dy="3" font-size="10" class="math-up">2</tspan><tspan dy="-3">(0, δ)</tspan>
+  </text>
+  <text x="372" y="267" font-size="15" font-weight="600" fill="#d62728" class="math halo">
+    x̄ = (x<tspan dy="3" font-size="11" class="math-up">1</tspan><tspan dy="-3">, x</tspan><tspan dy="3" font-size="11" class="math-up">2</tspan><tspan dy="-3">, </tspan><tspan class="math-up">0</tspan>)
+  </text>
+  <text x="458" y="130" font-size="14.5" fill="#0369a1" class="math halo">
+    ∂B<tspan dy="3" font-size="11" class="math-up">3</tspan><tspan dy="-3">(x̄, ct)</tspan>
+  </text>
+  <text x="466" y="330" font-size="13.5" fill="#1d4ed8" class="math halo">
+    |y′ − x′| = ct
+  </text>
+  <text x="415" y="176" font-size="13" fill="#be185d" text-anchor="middle" class="math halo">
+    r<tspan dy="3" font-size="10" class="math-up">3D</tspan><tspan dy="-3"> = √(|x−y|² + y</tspan><tspan dy="3" font-size="10" class="math-up">3</tspan><tspan dy="-3">²) = ct</tspan>
+  </text>
+  <text x="122" y="132" font-size="13" fill="#be185d" text-anchor="middle" class="math halo">
+    y<tspan dy="3" font-size="10" class="math-up">3,+</tspan><tspan dy="-3"> = +√(c²t² − |x−y|²)</tspan>
+  </text>
+  <text x="124" y="356" font-size="13" fill="#be185d" text-anchor="middle" class="math halo">
+    y<tspan dy="3" font-size="10" class="math-up">3,−</tspan><tspan dy="-3"> = −√(c²t² − |x−y|²)</tspan>
+  </text>
+  <text x="135" y="294" font-size="13" fill="#475569" text-anchor="middle" class="math halo">
+    {y<tspan dy="3" font-size="10" class="math-up">3</tspan><tspan dy="-3"> = </tspan><tspan class="math-up">0</tspan>}
+  </text>
+
+
+  <!-- ==================== 右侧：水平面垂向投影俯视图 ==================== -->
+  <text x="815" y="28" font-size="16" font-weight="600" fill="#0f172a" text-anchor="middle" class="txt">
+    <tspan class="math-up" font-weight="700">(b)</tspan> 水平投影圆盘 <tspan class="math">B</tspan><tspan dy="3" font-size="12" class="math-up">2</tspan><tspan dy="-3" class="math">(x, ct)</tspan>
+  </text>
+
+  <!-- 背景框 -->
+  <rect x="668" y="68" width="292" height="364" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+
+  <!-- 实心投影圆盘 B2(x, ct) -->
+  <circle cx="835" cy="240" r="102.4" fill="rgba(56, 189, 248, 0.16)" stroke="#1d4ed8" stroke-width="2.2"/>
+  <!-- 内部二维源圆盘 B2(0, δ) -->
+  <circle cx="764.6" cy="240" r="14.4" fill="rgba(249, 115, 22, 0.65)" stroke="#c2410c" stroke-width="1.8"/>
+
+  <!-- 点 y 与 x 及其连线 -->
+  <line x1="776.1" y1="231.3" x2="835" y2="240" stroke="#db2777" stroke-width="1.6" stroke-dasharray="4,3"/>
+  <line x1="835" y1="240" x2="907.4" y2="167.6" stroke="#0284c7" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <circle cx="764.6" cy="240" r="2.6" fill="#9a3412"/>
+  <circle cx="776.1" cy="231.3" r="3.4" fill="#db2777" stroke="#ffffff" stroke-width="1"/>
+  <circle cx="835" cy="240" r="4.2" fill="#d62728" stroke="#ffffff" stroke-width="1.2"/>
+
+  <!-- 俯视标签 -->
+  <text x="844" y="254" font-size="15" font-weight="600" fill="#d62728" class="math halo">x</text>
+  <text x="774" y="222" font-size="14" fill="#be185d" class="math halo">y</text>
+  <text x="764.6" y="272" font-size="13.5" fill="#c2410c" text-anchor="middle" class="math halo">
+    B<tspan dy="3" font-size="10" class="math-up">2</tspan><tspan dy="-3">(0, δ)</tspan>
+  </text>
+  <text x="875" y="196" font-size="13.5" fill="#0369a1" class="math halo">ct</text>
+  <text x="835" y="124" font-size="14.5" fill="#1d4ed8" text-anchor="middle" class="math halo">
+    B<tspan dy="3" font-size="10.5" class="math-up">2</tspan><tspan dy="-3">(x, ct)</tspan>
+  </text>
+  <text x="815" y="378" font-size="13.5" fill="#0f172a" text-anchor="middle" class="math">
+    dS(ȳ) = <tspan class="math-up">[</tspan>ct / √(c²t² − |x−y|²)<tspan class="math-up">]</tspan> dy
+  </text>
+  <text x="815" y="408" font-size="12.5" fill="#475569" text-anchor="middle" class="txt">
+    斜切柱面投影填满实心圆盘 → 尾迹
+  </text>
+</svg>
+</body>
+</html>

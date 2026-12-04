@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  svg {
+    display: block;
+    margin: auto;
+    background: #ffffff;
+  }
+  .math {
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-style: italic;
+  }
+  .math-up {
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-style: normal;
+  }
+  .txt {
+    font-family: "PingFang SC", "Microsoft YaHei", "SimSun", sans-serif;
+  }
+  .halo {
+    paint-order: stroke;
+    stroke: #ffffff;
+    stroke-width: 3.8px;
+    stroke-linejoin: round;
+  }
+</style>
+</head>
+<body>
+<svg width="940" height="420" viewBox="0 0 940 420" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arr-dark" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 L2,3 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arr-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 L2,3 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-amber" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 L2,3 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-red" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 L2,3 z" fill="#d62728"/>
+    </marker>
+    <clipPath id="clip-vminus">
+      <polygon points="192.11,365.00 193.16,361.16 194.25,357.32 195.36,353.49 196.51,349.65 197.69,345.81 198.90,341.98 200.15,338.14 201.42,334.30 202.73,330.46 204.07,326.62 205.45,322.79 206.85,318.95 208.29,315.11 209.76,311.27 211.26,307.44 212.80,303.60 214.37,299.76 215.97,295.93 217.60,292.09 219.26,288.25 220.96,284.41 222.69,280.57 224.45,276.74 226.25,272.90 228.07,269.06 229.93,265.23 231.82,261.39 233.74,257.55 235.70,253.71 237.69,249.88 239.71,246.04 241.76,242.20 243.84,238.36 245.96,234.53 248.11,230.69 250.29,226.85 252.51,223.01 254.75,219.18 257.03,215.34 259.34,211.50 261.69,207.66 264.06,203.82 266.47,199.99 268.91,196.15 271.38,192.31 273.89,188.48 276.42,184.64 278.99,180.80 281.60,176.96 284.23,173.12 286.90,169.29 289.60,165.45 292.33,161.61 295.09,157.77 297.89,153.94 300.71,150.10 303.57,146.26 306.47,142.43 309.39,138.59 312.35,134.75 315.34,130.91 318.36,127.07 321.42,123.24 324.50,119.40 327.62,115.56 330.77,111.73 333.96,107.89 337.17,104.05 340.42,100.21 343.70,96.38 347.01,92.54 350.36,88.70 353.74,84.86 357.15,81.02 360.59,77.19 364.06,73.35 367.57,69.51 371.11,65.68 374.68,61.84 378.29,58.00 68.00,58.00 68.00,365.00"/>
+    </clipPath>
+    <clipPath id="clip-vplus">
+      <polygon points="192.11,365.00 193.16,361.16 194.25,357.32 195.36,353.49 196.51,349.65 197.69,345.81 198.90,341.98 200.15,338.14 201.42,334.30 202.73,330.46 204.07,326.62 205.45,322.79 206.85,318.95 208.29,315.11 209.76,311.27 211.26,307.44 212.80,303.60 214.37,299.76 215.97,295.93 217.60,292.09 219.26,288.25 220.96,284.41 222.69,280.57 224.45,276.74 226.25,272.90 228.07,269.06 229.93,265.23 231.82,261.39 233.74,257.55 235.70,253.71 237.69,249.88 239.71,246.04 241.76,242.20 243.84,238.36 245.96,234.53 248.11,230.69 250.29,226.85 252.51,223.01 254.75,219.18 257.03,215.34 259.34,211.50 261.69,207.66 264.06,203.82 266.47,199.99 268.91,196.15 271.38,192.31 273.89,188.48 276.42,184.64 278.99,180.80 281.60,176.96 284.23,173.12 286.90,169.29 289.60,165.45 292.33,161.61 295.09,157.77 297.89,153.94 300.71,150.10 303.57,146.26 306.47,142.43 309.39,138.59 312.35,134.75 315.34,130.91 318.36,127.07 321.42,123.24 324.50,119.40 327.62,115.56 330.77,111.73 333.96,107.89 337.17,104.05 340.42,100.21 343.70,96.38 347.01,92.54 350.36,88.70 353.74,84.86 357.15,81.02 360.59,77.19 364.06,73.35 367.57,69.51 371.11,65.68 374.68,61.84 378.29,58.00 430.00,58.00 430.00,365.00"/>
+    </clipPath>
+  </defs>
+
+  <!-- Panel titles -->
+  <text class="txt" x="249" y="28" font-size="15.5" font-weight="600" fill="#0f172a" text-anchor="middle">(a) 时空裂缝 Σ 上的药盒控制体与相反外法向对消</text>
+  <text class="txt" x="710" y="28" font-size="15.5" font-weight="600" fill="#0f172a" text-anchor="middle">(b) 通量曲线上的切线声速 vs 割线激波速度</text>
+
+  <!-- ================= PANEL (a) ================= -->
+  <!-- Split ellipse fills for V- and V+ -->
+  <ellipse cx="259.34" cy="211.50" rx="87.91" ry="99.78" fill="rgba(37, 99, 235, 0.09)" clip-path="url(#clip-vminus)"/>
+  <ellipse cx="259.34" cy="211.50" rx="87.91" ry="99.78" fill="rgba(217, 119, 6, 0.09)" clip-path="url(#clip-vplus)"/>
+  <ellipse cx="259.34" cy="211.50" rx="87.91" ry="99.78" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5,4"/>
+
+  <!-- Axes (a) -->
+  <line x1="68.0" y1="365.0" x2="442.0" y2="365.0" stroke="#1e293b" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+  <line x1="223.1" y1="373.0" x2="223.1" y2="48.0" stroke="#1e293b" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+  <text class="math" x="448.0" y="370.0" font-size="18" fill="#1e293b">x</text>
+  <text class="math" x="209.1" y="50.0" font-size="18" fill="#1e293b">t</text>
+  <text class="math-up" x="211.1" y="382.0" font-size="14" fill="#475569">0</text>
+
+  <!-- Pillbox control volume straddling Sigma -->
+  <polygon points="227.90,243.85 277.72,161.70 290.79,179.15 240.97,261.30" fill="rgba(214, 39, 40, 0.07)" stroke="#475569" stroke-width="1.3" stroke-dasharray="3,3"/>
+
+  <!-- Right triangle dx = s_dot * dt -->
+  <polyline points="209.76,311.27 233.74,311.27 233.74,257.55" fill="none" stroke="#64748b" stroke-width="1.3"/>
+  <rect x="226.74" y="304.27" width="7" height="7" fill="none" stroke="#64748b" stroke-width="1.1"/>
+  <text class="math halo" x="221.8" y="327.3" font-size="14.5" fill="#475569" text-anchor="middle">Δx = ṡ Δt</text>
+  <text class="math halo" x="247.7" y="288.4" font-size="14.5" fill="#475569">Δt</text>
+
+  <!-- Shock curve Sigma -->
+  <path d="M 192.11,365.00 L 193.12,361.32 L 194.16,357.63 L 195.23,353.95 L 196.32,350.26 L 197.45,346.58 L 198.61,342.90 L 199.79,339.21 L 201.01,335.53 L 202.26,331.84 L 203.53,328.16 L 204.84,324.48 L 206.17,320.79 L 207.54,317.11 L 208.93,313.42 L 210.36,309.74 L 211.81,306.06 L 213.30,302.37 L 214.81,298.69 L 216.36,295.00 L 217.93,291.32 L 219.53,287.64 L 221.17,283.95 L 222.83,280.27 L 224.52,276.58 L 226.25,272.90 L 228.00,269.22 L 229.78,265.53 L 231.59,261.85 L 233.43,258.16 L 235.31,254.48 L 237.21,250.80 L 239.14,247.11 L 241.10,243.43 L 243.09,239.74 L 245.11,236.06 L 247.16,232.38 L 249.24,228.69 L 251.35,225.01 L 253.49,221.32 L 255.66,217.64 L 257.86,213.96 L 260.09,210.27 L 262.35,206.59 L 264.64,202.90 L 266.96,199.22 L 269.30,195.54 L 271.68,191.85 L 274.09,188.17 L 276.53,184.48 L 278.99,180.80 L 281.49,177.12 L 284.02,173.43 L 286.58,169.75 L 289.16,166.06 L 291.78,162.38 L 294.42,158.70 L 297.10,155.01 L 299.81,151.33 L 302.54,147.64 L 305.31,143.96 L 308.10,140.28 L 310.93,136.59 L 313.78,132.91 L 316.67,129.22 L 319.58,125.54 L 322.52,121.86 L 325.50,118.17 L 328.50,114.49 L 331.53,110.80 L 334.60,107.12 L 337.69,103.44 L 340.81,99.75 L 343.97,96.07 L 347.15,92.38 L 350.36,88.70 L 353.60,85.02 L 356.87,81.33 L 360.17,77.65 L 363.51,73.96 L 366.87,70.28" fill="none" stroke="#d62728" stroke-width="2.6"/>
+
+  <!-- Opposite outward normals -->
+  <line x1="256.27" y1="207.39" x2="291.63" y2="254.63" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+  <line x1="262.42" y1="215.61" x2="227.05" y2="168.37" stroke="#d97706" stroke-width="2.2" marker-end="url(#arr-amber)"/>
+  <circle cx="259.34" cy="211.50" r="3.4" fill="#d62728"/>
+
+  <!-- Labels in Panel (a) -->
+  <text class="math halo" x="221.3" y="143.5" font-size="17" fill="#1e40af" text-anchor="middle">V<tspan dy="4" font-size="12">−</tspan><tspan dy="-4" font-size="15"> (u</tspan><tspan dy="4" font-size="12">−</tspan><tspan dy="-4" font-size="15">)</tspan></text>
+  <text class="math halo" x="327.3" y="229.5" font-size="17" fill="#b45309" text-anchor="middle">V<tspan dy="4" font-size="12">+</tspan><tspan dy="-4" font-size="15"> (u</tspan><tspan dy="4" font-size="12">+</tspan><tspan dy="-4" font-size="15">)</tspan></text>
+  <text class="math halo" x="360.4" y="92.7" font-size="17" fill="#d62728">Σ: x = s(t)</text>
+  <text class="math halo" x="122" y="294" font-size="15" fill="#475569" text-anchor="middle">V = supp φ</text>
+  <line x1="154" y1="286" x2="176" y2="270" stroke="#64748b" stroke-width="1.0"/>
+
+  <text class="math halo" x="299.6" y="259.6" font-size="15.5" fill="#1d4ed8">+ν<tspan dy="4" font-size="11">x,t</tspan></text>
+  <text class="math halo" x="219.1" y="174.4" font-size="15.5" fill="#b45309" text-anchor="end">−ν<tspan dy="4" font-size="11">x,t</tspan></text>
+
+  <!-- Compact RH interface balance label -->
+  <text class="math halo" x="122" y="88" font-size="15.5" fill="#0f172a" text-anchor="middle">ν̃<tspan dy="4" font-size="11">t</tspan><tspan dy="-4"> [u] + ν̃</tspan><tspan dy="4" font-size="11">x</tspan><tspan dy="-4"> [f(u)] = 0</tspan></text>
+  <text class="math halo" x="122" y="110" font-size="13.5" fill="#475569" text-anchor="middle">ν<tspan dy="3" font-size="10">x,t</tspan><tspan dy="-3"> = (1, −ṡ) / √(1 + ṡ²)</tspan></text>
+
+  <!-- ================= PANEL (b) ================= -->
+  <!-- Axes (b) -->
+  <line x1="525.0" y1="344.5" x2="907.0" y2="344.5" stroke="#1e293b" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+  <line x1="567.7" y1="365.0" x2="567.7" y2="48.0" stroke="#1e293b" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+  <text class="math" x="912.0" y="349.5" font-size="18" fill="#1e293b">u</text>
+  <text class="math" x="577.7" y="52.0" font-size="18" fill="#1e293b">f(u)</text>
+  <text class="math-up" x="554.7" y="360.5" font-size="14" fill="#475569">0</text>
+
+  <!-- Projections from P-, P+ to axes -->
+  <line x1="852.31" y1="139.87" x2="852.31" y2="344.53" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <line x1="624.62" y1="336.35" x2="624.62" y2="344.53" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <text class="math" x="624.6" y="362.5" font-size="15.5" fill="#1e293b" text-anchor="middle">u<tspan dy="3" font-size="11">+</tspan></text>
+  <text class="math" x="852.3" y="362.5" font-size="15.5" fill="#1e293b" text-anchor="middle">u<tspan dy="3" font-size="11">−</tspan></text>
+
+  <!-- Jump right triangle [u], [f(u)] -->
+  <polyline points="624.62,336.35 852.31,336.35 852.31,139.87" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <rect x="844.31" y="328.35" width="8" height="8" fill="none" stroke="#64748b" stroke-width="1.2"/>
+  <text class="math halo" x="738.5" y="354.3" font-size="14.5" fill="#334155" text-anchor="middle">[u] = u<tspan dy="3" font-size="10.5">+</tspan><tspan dy="-3"> − u</tspan><tspan dy="3" font-size="10.5">−</tspan></text>
+  <text class="math halo" x="862.3" y="242.1" font-size="14.5" fill="#334155">[f(u)]</text>
+
+  <!-- Tangent lines at P-, P+, and mean value u_tilde -->
+  <line x1="774.04" y1="252.43" x2="892.15" y2="82.56" stroke="#059669" stroke-width="1.8" stroke-dasharray="6,4"/>
+  <line x1="546.35" y1="358.86" x2="745.58" y2="301.55" stroke="#059669" stroke-width="1.8" stroke-dasharray="6,4"/>
+  <line x1="660.19" y1="338.39" x2="816.73" y2="203.31" stroke="#d62728" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.75"/>
+
+  <!-- Flux curve f(u) = 0.5 u^2 -->
+  <path d="M 532.12,341.34 L 535.67,341.94 L 539.23,342.49 L 542.79,342.97 L 546.35,343.38 L 549.90,343.73 L 553.46,344.02 L 557.02,344.25 L 560.58,344.41 L 564.13,344.50 L 567.69,344.53 L 571.25,344.50 L 574.81,344.41 L 578.37,344.25 L 581.92,344.02 L 585.48,343.73 L 589.04,343.38 L 592.60,342.97 L 596.15,342.49 L 599.71,341.94 L 603.27,341.34 L 606.83,340.66 L 610.38,339.93 L 613.94,339.13 L 617.50,338.27 L 621.06,337.34 L 624.62,336.35 L 628.17,335.29 L 631.73,334.17 L 635.29,332.99 L 638.85,331.74 L 642.40,330.43 L 645.96,329.06 L 649.52,327.62 L 653.08,326.11 L 656.63,324.55 L 660.19,322.92 L 663.75,321.22 L 667.31,319.46 L 670.87,317.64 L 674.42,315.75 L 677.98,313.80 L 681.54,311.79 L 685.10,309.71 L 688.65,307.57 L 692.21,305.36 L 695.77,303.09 L 699.33,300.75 L 702.88,298.36 L 706.44,295.89 L 710.00,293.37 L 713.56,290.78 L 717.12,288.12 L 720.67,285.40 L 724.23,282.62 L 727.79,279.78 L 731.35,276.87 L 734.90,273.89 L 738.46,270.85 L 742.02,267.75 L 745.58,264.59 L 749.13,261.36 L 752.69,258.06 L 756.25,254.70 L 759.81,251.28 L 763.37,247.80 L 766.92,244.25 L 770.48,240.63 L 774.04,236.96 L 777.60,233.21 L 781.15,229.41 L 784.71,225.54 L 788.27,221.61 L 791.83,217.61 L 795.38,213.55 L 798.94,209.42 L 802.50,205.23 L 806.06,200.98 L 809.62,196.66 L 813.17,192.28 L 816.73,187.84 L 820.29,183.33 L 823.85,178.75 L 827.40,174.12 L 830.96,169.42 L 834.52,164.65 L 838.08,159.82 L 841.63,154.93 L 845.19,149.97 L 848.75,144.95 L 852.31,139.87 L 855.87,134.72 L 859.42,129.51 L 862.98,124.23 L 866.54,118.89 L 870.10,113.48 L 873.65,108.02 L 877.21,102.48 L 880.77,96.89 L 884.33,91.23 L 887.88,85.50" fill="none" stroke="#003324" stroke-width="2.5"/>
+
+  <!-- Secant chord P+ P- -->
+  <line x1="589.04" y1="367.05" x2="883.62" y2="112.85" stroke="#d62728" stroke-width="1.2" opacity="0.45"/>
+  <line x1="624.62" y1="336.35" x2="852.31" y2="139.87" stroke="#d62728" stroke-width="2.6"/>
+
+  <!-- Points P-, P+, P_tilde -->
+  <circle cx="852.31" cy="139.87" r="4.2" fill="#003324"/>
+  <circle cx="624.62" cy="336.35" r="4.2" fill="#003324"/>
+  <circle cx="738.46" cy="270.85" r="3.6" fill="#d62728"/>
+
+  <!-- Labels in Panel (b) -->
+  <text class="math halo" x="846.3" y="125.9" font-size="15.5" fill="#0f172a" text-anchor="end">P<tspan dy="3" font-size="11">−</tspan><tspan dy="-3">(u</tspan><tspan dy="3" font-size="11">−</tspan><tspan dy="-3">, f(u</tspan><tspan dy="3" font-size="11">−</tspan><tspan dy="-3">))</tspan></text>
+  <text class="math halo" x="610.6" y="308.3" font-size="15" fill="#0f172a" text-anchor="end">P<tspan dy="3" font-size="10.5">+</tspan><tspan dy="-3">(u</tspan><tspan dy="3" font-size="10.5">+</tspan><tspan dy="-3">, f(u</tspan><tspan dy="3" font-size="10.5">+</tspan><tspan dy="-3">))</tspan></text>
+  <line x1="612.6" y1="312.3" x2="621.6" y2="332.3" stroke="#64748b" stroke-width="1.0"/>
+  <text class="math halo" x="750.5" y="285.9" font-size="14.5" fill="#b91c1c">ũ = 1.2</text>
+
+  <!-- Slope annotations -->
+  <text class="txt halo" x="600" y="156" font-size="14" fill="#d62728" text-anchor="middle">割线斜率 = <tspan class="math" font-size="15.5">ṡ = [f(u)] / [u] = 1.2</tspan></text>
+  <text class="txt halo" x="772" y="88" font-size="13.5" fill="#059669" text-anchor="middle">切线斜率 <tspan class="math" font-size="15">f'(u<tspan dy="3" font-size="10.5">−</tspan><tspan dy="-3">) = 2.0</tspan></tspan></text>
+  <text class="txt halo" x="598" y="264" font-size="13.5" fill="#059669" text-anchor="middle">切线斜率 <tspan class="math" font-size="15">f'(u<tspan dy="3" font-size="10.5">+</tspan><tspan dy="-3">) = 0.4</tspan></tspan></text>
+  <line x1="628" y1="270" x2="656" y2="316" stroke="#059669" stroke-width="1.1"/>
+  <text class="math halo" x="620" y="92" font-size="16" fill="#003324" text-anchor="middle">f(u) = ½ u²</text>
+</svg>
+</body>
+</html>

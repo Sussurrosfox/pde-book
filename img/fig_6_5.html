@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  svg {
+    display: block;
+    margin: auto;
+  }
+  .math {
+    font-family: "Times New Roman", "Cambria Math", serif;
+    font-style: italic;
+  }
+  .math-up {
+    font-family: "Times New Roman", "Cambria Math", serif;
+    font-style: normal;
+  }
+  .txt {
+    font-family: "PingFang SC", "Microsoft YaHei", "SimSun", sans-serif;
+  }
+  .halo {
+    paint-order: stroke;
+    stroke: #ffffff;
+    stroke-width: 2.8px;
+    stroke-linejoin: round;
+  }
+</style>
+</head>
+<body>
+<svg width="960" height="460" viewBox="0 0 960 460" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 箭头定义 -->
+    <marker id="arr-dark" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 L2,3 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arr-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 L2,3 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-red" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 L2,3 z" fill="#d62728"/>
+    </marker>
+    <marker id="arr-teal" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 L2,3 z" fill="#0891b2"/>
+    </marker>
+    <marker id="arr-purple" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto">
+      <path d="M0,0 L6.5,3 L0,6 L1.5,3 z" fill="#6d28d9"/>
+    </marker>
+
+    <!-- 侧壁与底盘渐变 -->
+    <linearGradient id="wall-front" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284c7" stop-opacity="0.24"/>
+      <stop offset="35%" stop-color="#38bdf8" stop-opacity="0.14"/>
+      <stop offset="72%" stop-color="#0ea5e9" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0369a1" stop-opacity="0.34"/>
+    </linearGradient>
+    <linearGradient id="wall-back" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0369a1" stop-opacity="0.28"/>
+      <stop offset="50%" stop-color="#0284c7" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0c4a6e" stop-opacity="0.25"/>
+    </linearGradient>
+    <radialGradient id="heatball-grad" cx="50%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.45"/>
+      <stop offset="75%" stop-color="#f59e0b" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#d97706" stop-opacity="0.34"/>
+    </radialGradient>
+    <!-- 未来区斜纹填充 -->
+    <pattern id="future-hatch" width="10" height="10" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#f5f3ff"/>
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#c4b5fd" stroke-width="1.4" stroke-opacity="0.55"/>
+    </pattern>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="460" fill="#ffffff"/>
+
+  <!-- ==================== 子图 (a): 三维时空抛物柱体 Ω_T 与 ∂_p Ω_T ==================== -->
+  <text class="txt" x="225" y="30" font-size="16" font-weight="600" fill="#0f172a" text-anchor="middle">(a) 时空抛物柱体 Ω<tspan class="math" dy="4" font-size="12">T</tspan><tspan dy="-4"> 与过去因果边界 ∂</tspan><tspan class="math" dy="4" font-size="12">p</tspan><tspan dy="-4">Ω</tspan><tspan class="math" dy="4" font-size="12">T</tspan></text>
+
+  <!-- 后侧壁 -->
+  <path d="M385.20,371.03 L384.01,366.34 L380.58,361.26 L375.19,355.87 L368.19,350.31 L359.98,344.68 L350.94,339.13 L341.46,333.75 L331.85,328.68 L322.34,324.01 L313.07,319.82 L304.09,316.16 L295.33,313.07 L286.66,310.57 L277.87,308.65 L268.70,307.30 L258.89,306.46 L248.20,306.11 L236.46,306.19 L223.54,306.66 L209.46,307.47 L194.31,308.59 L178.32,309.99 L161.81,311.66 L145.20,313.57 L128.97,315.74 L113.64,318.16 L99.72,320.83 L87.69,323.76 L77.97,326.95 L70.86,330.37 L66.56,334.02 L65.13,337.85 L65.13,127.85 L66.56,124.02 L70.86,120.37 L77.97,116.95 L87.69,113.76 L99.72,110.83 L113.64,108.16 L128.97,105.74 L145.20,103.57 L161.81,101.66 L178.32,99.99 L194.31,98.59 L209.46,97.47 L223.54,96.66 L236.46,96.19 L248.20,96.11 L258.89,96.46 L268.70,97.30 L277.87,98.65 L286.66,100.57 L295.33,103.07 L304.09,106.16 L313.07,109.82 L322.34,114.01 L331.85,118.68 L341.46,123.75 L350.94,129.13 L359.98,134.68 L368.19,140.31 L375.19,145.87 L380.58,151.26 L384.01,156.34 L385.20,161.03 Z"
+        fill="url(#wall-back)" stroke="none"/>
+
+  <!-- 底盘 Ω × {0} (属于抛物边界，深蓝厚实填充) -->
+  <path d="M382.50,377.05 L385.18,371.62 L383.47,365.31 L377.84,358.33 L369.02,350.92 L357.94,343.39 L345.55,336.02 L332.68,329.11 L319.95,322.89 L307.68,317.57 L295.88,313.25 L284.24,309.98 L272.25,307.75 L259.29,306.49 L244.78,306.09 L228.29,306.45 L209.70,307.46 L189.20,309.02 L167.36,311.07 L145.08,313.59 L123.50,316.55 L103.86,319.97 L87.36,323.86 L75.01,328.19 L67.50,332.95 L65.14,338.06 L67.79,343.42 L74.93,348.90 L85.70,354.35 L99.06,359.61 L113.90,364.53 L129.22,369.00 L144.23,372.93 L158.45,376.30 L171.75,379.12 L184.34,381.44 L196.65,383.35 L209.29,384.93 L222.86,386.27 L237.84,387.41 L254.48,388.37 L272.70,389.08 L292.09,389.48 L311.92,389.41 L331.22,388.72 L348.91,387.26 L363.91,384.88 L375.32,381.49 L382.50,377.05 Z"
+        fill="#1d4ed8" fill-opacity="0.32" stroke="#1e40af" stroke-width="2.2"/>
+
+  <!-- 前侧壁 ∂Ω × (0, T] -->
+  <path d="M385.20,371.03 L383.94,375.28 L380.09,378.99 L373.72,382.11 L364.98,384.64 L354.16,386.59 L341.62,387.99 L327.81,388.90 L313.19,389.39 L298.23,389.51 L283.37,389.35 L268.97,388.96 L255.30,388.41 L242.53,387.71 L230.72,386.91 L219.82,386.00 L209.67,384.98 L200.07,383.81 L190.75,382.48 L181.44,380.94 L171.91,379.15 L161.96,377.08 L151.50,374.70 L140.52,372.00 L129.14,368.97 L117.57,365.65 L106.15,362.05 L95.28,358.22 L85.42,354.23 L77.05,350.13 L70.62,345.98 L66.55,341.87 L65.13,337.85 L65.13,127.85 L66.55,131.87 L70.62,135.98 L77.05,140.13 L85.42,144.23 L95.28,148.22 L106.15,152.05 L117.57,155.65 L129.14,158.97 L140.52,162.00 L151.50,164.70 L161.96,167.08 L171.91,169.15 L181.44,170.94 L190.75,172.48 L200.07,173.81 L209.67,174.98 L219.82,176.00 L230.72,176.91 L242.53,177.71 L255.30,178.41 L268.97,178.96 L283.37,179.35 L298.23,179.51 L313.19,179.39 L327.81,178.90 L341.62,177.99 L354.16,176.59 L364.98,174.64 L373.72,172.11 L380.09,168.99 L383.94,165.28 L385.20,161.03 Z"
+        fill="url(#wall-front)" stroke="none"/>
+
+  <!-- 柱面轮廓母线与侧壁经线 -->
+  <line x1="65.13" y1="337.85" x2="65.13" y2="127.85" stroke="#0369a1" stroke-width="2.2"/>
+  <line x1="385.20" y1="371.03" x2="385.20" y2="161.03" stroke="#0369a1" stroke-width="2.2"/>
+  <line x1="367.98" y1="383.91" x2="367.98" y2="173.91" stroke="#0284c7" stroke-width="1.1" stroke-dasharray="3,4" stroke-opacity="0.7"/>
+  <line x1="267.87" y1="388.93" x2="267.87" y2="178.93" stroke="#0284c7" stroke-width="1.0" stroke-dasharray="3,4" stroke-opacity="0.45"/>
+  <line x1="189.20" y1="382.24" x2="189.20" y2="172.24" stroke="#0284c7" stroke-width="1.0" stroke-dasharray="3,4" stroke-opacity="0.45"/>
+  <line x1="114.62" y1="364.75" x2="114.62" y2="154.75" stroke="#0284c7" stroke-width="1.0" stroke-dasharray="3,4" stroke-opacity="0.45"/>
+
+  <!-- 顶部开放顶盖轮廓 Ω × {T} (不涂实色，橙红虚线) -->
+  <path d="M382.50,167.05 L385.18,161.62 L383.47,155.31 L377.84,148.33 L369.02,140.92 L357.94,133.39 L345.55,126.02 L332.68,119.11 L319.95,112.89 L307.68,107.57 L295.88,103.25 L284.24,99.98 L272.25,97.75 L259.29,96.49 L244.78,96.09 L228.29,96.45 L209.70,97.46 L189.20,99.02 L167.36,101.07 L145.08,103.59 L123.50,106.55 L103.86,109.97 L87.36,113.86 L75.01,118.19 L67.50,122.95 L65.14,128.06 L67.79,133.42 L74.93,138.90 L85.70,144.35 L99.06,149.61 L113.90,154.53 L129.22,159.00 L144.23,162.93 L158.45,166.30 L171.75,169.12 L184.34,171.44 L196.65,173.35 L209.29,174.93 L222.86,176.27 L237.84,177.41 L254.48,178.37 L272.70,179.08 L292.09,179.48 L311.92,179.41 L331.22,178.72 L348.91,177.26 L363.91,174.88 L375.32,171.49 L382.50,167.05 Z"
+        fill="#fff7ed" fill-opacity="0.35" stroke="#d62728" stroke-width="2.1" stroke-dasharray="6,4"/>
+
+  <!-- 顶盖开放向上箭头 -->
+  <line x1="188" y1="142" x2="188" y2="104" stroke="#d62728" stroke-width="1.8" marker-end="url(#arr-red)"/>
+  <line x1="258" y1="147" x2="258" y2="109" stroke="#d62728" stroke-width="1.8" marker-end="url(#arr-red)"/>
+  <line x1="315" y1="136" x2="315" y2="98" stroke="#d62728" stroke-width="1.8" marker-end="url(#arr-red)"/>
+
+  <!-- 水平单位外法向向量 ν -->
+  <polyline points="376.95,283.33 376.95,273.33 367.98,268.91" fill="none" stroke="#64748b" stroke-width="1.2"/>
+  <line x1="367.98" y1="278.91" x2="404.85" y2="297.07" stroke="#003324" stroke-width="2.2" marker-end="url(#arr-dark)"/>
+  <circle cx="367.98" cy="278.91" r="3.2" fill="#003324"/>
+  <text class="math halo" x="412" y="302" font-size="18" font-weight="bold" fill="#003324" text-anchor="start">ν</text>
+  <text class="txt halo" x="394" y="278" font-size="12" fill="#334155" text-anchor="start">外法向</text>
+
+  <!-- 左侧时间高度标尺 t ∈ [0, T] -->
+  <line x1="47.13" y1="337.85" x2="47.13" y2="120.0" stroke="#1e293b" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+  <line x1="43" y1="337.85" x2="51" y2="337.85" stroke="#1e293b" stroke-width="1.5"/>
+  <line x1="43" y1="127.85" x2="51" y2="127.85" stroke="#1e293b" stroke-width="1.5"/>
+  <text class="math" x="37" y="342" font-size="15" fill="#1e293b" text-anchor="end">0</text>
+  <text class="math" x="37" y="133" font-size="16" fill="#1e293b" text-anchor="end">T</text>
+  <text class="math" x="42" y="113" font-size="16" fill="#1e293b" text-anchor="middle">t</text>
+
+  <!-- 左下三维坐标小架 (x1, x2, t) -->
+  <line x1="20" y1="422" x2="64" y2="428" stroke="#64748b" stroke-width="1.4" marker-end="url(#arr-dark)"/>
+  <line x1="20" y1="422" x2="42" y2="399" stroke="#64748b" stroke-width="1.4" marker-end="url(#arr-dark)"/>
+  <line x1="20" y1="422" x2="20" y2="375" stroke="#64748b" stroke-width="1.4" marker-end="url(#arr-dark)"/>
+  <text class="math" x="70" y="434" font-size="14" fill="#475569">x<tspan class="math-up" dy="3" font-size="11">1</tspan></text>
+  <text class="math" x="45" y="396" font-size="14" fill="#475569">x<tspan class="math-up" dy="3" font-size="11">2</tspan></text>
+  <text class="math" x="20" y="368" font-size="14" fill="#475569" text-anchor="middle">t</text>
+
+  <!-- 子图 (a) 数学标注 -->
+  <text class="txt halo" x="245" y="72" font-size="13" fill="#b91c1c" text-anchor="middle">开放未来顶盖 Ω × {<tspan class="math">T</tspan>} ⊂ Ω<tspan class="math" dy="3" font-size="10">T</tspan></text>
+  <text class="math halo" x="255" y="90" font-size="13" fill="#991b1b" text-anchor="middle">(&#8706;<tspan dy="3" font-size="10">t</tspan><tspan dy="-3">u ≥ 0 允许)</tspan></text>
+
+  <text class="math halo" x="225" y="254" font-size="19" fill="#0f172a" text-anchor="middle">Ω<tspan dy="4" font-size="13">T</tspan><tspan class="math-up" dy="-4" font-size="15"> = Ω × (0, </tspan><tspan class="math" font-size="15">T</tspan><tspan class="math-up" font-size="15">]</tspan></text>
+
+  <text class="txt halo" x="225" y="346" font-size="13" fill="#1e3a8a" text-anchor="middle">初始底盘 <tspan class="math" font-size="15">Ω̄ × {0}</tspan></text>
+  <text class="txt halo" x="155" y="206" font-size="13" fill="#0369a1" text-anchor="middle">历史侧壁</text>
+  <text class="math halo" x="155" y="224" font-size="14" fill="#0369a1" text-anchor="middle">&#8706;Ω × (0, <tspan>T</tspan>]</text>
+
+  <text class="math halo" x="248" y="424" font-size="15" fill="#1e40af" text-anchor="middle">&#8706;<tspan dy="3" font-size="11">p</tspan><tspan dy="-3">Ω</tspan><tspan dy="3" font-size="11">T</tspan><tspan class="math-up" dy="-3"> = (Ω̄ × {0}) ∪ (&#8706;Ω × (0, </tspan><tspan class="math">T</tspan><tspan class="math-up">])</tspan></text>
+
+
+  <!-- ==================== 子图 (b): 梨形抛物热球 E(x0, t0; r) ==================== -->
+  <g transform="translate(28, 0)">
+  <text class="txt" x="690" y="30" font-size="16" font-weight="600" fill="#0f172a" text-anchor="middle">(b) 梨形抛物热球 <tspan class="math">E</tspan>(<tspan class="math">x</tspan><tspan class="math-up" dy="3" font-size="12">0</tspan><tspan dy="-3">, </tspan><tspan class="math">t</tspan><tspan class="math-up" dy="3" font-size="12">0</tspan><tspan dy="-3">; </tspan><tspan class="math">r</tspan>) 与过去锁定传播链</text>
+
+  <!-- 未来区 (t_0, T]: 淡紫色斜纹 (495..885, 70..185.5) -->
+  <rect x="495" y="70" width="390" height="115.5" fill="url(#future-hatch)"/>
+  <!-- 过去锁定区 [0, t_0]: 淡金色 (495..885, 185.5..400) -->
+  <rect x="495" y="185.5" width="390" height="214.5" fill="#fef3c7" fill-opacity="0.45"/>
+
+  <!-- 未来边界降温内传箭头 -->
+  <path d="M499,115 Q526,118 545,135" fill="none" stroke="#6d28d9" stroke-width="1.8" marker-end="url(#arr-purple)"/>
+  <path d="M499,148 Q522,150 539,165" fill="none" stroke="#6d28d9" stroke-width="1.8" marker-end="url(#arr-purple)"/>
+  <path d="M881,115 Q854,118 835,135" fill="none" stroke="#6d28d9" stroke-width="1.8" marker-end="url(#arr-purple)"/>
+  <path d="M881,148 Q858,150 841,165" fill="none" stroke="#6d28d9" stroke-width="1.8" marker-end="url(#arr-purple)"/>
+
+  <!-- 4 个向过去延伸的小热球链 (先画底层小热球，再画主梨形热球) -->
+  <path d="M610.05,376.90 L610.19,376.90 L624.66,375.02 L630.60,373.15 L635.06,371.27 L638.75,369.40 L641.93,367.52 L644.74,365.65 L647.27,363.77 L649.56,361.90 L651.65,360.02 L653.57,358.15 L655.34,356.27 L656.97,354.40 L658.48,352.52 L659.87,350.65 L661.16,348.77 L662.34,346.90 L663.42,345.02 L664.41,343.15 L665.31,341.27 L666.11,339.40 L666.83,337.52 L667.45,335.65 L667.98,333.78 L668.42,331.90 L668.76,330.03 L669.01,328.15 L669.15,326.28 L669.18,324.40 L669.11,322.53 L668.90,320.65 L668.57,318.78 L668.09,316.90 L667.45,315.03 L666.63,313.15 L665.60,311.28 L664.33,309.40 L662.78,307.53 L660.87,305.65 L658.52,303.78 L655.57,301.90 L651.77,300.03 L646.60,298.15 L638.64,296.28 L610.55,294.40 L610.05,294.40 L609.55,294.40 L581.46,296.28 L573.50,298.15 L568.33,300.03 L564.53,301.90 L561.58,303.78 L559.23,305.65 L557.32,307.53 L555.77,309.40 L554.50,311.28 L553.47,313.15 L552.65,315.03 L552.01,316.90 L551.53,318.78 L551.20,320.65 L550.99,322.53 L550.92,324.40 L550.95,326.28 L551.09,328.15 L551.34,330.03 L551.68,331.90 L552.12,333.78 L552.65,335.65 L553.27,337.52 L553.99,339.40 L554.79,341.27 L555.69,343.15 L556.68,345.02 L557.76,346.90 L558.94,348.77 L560.23,350.65 L561.62,352.52 L563.13,354.40 L564.76,356.27 L566.53,358.15 L568.45,360.02 L570.54,361.90 L572.83,363.77 L575.36,365.65 L578.17,367.52 L581.35,369.40 L585.04,371.27 L589.50,373.15 L595.44,375.02 L609.91,376.90 Z"
+        fill="#f59e0b" fill-opacity="0.16" stroke="#b45309" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <path d="M643.20,332.35 L643.34,332.35 L658.53,330.29 L664.75,328.22 L669.43,326.16 L673.30,324.10 L676.64,322.04 L679.59,319.97 L682.23,317.91 L684.64,315.85 L686.83,313.79 L688.84,311.72 L690.70,309.66 L692.41,307.60 L693.99,305.54 L695.46,303.47 L696.80,301.41 L698.04,299.35 L699.18,297.29 L700.22,295.22 L701.15,293.16 L702.00,291.10 L702.75,289.04 L703.40,286.98 L703.96,284.91 L704.42,282.85 L704.78,280.79 L705.04,278.73 L705.18,276.66 L705.22,274.60 L705.14,272.54 L704.93,270.48 L704.57,268.41 L704.07,266.35 L703.40,264.29 L702.54,262.23 L701.46,260.16 L700.13,258.10 L698.50,256.04 L696.50,253.98 L694.04,251.91 L690.94,249.85 L686.96,247.79 L681.53,245.73 L673.19,243.66 L643.70,241.60 L643.20,241.60 L642.70,241.60 L613.21,243.66 L604.87,245.73 L599.44,247.79 L595.46,249.85 L592.36,251.91 L589.90,253.98 L587.90,256.04 L586.27,258.10 L584.94,260.16 L583.86,262.23 L583.00,264.29 L582.33,266.35 L581.83,268.41 L581.47,270.48 L581.26,272.54 L581.18,274.60 L581.22,276.66 L581.36,278.73 L581.62,280.79 L581.98,282.85 L582.44,284.91 L583.00,286.98 L583.65,289.04 L584.40,291.10 L585.25,293.16 L586.18,295.22 L587.22,297.29 L588.36,299.35 L589.60,301.41 L590.94,303.47 L592.41,305.54 L593.99,307.60 L595.70,309.66 L597.56,311.72 L599.57,313.79 L601.76,315.85 L604.17,317.91 L606.81,319.97 L609.76,322.04 L613.10,324.10 L616.97,326.16 L621.65,328.22 L627.87,330.29 L643.06,332.35 Z"
+        fill="#f59e0b" fill-opacity="0.18" stroke="#b45309" stroke-width="1.35" stroke-dasharray="4,3"/>
+
+  <path d="M769.95,376.90 L770.09,376.90 L784.56,375.02 L790.50,373.15 L794.96,371.27 L798.65,369.40 L801.83,367.52 L804.64,365.65 L807.17,363.77 L809.46,361.90 L811.55,360.02 L813.47,358.15 L815.24,356.27 L816.87,354.40 L818.38,352.52 L819.77,350.65 L821.06,348.77 L822.24,346.90 L823.32,345.02 L824.31,343.15 L825.21,341.27 L826.01,339.40 L826.73,337.52 L827.35,335.65 L827.88,333.78 L828.32,331.90 L828.66,330.03 L828.91,328.15 L829.05,326.28 L829.08,324.40 L829.01,322.53 L828.80,320.65 L828.47,318.78 L827.99,316.90 L827.35,315.03 L826.53,313.15 L825.50,311.28 L824.23,309.40 L822.68,307.53 L820.77,305.65 L818.42,303.78 L815.47,301.90 L811.67,300.03 L806.50,298.15 L798.54,296.28 L770.45,294.40 L769.95,294.40 L769.45,294.40 L741.36,296.28 L733.40,298.15 L728.23,300.03 L724.43,301.90 L721.48,303.78 L719.13,305.65 L717.22,307.53 L715.67,309.40 L714.40,311.28 L713.37,313.15 L712.55,315.03 L711.91,316.90 L711.43,318.78 L711.10,320.65 L710.89,322.53 L710.82,324.40 L710.85,326.28 L710.99,328.15 L711.24,330.03 L711.58,331.90 L712.02,333.78 L712.55,335.65 L713.17,337.52 L713.89,339.40 L714.69,341.27 L715.59,343.15 L716.58,345.02 L717.66,346.90 L718.84,348.77 L720.13,350.65 L721.52,352.52 L723.03,354.40 L724.66,356.27 L726.43,358.15 L728.35,360.02 L730.44,361.90 L732.73,363.77 L735.26,365.65 L738.07,367.52 L741.25,369.40 L744.94,371.27 L749.40,373.15 L755.34,375.02 L769.81,376.90 Z"
+        fill="#f59e0b" fill-opacity="0.16" stroke="#b45309" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <path d="M736.80,332.35 L736.94,332.35 L752.13,330.29 L758.35,328.22 L763.03,326.16 L766.90,324.10 L770.24,322.04 L773.19,319.97 L775.83,317.91 L778.24,315.85 L780.43,313.79 L782.44,311.72 L784.30,309.66 L786.01,307.60 L787.59,305.54 L789.06,303.47 L790.40,301.41 L791.64,299.35 L792.78,297.29 L793.82,295.22 L794.75,293.16 L795.60,291.10 L796.35,289.04 L797.00,286.98 L797.56,284.91 L798.02,282.85 L798.38,280.79 L798.64,278.73 L798.78,276.66 L798.82,274.60 L798.74,272.54 L798.53,270.48 L798.17,268.41 L797.67,266.35 L797.00,264.29 L796.14,262.23 L795.06,260.16 L793.73,258.10 L792.10,256.04 L790.10,253.98 L787.64,251.91 L784.54,249.85 L780.56,247.79 L775.13,245.73 L766.79,243.66 L737.30,241.60 L736.80,241.60 L736.30,241.60 L706.81,243.66 L698.47,245.73 L693.04,247.79 L689.06,249.85 L685.96,251.91 L683.50,253.98 L681.50,256.04 L679.87,258.10 L678.54,260.16 L677.46,262.23 L676.60,264.29 L675.93,266.35 L675.43,268.41 L675.07,270.48 L674.86,272.54 L674.78,274.60 L674.82,276.66 L674.96,278.73 L675.22,280.79 L675.58,282.85 L676.04,284.91 L676.60,286.98 L677.25,289.04 L678.00,291.10 L678.85,293.16 L679.78,295.22 L680.82,297.29 L681.96,299.35 L683.20,301.41 L684.54,303.47 L686.01,305.54 L687.59,307.60 L689.30,309.66 L691.16,311.72 L693.17,313.79 L695.36,315.85 L697.77,317.91 L700.41,319.97 L703.36,322.04 L706.70,324.10 L710.57,326.16 L715.25,328.22 L721.47,330.29 L736.66,332.35 Z"
+        fill="#f59e0b" fill-opacity="0.18" stroke="#b45309" stroke-width="1.35" stroke-dasharray="4,3"/>
+
+  <!-- 主梨形抛物热球 E(x0, t0; r) -->
+  <path d="M690.00,309.25 L690.14,309.25 L706.80,306.77 L713.64,304.30 L718.80,301.82 L723.07,299.35 L726.77,296.87 L730.05,294.40 L733.01,291.92 L735.70,289.45 L738.17,286.97 L740.45,284.50 L742.57,282.02 L744.54,279.55 L746.37,277.07 L748.07,274.60 L749.67,272.12 L751.15,269.65 L752.53,267.17 L753.82,264.70 L755.01,262.22 L756.11,259.75 L757.12,257.27 L758.04,254.80 L758.88,252.32 L759.63,249.85 L760.30,247.38 L760.88,244.90 L761.37,242.43 L761.77,239.95 L762.08,237.48 L762.29,235.00 L762.41,232.53 L762.42,230.05 L762.32,227.58 L762.11,225.10 L761.77,222.63 L761.29,220.15 L760.67,217.68 L759.89,215.20 L758.92,212.73 L757.75,210.25 L756.34,207.78 L754.66,205.30 L752.65,202.83 L750.23,200.35 L747.30,197.88 L743.68,195.40 L739.06,192.93 L732.85,190.45 L723.40,187.98 L690.51,185.50 L690.00,185.50 L689.49,185.50 L656.60,187.98 L647.15,190.45 L640.94,192.93 L636.32,195.40 L632.70,197.88 L629.77,200.35 L627.35,202.83 L625.34,205.30 L623.66,207.78 L622.25,210.25 L621.08,212.73 L620.11,215.20 L619.33,217.68 L618.71,220.15 L618.23,222.63 L617.89,225.10 L617.68,227.58 L617.58,230.05 L617.59,232.53 L617.71,235.00 L617.92,237.48 L618.23,239.95 L618.63,242.43 L619.12,244.90 L619.70,247.38 L620.37,249.85 L621.12,252.32 L621.96,254.80 L622.88,257.27 L623.89,259.75 L624.99,262.22 L626.18,264.70 L627.47,267.17 L628.85,269.65 L630.33,272.12 L631.93,274.60 L633.63,277.07 L635.46,279.55 L637.43,282.02 L639.55,284.50 L641.83,286.97 L644.30,289.45 L646.99,291.92 L649.95,294.40 L653.23,296.87 L656.93,299.35 L661.20,301.82 L666.36,304.30 L673.20,306.77 L689.86,309.25 Z"
+        fill="url(#heatball-grad)" stroke="#b45309" stroke-width="2.2"/>
+
+  <!-- 传播链箭头 -->
+  <line x1="686" y1="191" x2="647" y2="237" stroke="#92400e" stroke-width="1.3" stroke-dasharray="3,2" marker-end="url(#arr-dark)"/>
+  <line x1="640" y1="246" x2="613" y2="289" stroke="#92400e" stroke-width="1.3" stroke-dasharray="3,2" marker-end="url(#arr-dark)"/>
+  <line x1="694" y1="191" x2="733" y2="237" stroke="#92400e" stroke-width="1.3" stroke-dasharray="3,2" marker-end="url(#arr-dark)"/>
+  <line x1="740" y1="246" x2="767" y2="289" stroke="#92400e" stroke-width="1.3" stroke-dasharray="3,2" marker-end="url(#arr-dark)"/>
+
+  <!-- 小热球链顶点 -->
+  <circle cx="643.20" cy="241.60" r="2.8" fill="#b45309"/>
+  <circle cx="610.05" cy="294.40" r="2.8" fill="#b45309"/>
+  <circle cx="736.80" cy="241.60" r="2.8" fill="#b45309"/>
+  <circle cx="769.95" cy="294.40" r="2.8" fill="#b45309"/>
+
+  <!-- 分界等时线 t = t_0 与底部时刻辅助线 -->
+  <line x1="495" y1="185.5" x2="885" y2="185.5" stroke="#dc2626" stroke-width="1.7" stroke-dasharray="6,4"/>
+  <line x1="495" y1="309.25" x2="690" y2="309.25" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,3"/>
+
+  <!-- 子图 (b) 边框：抛物边界 ∂_p Ω_T (左右侧壁与底边蓝实线)，未来顶盖红虚线 -->
+  <polyline points="495,70 495,400 885,400 885,70" fill="none" stroke="#1d4ed8" stroke-width="2.6"/>
+  <line x1="495" y1="70" x2="885" y2="70" stroke="#d62728" stroke-width="2.0" stroke-dasharray="6,4"/>
+
+  <!-- 坐标轴刻度与标签 -->
+  <text class="math" x="486" y="404" font-size="14" fill="#1e293b" text-anchor="end">0</text>
+  <text class="math" x="486" y="314" font-size="13" fill="#475569" text-anchor="end">t<tspan class="math-up" dy="3" font-size="10">0</tspan><tspan dy="-3"> − </tspan><tspan class="math">r</tspan><tspan class="math-up" dy="-4" font-size="10">2</tspan><tspan dy="4">/(4πκ)</tspan></text>
+  <text class="math" x="486" y="190" font-size="15" fill="#dc2626" text-anchor="end">t<tspan class="math-up" dy="3" font-size="11">0</tspan></text>
+  <text class="math" x="486" y="75" font-size="15" fill="#1e293b" text-anchor="end">T</text>
+  <text class="math" x="478" y="56" font-size="16" fill="#1e293b" text-anchor="middle">t</text>
+
+  <text class="math" x="495" y="418" font-size="14" fill="#1e293b" text-anchor="middle">0</text>
+  <text class="math" x="690" y="418" font-size="15" fill="#1e293b" text-anchor="middle">x<tspan class="math-up" dy="3" font-size="11">0</tspan></text>
+  <text class="math" x="885" y="418" font-size="14" fill="#1e293b" text-anchor="middle">L</text>
+  <text class="math" x="902" y="405" font-size="16" fill="#1e293b" text-anchor="start">x</text>
+
+  <!-- 极值点 (x_0, t_0) 金色五角星 -->
+  <polygon points="690,176.5 692.6,182.0 698.6,182.8 694.2,187.0 695.3,193.0 690,190.1 684.7,193.0 685.8,187.0 681.4,182.8 687.4,182.0"
+           fill="#f59e0b" stroke="#78350f" stroke-width="1.2"/>
+  <text class="math halo" x="690" y="168" font-size="15" font-weight="bold" fill="#78350f" text-anchor="middle">(x<tspan class="math-up" dy="3" font-size="11">0</tspan><tspan dy="-3">, t</tspan><tspan class="math-up" dy="3" font-size="11">0</tspan><tspan dy="-3">) : u = M</tspan></text>
+
+  <!-- 子图 (b) 区域与核公式标注 -->
+  <text class="txt halo" x="690" y="96" font-size="13" font-weight="600" fill="#5b21b6" text-anchor="middle">因果解耦未来区 (<tspan class="math">t &gt; t</tspan><tspan class="math-up" dy="3" font-size="10">0</tspan><tspan dy="-3">) ：边界降温允许 </tspan><tspan class="math">u &lt; M</tspan></text>
+
+  <text class="math halo" x="782" y="218" font-size="14" fill="#92400e" text-anchor="start">E(x<tspan class="math-up" dy="3" font-size="10">0</tspan><tspan dy="-3">, t</tspan><tspan class="math-up" dy="3" font-size="10">0</tspan><tspan dy="-3">; r)</tspan></text>
+  <text class="math halo" x="782" y="236" font-size="12" fill="#78350f" text-anchor="start">= {Γ ≥ r<tspan class="math-up" dy="-4" font-size="10">−n</tspan><tspan dy="4">}</tspan></text>
+
+  <text class="txt halo" x="690" y="388" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle">过去恒定锁死区：<tspan class="math">u(x, t) ≡ M  (t ≤ t</tspan><tspan class="math-up" dy="3" font-size="10">0</tspan><tspan class="math" dy="-3">)</tspan></text>
+  </g>
+</svg>
+</body>
+</html>

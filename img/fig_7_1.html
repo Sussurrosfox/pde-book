@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  svg {
+    display: block;
+    margin: auto;
+  }
+  .math {
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-style: italic;
+  }
+  .math-up {
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-style: normal;
+  }
+  .txt {
+    font-family: "PingFang SC", "Microsoft YaHei", "SimSun", sans-serif;
+  }
+  .halo {
+    paint-order: stroke;
+    stroke: #ffffff;
+    stroke-width: 3.5px;
+    stroke-linejoin: round;
+  }
+</style>
+</head>
+<body>
+<svg width="1020" height="480" viewBox="0 0 1020 480" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arr-axis" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 L1.5,3 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arr-amber" markerWidth="6" markerHeight="6" refX="4.5" refY="2.5" orient="auto">
+      <path d="M0,0 L5.5,2.5 L0,5 L1.2,2.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-blue" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 L1.5,3 z" fill="#2563eb"/>
+    </marker>
+    <clipPath id="clip-a">
+      <rect x="58" y="56" width="376" height="364"/>
+    </clipPath>
+  </defs>
+
+  <!-- ==================== 子图 (a)：时空特征线网与因果几何 ==================== -->
+  <text x="48" y="34" font-size="16" font-weight="600" fill="#0f172a" class="txt">
+    <tspan class="math-up" font-weight="700">(a)</tspan> 时空特征线网与因果几何
+  </text>
+
+  <!-- 特征线网格底纹 -->
+  <g clip-path="url(#clip-a)" stroke="#e2e8f0" stroke-width="1.1">
+    <line x1="58" y1="108" x2="81.5" y2="56"/><line x1="58" y1="180.8" x2="114.4" y2="56"/>
+    <line x1="58" y1="253.6" x2="147.3" y2="56"/><line x1="58" y1="326.4" x2="180.2" y2="56"/>
+    <line x1="58" y1="399.2" x2="213.1" y2="56"/><line x1="81.5" y1="420" x2="246" y2="56"/>
+    <line x1="114.4" y1="420" x2="278.9" y2="56"/><line x1="147.3" y1="420" x2="311.8" y2="56"/>
+    <line x1="180.2" y1="420" x2="344.7" y2="56"/><line x1="213.1" y1="420" x2="377.6" y2="56"/>
+    <line x1="246" y1="420" x2="410.5" y2="56"/><line x1="278.9" y1="420" x2="434" y2="76.8"/>
+    <line x1="311.8" y1="420" x2="434" y2="149.6"/><line x1="344.7" y1="420" x2="434" y2="222.4"/>
+    <line x1="377.6" y1="420" x2="434" y2="295.2"/><line x1="410.5" y1="420" x2="434" y2="368"/>
+
+    <line x1="81.5" y1="420" x2="58" y2="368"/><line x1="114.4" y1="420" x2="58" y2="295.2"/>
+    <line x1="147.3" y1="420" x2="58" y2="222.4"/><line x1="180.2" y1="420" x2="58" y2="149.6"/>
+    <line x1="213.1" y1="420" x2="58" y2="76.8"/><line x1="246" y1="420" x2="81.5" y2="56"/>
+    <line x1="278.9" y1="420" x2="114.4" y2="56"/><line x1="311.8" y1="420" x2="147.3" y2="56"/>
+    <line x1="344.7" y1="420" x2="180.2" y2="56"/><line x1="377.6" y1="420" x2="213.1" y2="56"/>
+    <line x1="410.5" y1="420" x2="246" y2="56"/><line x1="434" y1="399.2" x2="278.9" y2="56"/>
+    <line x1="434" y1="326.4" x2="311.8" y2="56"/><line x1="434" y1="253.6" x2="344.7" y2="56"/>
+    <line x1="434" y1="180.8" x2="377.6" y2="56"/><line x1="434" y1="108" x2="410.5" y2="56"/>
+  </g>
+
+  <!-- 影响锥 I(y0) (浅青色扇形) -->
+  <polygon points="372.9,420 311.8,284.8 434,284.8" fill="rgba(6, 182, 212, 0.13)"/>
+  <line x1="372.9" y1="420" x2="311.8" y2="284.8" stroke="#0891b2" stroke-width="1.6" stroke-dasharray="5,3"/>
+  <line x1="372.9" y1="420" x2="434" y2="284.8" stroke="#0891b2" stroke-width="1.6" stroke-dasharray="5,3"/>
+  <circle cx="372.9" cy="420" r="3.6" fill="#0891b2"/>
+
+  <!-- 依赖域 D(x0, t0) (琥珀色倒三角) -->
+  <polygon points="170.8,232.8 86.2,420 255.4,420" fill="rgba(217, 119, 6, 0.14)"/>
+  <line x1="170.8" y1="232.8" x2="86.2" y2="420" stroke="#d97706" stroke-width="1.7" stroke-dasharray="5,3"/>
+  <line x1="170.8" y1="232.8" x2="255.4" y2="420" stroke="#d97706" stroke-width="1.7" stroke-dasharray="5,3"/>
+  <line x1="86.2" y1="420" x2="255.4" y2="420" stroke="#003324" stroke-width="4.2" stroke-linecap="round"/>
+  <circle cx="170.8" cy="232.8" r="3.8" fill="#d97706" stroke="#ffffff" stroke-width="1.2"/>
+
+  <!-- 特征平行四边形 ABCD -->
+  <polygon points="269.5,357.6 316.5,253.6 278.9,170.4 231.9,274.4"
+           fill="rgba(37, 99, 235, 0.15)" stroke="#2563eb" stroke-width="2.2" stroke-linejoin="round"/>
+  <circle cx="269.5" cy="357.6" r="4.2" fill="#d62728" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="278.9" cy="170.4" r="4.2" fill="#d62728" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="316.5" cy="253.6" r="4.2" fill="#d97706" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="231.9" cy="274.4" r="4.2" fill="#d97706" stroke="#ffffff" stroke-width="1.2"/>
+
+  <!-- 坐标轴 -->
+  <line x1="50" y1="420" x2="444" y2="420" stroke="#1e293b" stroke-width="1.6" marker-end="url(#arr-axis)"/>
+  <line x1="246" y1="428" x2="246" y2="46" stroke="#1e293b" stroke-width="1.6" marker-end="url(#arr-axis)"/>
+  <text x="450" y="425" font-size="17" fill="#1e293b" class="math">x</text>
+  <text x="254" y="48" font-size="17" fill="#1e293b" class="math">t</text>
+
+  <!-- 顶点与几何标签 -->
+  <text x="275" y="373" font-size="16" font-weight="600" fill="#d62728" class="math halo">A</text>
+  <text x="325" y="258" font-size="16" font-weight="600" fill="#d97706" class="math halo">B</text>
+  <text x="279" y="160" font-size="16" font-weight="600" fill="#d62728" text-anchor="middle" class="math halo">C</text>
+  <text x="219" y="278" font-size="16" font-weight="600" fill="#d97706" text-anchor="end" class="math halo">D</text>
+  <text x="315" y="135" font-size="13.5" fill="#1e3a8a" text-anchor="middle" class="math halo">
+    u(A) + u(C) = u(B) + u(D)
+  </text>
+
+  <text x="171" y="220" font-size="14" fill="#92400e" text-anchor="middle" class="math halo">
+    (x<tspan dy="3" font-size="11" class="math-up">0</tspan><tspan dy="-3">, t</tspan><tspan dy="3" font-size="11" class="math-up">0</tspan><tspan dy="-3">)</tspan>
+  </text>
+  <text x="171" y="446" font-size="14" fill="#003324" text-anchor="middle" class="math halo">
+    𝒟(x<tspan dy="3" font-size="11" class="math-up">0</tspan><tspan dy="-3">, t</tspan><tspan dy="3" font-size="11" class="math-up">0</tspan><tspan dy="-3">) = [x</tspan><tspan dy="3" font-size="11" class="math-up">0</tspan><tspan dy="-3">−ct</tspan><tspan dy="3" font-size="11" class="math-up">0</tspan><tspan dy="-3">, x</tspan><tspan dy="3" font-size="11" class="math-up">0</tspan><tspan dy="-3">+ct</tspan><tspan dy="3" font-size="11" class="math-up">0</tspan><tspan dy="-3">]</tspan>
+  </text>
+
+  <text x="373" y="446" font-size="14" fill="#0e7490" text-anchor="middle" class="math halo">
+    y<tspan dy="3" font-size="11" class="math-up">0</tspan>
+  </text>
+  <text x="373" y="348" font-size="15" fill="#0e7490" text-anchor="middle" class="math halo">
+    ℐ(y<tspan dy="3" font-size="11" class="math-up">0</tspan><tspan dy="-3">)</tspan>
+  </text>
+
+  <text x="108" y="96" font-size="13" fill="#64748b" class="math halo" transform="rotate(-65 108 96)">ξ = x − ct</text>
+  <text x="394" y="66" font-size="13" fill="#64748b" class="math halo" transform="rotate(65 394 66)">η = x + ct</text>
+
+
+  <!-- ==================== 子图 (b)：吉他拨弦（零尾音分裂） ==================== -->
+  <text x="505" y="34" font-size="16" font-weight="600" fill="#0f172a" class="txt">
+    <tspan class="math-up" font-weight="700">(b)</tspan> 吉他拨弦（<tspan class="math">h ≡ </tspan><tspan class="math-up">0</tspan>，零尾音分裂）
+  </text>
+
+  <!-- 中心参考线 x=0 -->
+  <line x1="747.5" y1="68" x2="747.5" y2="238" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4,3"/>
+
+  <!-- 四个时刻基线 -->
+  <g stroke="#cbd5e1" stroke-width="1">
+    <line x1="505" y1="232" x2="990" y2="232"/>
+    <line x1="505" y1="188" x2="990" y2="188"/>
+    <line x1="505" y1="144" x2="990" y2="144"/>
+    <line x1="505" y1="100" x2="990" y2="100"/>
+  </g>
+
+  <!-- 吉他拨弦波形 -->
+  <!-- t = 0.0 -->
+  <polyline points="505,232 696.4,232 747.5,194 798.6,232 990,232"
+            fill="rgba(214, 39, 40, 0.08)" stroke="#d62728" stroke-width="2.2" stroke-linejoin="round"/>
+  <!-- t = 0.6 -->
+  <polyline points="505,188 658.2,188 709.2,169 734.7,178.5 760.3,178.5 785.8,169 836.8,188 990,188"
+            fill="none" stroke="#2563eb" stroke-width="2.0" stroke-linejoin="round"/>
+  <!-- t = 1.4 -->
+  <polyline points="505,144 607.1,144 658.2,125 709.2,144 785.8,144 836.8,125 887.9,144 990,144"
+            fill="none" stroke="#2563eb" stroke-width="2.0" stroke-linejoin="round"/>
+  <line x1="709.2" y1="144" x2="785.8" y2="144" stroke="#059669" stroke-width="3.2" stroke-linecap="round"/>
+  <!-- t = 2.4 -->
+  <polyline points="505,100 543.3,100 594.3,81 645.4,100 849.6,100 900.7,81 951.7,100 990,100"
+            fill="none" stroke="#2563eb" stroke-width="2.0" stroke-linejoin="round"/>
+  <line x1="645.4" y1="100" x2="849.6" y2="100" stroke="#059669" stroke-width="3.4" stroke-linecap="round"/>
+
+  <!-- 时间刻度与物理注解 -->
+  <g font-size="13" fill="#475569" text-anchor="end" class="math">
+    <text x="498" y="236">t = <tspan class="math-up">0.0</tspan></text>
+    <text x="498" y="192">t = <tspan class="math-up">0.6</tspan></text>
+    <text x="498" y="148">t = <tspan class="math-up">1.4</tspan></text>
+    <text x="498" y="104">t = <tspan class="math-up">2.4</tspan></text>
+  </g>
+  <text x="747.5" y="219" font-size="13" fill="#b45309" text-anchor="middle" class="math halo">b = <tspan class="math-up">1</tspan></text>
+  <text x="594.3" y="75" font-size="13" fill="#2563eb" text-anchor="middle" class="math halo">b/<tspan class="math-up">2</tspan></text>
+  <text x="900.7" y="75" font-size="13" fill="#2563eb" text-anchor="middle" class="math halo">b/<tspan class="math-up">2</tspan></text>
+  <text x="747.5" y="92" font-size="13" fill="#059669" text-anchor="middle" class="txt halo">
+    <tspan class="math">u ≡ </tspan><tspan class="math-up">0</tspan> 静默段
+  </text>
+
+
+  <!-- ==================== 子图 (c)：钢琴锤击弦（非零高原扩张） ==================== -->
+  <text x="505" y="258" font-size="16" font-weight="600" fill="#0f172a" class="txt">
+    <tspan class="math-up" font-weight="700">(c)</tspan> 钢琴击弦（<tspan class="math">g ≡ </tspan><tspan class="math-up">0</tspan>，非零高原扩张）
+  </text>
+
+  <!-- 中心参考线 x=0 -->
+  <line x1="747.5" y1="274" x2="747.5" y2="442" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4,3"/>
+
+  <!-- 四个时刻基线 -->
+  <g stroke="#cbd5e1" stroke-width="1">
+    <line x1="505" y1="435" x2="990" y2="435"/>
+    <line x1="505" y1="391" x2="990" y2="391"/>
+    <line x1="505" y1="347" x2="990" y2="347"/>
+    <line x1="505" y1="303" x2="990" y2="303"/>
+  </g>
+
+  <!-- t = 0.0: u≡0 及锤击初速度脉冲箭头簇 -->
+  <line x1="505" y1="435" x2="990" y2="435" stroke="#1e293b" stroke-width="1.8"/>
+  <g stroke="#d97706" stroke-width="1.6" marker-end="url(#arr-amber)">
+    <line x1="704" y1="435" x2="704" y2="412"/>
+    <line x1="718.5" y1="435" x2="718.5" y2="412"/>
+    <line x1="733" y1="435" x2="733" y2="412"/>
+    <line x1="747.5" y1="435" x2="747.5" y2="412"/>
+    <line x1="762" y1="435" x2="762" y2="412"/>
+    <line x1="776.5" y1="435" x2="776.5" y2="412"/>
+    <line x1="791" y1="435" x2="791" y2="412"/>
+  </g>
+  <line x1="696.4" y1="408" x2="798.6" y2="408" stroke="#d97706" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <text x="806" y="422" font-size="13" fill="#b45309" class="math halo">h(x) = v<tspan dy="3" font-size="10" class="math-up">0</tspan><tspan dy="-3" class="math-up"> 1</tspan><tspan dy="3" font-size="10">[−a, a]</tspan></text>
+
+  <!-- t = 0.6 -->
+  <polygon points="658.2,391 696.4,379.6 734.7,368.2 760.3,368.2 798.6,379.6 836.8,391" fill="rgba(214, 39, 40, 0.11)"/>
+  <polyline points="505,391 658.2,391 696.4,379.6 734.7,368.2 760.3,368.2 798.6,379.6 836.8,391 990,391"
+            fill="none" stroke="#d62728" stroke-width="2.0" stroke-linejoin="round"/>
+  <!-- t = 1.4 -->
+  <polygon points="607.1,347 709.2,316.6 785.8,316.6 887.9,347" fill="rgba(214, 39, 40, 0.12)"/>
+  <polyline points="505,347 607.1,347 696.4,320.4 709.2,316.6 785.8,316.6 798.6,320.4 887.9,347 990,347"
+            fill="none" stroke="#d62728" stroke-width="2.0" stroke-linejoin="round"/>
+  <!-- t = 2.4 -->
+  <polygon points="543.3,303 645.4,272.6 849.6,272.6 951.7,303" fill="rgba(214, 39, 40, 0.14)"/>
+  <polyline points="505,303 543.3,303 645.4,272.6 849.6,272.6 951.7,303 990,303"
+            fill="none" stroke="#d62728" stroke-width="2.2" stroke-linejoin="round"/>
+
+  <!-- 时间刻度与平台高度标注 -->
+  <g font-size="13" fill="#475569" text-anchor="end" class="math">
+    <text x="498" y="439">t = <tspan class="math-up">0.0</tspan></text>
+    <text x="498" y="395">t = <tspan class="math-up">0.6</tspan></text>
+    <text x="498" y="351">t = <tspan class="math-up">1.4</tspan></text>
+    <text x="498" y="307">t = <tspan class="math-up">2.4</tspan></text>
+  </g>
+  <line x1="670" y1="303" x2="670" y2="272.6" stroke="#991b1b" stroke-width="1.3" stroke-dasharray="2,2"/>
+  <text x="747.5" y="292" font-size="13" fill="#991b1b" text-anchor="middle" class="math halo">
+    I<tspan dy="3" font-size="10" class="math-up">tot</tspan><tspan dy="-3">/(</tspan><tspan class="math-up">2</tspan>c) = av<tspan dy="3" font-size="10" class="math-up">0</tspan><tspan dy="-3">/c</tspan>
+  </text>
+
+  <!-- 底部水平轴标注 (b)/(c) -->
+  <line x1="505" y1="454" x2="990" y2="454" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arr-axis)"/>
+  <text x="998" y="458" font-size="16" fill="#1e293b" class="math">x</text>
+  <text x="747.5" y="470" font-size="13" fill="#475569" text-anchor="middle" class="math-up">0</text>
+  <line x1="747.5" y1="450" x2="747.5" y2="458" stroke="#1e293b" stroke-width="1.2"/>
+</svg>
+</body>
+</html>

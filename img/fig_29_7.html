@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  svg {
+    display: block;
+    margin: auto;
+  }
+  .math {
+    font-family: "Georgia", "Times New Roman", "Cambria Math", serif;
+    font-style: italic;
+  }
+  .math-up {
+    font-family: "Georgia", "Times New Roman", "Cambria Math", serif;
+    font-style: normal;
+  }
+  .txt {
+    font-family: "PingFang SC", "Microsoft YaHei", "SimSun", sans-serif;
+    font-style: normal;
+  }
+  .halo {
+    paint-order: stroke;
+    stroke: #ffffff;
+    stroke-width: 4.5px;
+    stroke-linejoin: round;
+  }
+</style>
+</head>
+<body>
+<svg width="920" height="440" viewBox="0 0 920 440" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arr-axis" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 L2,3 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arr-red" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 L2,3 z" fill="#d62728"/>
+    </marker>
+    <marker id="arr-green" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 L2,3 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 L2,3 z" fill="#2563eb"/>
+    </marker>
+    <clipPath id="clip-left">
+      <rect x="75" y="48" width="480" height="324"/>
+    </clipPath>
+    <clipPath id="clip-right">
+      <rect x="635" y="48" width="255" height="324"/>
+    </clipPath>
+  </defs>
+
+  <!-- ==================== Panel (a): Scaling Phase Diagram ==================== -->
+  <text class="txt" x="315" y="28" font-size="16" font-weight="bold" fill="#0f172a" text-anchor="middle">(a) 局部标度亚临界相图 <tspan class="math">θ</tspan><tspan class="math-up" dy="3" font-size="12">*</tspan><tspan class="math-up" dy="-3">(</tspan><tspan class="math">d</tspan><tspan class="math-up">)</tspan></text>
+
+  <!-- Phase Regions -->
+  <rect x="75" y="48" width="480" height="206.18" fill="rgba(5, 150, 105, 0.065)"/>
+  <rect x="75" y="254.18" width="480" height="117.82" fill="rgba(214, 39, 40, 0.06)"/>
+
+  <!-- Grid Lines -->
+  <g stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4,4">
+    <line x1="162.27" y1="48" x2="162.27" y2="372"/>
+    <line x1="249.55" y1="48" x2="249.55" y2="372"/>
+    <line x1="336.82" y1="48" x2="336.82" y2="372"/>
+    <line x1="424.09" y1="48" x2="424.09" y2="372"/>
+    <line x1="511.36" y1="48" x2="511.36" y2="372"/>
+    <line x1="75" y1="77.45" x2="555" y2="77.45"/>
+    <line x1="75" y1="136.36" x2="555" y2="136.36"/>
+    <line x1="75" y1="195.27" x2="555" y2="195.27"/>
+    <line x1="75" y1="313.09" x2="555" y2="313.09"/>
+  </g>
+
+  <!-- Critical Line theta_* = 0 -->
+  <line x1="75" y1="254.18" x2="555" y2="254.18" stroke="#1e293b" stroke-width="2.2"/>
+  <line x1="75" y1="254.18" x2="555" y2="254.18" stroke="#d97706" stroke-width="2.2" stroke-dasharray="8,5"/>
+
+  <!-- Region Labels -->
+  <text class="txt halo" x="543" y="72" font-size="13.5" font-weight="bold" fill="#047857" text-anchor="end">亚临界域 <tspan class="math">θ</tspan><tspan class="math-up" dy="3" font-size="11">*</tspan><tspan class="math-up" dy="-3"> &gt; 0</tspan>（紫外渐近自由 / 可重整）</text>
+  <text class="txt halo" x="88" y="356" font-size="13.5" font-weight="bold" fill="#b91c1c" text-anchor="start">超临界域 <tspan class="math">θ</tspan><tspan class="math-up" dy="3" font-size="11">*</tspan><tspan class="math-up" dy="-3"> &lt; 0</tspan>（不可重整禁区）</text>
+  <text class="txt halo" x="545" y="272" font-size="12.5" font-weight="bold" fill="#b45309" text-anchor="end">临界分水岭 <tspan class="math">θ</tspan><tspan class="math-up" dy="3" font-size="10">*</tspan><tspan class="math-up" dy="-3"> = 0</tspan></text>
+
+  <!-- Phase Lines (Clipped) -->
+  <g clip-path="url(#clip-left)">
+    <!-- Phi^3_d reference -->
+    <line x1="75" y1="77.45" x2="555" y2="239.45" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6,4"/>
+    <!-- Phi^4_d: theta = 4 - d -->
+    <line x1="118.64" y1="48" x2="555" y2="342.55" stroke="#2563eb" stroke-width="2.5"/>
+    <!-- KPZ: theta = (2 - d)/2 -->
+    <line x1="75" y1="195.27" x2="555" y2="357.27" stroke="#7c3aed" stroke-width="2.5"/>
+  </g>
+
+  <!-- Line Equation Tags -->
+  <text class="math-up halo" x="488" y="198" font-size="13" fill="#64748b" text-anchor="middle">Φ<tspan dy="-5" font-size="9.5">3</tspan><tspan class="math" dy="8" dx="-4" font-size="9.5">d</tspan><tspan dy="-3"> : </tspan><tspan class="math">θ</tspan><tspan dy="3" font-size="10">*</tspan><tspan dy="-3"> = 3 − </tspan><tspan class="math">d</tspan>/2</text>
+  <text class="math-up halo" x="275" y="106" font-size="14" font-weight="bold" fill="#1d4ed8" text-anchor="start">Φ<tspan dy="-5" font-size="10">4</tspan><tspan class="math" dy="8" dx="-5" font-size="10">d</tspan><tspan dy="-3"> : </tspan><tspan class="math">θ</tspan><tspan dy="3" font-size="10">*</tspan><tspan dy="-3"> = 4 − </tspan><tspan class="math">d</tspan></text>
+  <text class="math-up halo" x="372" y="355" font-size="14" font-weight="bold" fill="#6d28d9" text-anchor="start"><tspan class="math">d</tspan><tspan class="txt" font-size="13"> 维 </tspan>KPZ : <tspan class="math">θ</tspan><tspan dy="3" font-size="10">*</tspan><tspan dy="-3"> = (2 − </tspan><tspan class="math">d</tspan>)/2</text>
+
+  <!-- Nodes: Phi^4_d -->
+  <!-- d=1, theta=3 -->
+  <circle cx="162.27" cy="77.45" r="4.5" fill="#059669" stroke="#ffffff" stroke-width="1.5"/>
+  <text class="math-up halo" x="172" y="72" font-size="13" fill="#0f172a">Φ<tspan dy="-4" font-size="9">4</tspan><tspan dy="7" dx="-4" font-size="9">1</tspan><tspan class="txt" dy="-3" font-size="12"> (经典函数解)</tspan></text>
+
+  <!-- d=2, theta=2 -->
+  <circle cx="249.55" cy="136.36" r="4.8" fill="#059669" stroke="#ffffff" stroke-width="1.5"/>
+  <text class="math-up halo" x="259" y="131" font-size="13" fill="#0f172a">Φ<tspan dy="-4" font-size="9">4</tspan><tspan dy="7" dx="-4" font-size="9">2</tspan><tspan dy="-3" font-size="12"> (Da Prato–Debussche)</tspan></text>
+
+  <!-- d=3, theta=1 -->
+  <circle cx="336.82" cy="195.27" r="6" fill="#059669" stroke="#003324" stroke-width="1.8"/>
+  <text class="math-up halo" x="347" y="185" font-size="13.5" font-weight="bold" fill="#065f46">Φ<tspan dy="-4" font-size="9.5">4</tspan><tspan dy="7" dx="-5" font-size="9.5">3</tspan><tspan class="txt" dy="-3" font-size="12.5"> (Hairer 正则性结构)</tspan></text>
+
+  <!-- d=4, theta=0 (Gold Star) -->
+  <polygon points="424.09,246.18 426.3,251.4 431.9,251.8 427.6,255.5 429.0,261.0 424.09,258.0 419.2,261.0 420.6,255.5 416.3,251.8 421.9,251.4" fill="#f59e0b" stroke="#92400e" stroke-width="1.2"/>
+  <text class="math-up halo" x="434" y="236" font-size="13" font-weight="bold" fill="#92400e" text-anchor="start">Φ<tspan dy="-4" font-size="9">4</tspan><tspan dy="7" dx="-4" font-size="9">4</tspan><tspan class="txt" dy="-3" font-size="12"> (临界 </tspan><tspan class="math">d</tspan><tspan class="math" dy="3" font-size="10">c</tspan><tspan dy="-3" font-size="12">=4)</tspan></text>
+
+  <!-- d=5, theta=-1 (Red X) -->
+  <g stroke="#d62728" stroke-width="2.6" stroke-linecap="round">
+    <line x1="506.36" y1="308.09" x2="516.36" y2="318.09"/>
+    <line x1="516.36" y1="308.09" x2="506.36" y2="318.09"/>
+  </g>
+  <text class="math-up halo" x="513" y="298" font-size="12.5" font-weight="bold" fill="#b91c1c" text-anchor="middle">Φ<tspan dy="-4" font-size="9">4</tspan><tspan dy="7" dx="-4" font-size="9">5</tspan></text>
+
+  <!-- Nodes: KPZ -->
+  <!-- d=1, theta=0.5 -->
+  <circle cx="162.27" cy="224.73" r="5.5" fill="#059669" stroke="#003324" stroke-width="1.6"/>
+  <text class="math-up halo" x="172" y="213" font-size="13" font-weight="bold" fill="#5b21b6" text-anchor="start">1D KPZ<tspan class="txt" font-size="12"> (亚临界)</tspan></text>
+
+  <!-- d=2, theta=0 (Gold Star) -->
+  <polygon points="249.55,246.18 251.7,251.4 257.3,251.8 253.0,255.5 254.4,261.0 249.55,258.0 244.7,261.0 246.1,255.5 241.8,251.8 247.4,251.4" fill="#f59e0b" stroke="#92400e" stroke-width="1.2"/>
+  <text class="math-up halo" x="249.5" y="278" font-size="12.5" font-weight="bold" fill="#92400e" text-anchor="middle">2D KPZ<tspan class="txt" font-size="12"> (</tspan><tspan class="math">d</tspan><tspan class="math" dy="3" font-size="10">c</tspan><tspan dy="-3" font-size="12">=2)</tspan></text>
+
+  <!-- d=3, theta=-0.5 (Red X) -->
+  <g stroke="#d62728" stroke-width="2.6" stroke-linecap="round">
+    <line x1="331.82" y1="278.64" x2="341.82" y2="288.64"/>
+    <line x1="341.82" y1="278.64" x2="331.82" y2="288.64"/>
+  </g>
+  <text class="math-up halo" x="336.8" y="306" font-size="12.5" font-weight="bold" fill="#b91c1c" text-anchor="middle">3D KPZ<tspan class="txt" font-size="12"> (超临界)</tspan></text>
+
+  <!-- Left Axes Box -->
+  <rect x="75" y="48" width="480" height="324" fill="none" stroke="#1e293b" stroke-width="1.6"/>
+  <!-- X Ticks & Labels -->
+  <g class="math-up" font-size="13" fill="#334155" text-anchor="middle">
+    <text x="75" y="392">0</text>
+    <text x="162.27" y="392">1</text>
+    <text x="249.55" y="392">2</text>
+    <text x="336.82" y="392">3</text>
+    <text x="424.09" y="392">4</text>
+    <text x="511.36" y="392">5</text>
+  </g>
+  <text class="txt" x="315" y="418" font-size="14.5" fill="#0f172a" text-anchor="middle">空间维数 <tspan class="math">d</tspan></text>
+
+  <!-- Y Ticks & Labels -->
+  <g class="math-up" font-size="13" fill="#334155" text-anchor="end">
+    <text x="67" y="376">−2</text>
+    <text x="67" y="317">−1</text>
+    <text x="67" y="258">0</text>
+    <text x="67" y="199">1</text>
+    <text x="67" y="140">2</text>
+    <text x="67" y="81">3</text>
+  </g>
+  <text class="txt" x="24" y="210" font-size="14" fill="#0f172a" text-anchor="middle" transform="rotate(-90 24 210)">紫外阻尼指数 <tspan class="math">θ</tspan><tspan class="math-up" dy="3" font-size="10">*</tspan><tspan class="math-up" dy="-3"> (非线性 ~ </tspan><tspan class="math">δ</tspan><tspan class="math" dy="-5" font-size="10">θ*</tspan><tspan class="math-up" dy="5">)</tspan></text>
+
+
+  <!-- ==================== Panel (b): UV Effective Coupling Flow ==================== -->
+  <text class="txt" x="762" y="28" font-size="16" font-weight="bold" fill="#0f172a" text-anchor="middle">(b) 紫外耦合流 <tspan class="math">g</tspan><tspan class="math-up" dy="3" font-size="11">eff</tspan><tspan class="math-up" dy="-3">(</tspan><tspan class="math">δ</tspan><tspan class="math-up">) = </tspan><tspan class="math">g</tspan><tspan class="math-up" dy="3" font-size="11">0</tspan><tspan class="math" dy="-3"> δ</tspan><tspan class="math" dy="-5" font-size="11">θ*</tspan></text>
+
+  <!-- Background shading in right panel -->
+  <rect x="635" y="48" width="255" height="222.75" fill="rgba(214, 39, 40, 0.045)"/>
+  <rect x="635" y="270.75" width="255" height="101.25" fill="rgba(5, 150, 105, 0.05)"/>
+
+  <!-- Grid -->
+  <g stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4,4">
+    <line x1="720" y1="48" x2="720" y2="372"/>
+    <line x1="805" y1="48" x2="805" y2="372"/>
+    <line x1="635" y1="169.5" x2="890" y2="169.5"/>
+    <line x1="635" y1="68.25" x2="890" y2="68.25"/>
+  </g>
+
+  <!-- Critical Flat Line g/g0 = 1 -->
+  <line x1="635" y1="270.75" x2="890" y2="270.75" stroke="#d97706" stroke-width="2" stroke-dasharray="6,4"/>
+
+  <g clip-path="url(#clip-right)">
+    <!-- Phi4_3 (theta = +1) -->
+    <polyline fill="none" stroke="#059669" stroke-width="2.4" marker-end="url(#arr-green)"
+      points="635.0,270.75 643.5,281.76 652.0,291.57 660.5,300.32 669.0,308.12 677.5,315.06 686.0,321.25 694.5,326.77 703.0,331.69 711.5,336.08 720.0,339.98 728.5,343.46 737.0,346.57 745.5,349.33 754.0,351.80 762.5,353.99 771.0,355.95 779.5,357.70 788.0,359.25 796.5,360.64 805.0,361.88 813.5,362.98 822.0,363.96 830.5,364.83 839.0,365.61 847.5,366.31 856.0,366.93 864.5,367.48 873.0,367.97 881.5,368.41 886.0,368.62"/>
+    <!-- 1D KPZ (theta = +0.5) -->
+    <polyline fill="none" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arr-blue)"
+      points="635.0,270.75 643.5,276.41 652.0,281.76 660.5,286.81 669.0,291.57 677.5,296.07 686.0,300.32 694.5,304.33 703.0,308.12 711.5,311.69 720.0,315.06 728.5,318.25 737.0,321.25 745.5,324.09 754.0,326.77 762.5,329.30 771.0,331.69 779.5,333.95 788.0,336.08 796.5,338.08 805.0,339.98 813.5,341.77 822.0,343.46 830.5,345.06 839.0,346.57 847.5,347.99 856.0,349.33 864.5,350.60 873.0,351.80 881.5,352.93 886.0,353.52"/>
+    <!-- 3D KPZ (theta = -0.5) -->
+    <polyline fill="none" stroke="#d62728" stroke-width="2.5" marker-end="url(#arr-red)"
+      points="635.0,270.75 640.1,267.19 645.2,263.51 650.3,259.70 655.4,255.75 660.5,251.66 665.6,247.44 670.7,243.06 675.8,238.53 680.9,233.84 686.0,228.98 691.1,223.95 696.2,218.75 701.3,213.37 706.4,207.79 711.5,202.02 716.6,196.05 721.7,189.86 726.8,183.46 731.9,176.84 737.0,169.98 742.1,162.88 747.2,155.53 752.3,147.92 757.4,140.05 762.5,131.90 767.6,123.46 772.7,114.73 777.8,105.69 782.9,96.33 788.0,86.64 793.1,76.61 798.2,66.23 803.3,55.48"/>
+  </g>
+
+  <!-- Start Point -->
+  <circle cx="635" cy="270.75" r="4.5" fill="#1e293b"/>
+
+  <!-- Labels in right panel -->
+  <text class="txt halo" x="770" y="130" font-size="13" font-weight="bold" fill="#b91c1c" text-anchor="start">超临界失控 → +∞</text>
+  <text class="math-up halo" x="780" y="150" font-size="12.5" fill="#b91c1c" text-anchor="start">3D KPZ (<tspan class="math">θ</tspan><tspan dy="3" font-size="9">*</tspan><tspan dy="-3">=−1/2)</tspan></text>
+
+  <text class="math-up halo" x="785" y="259" font-size="12.5" font-weight="bold" fill="#b45309" text-anchor="middle"><tspan class="txt">临界线 </tspan><tspan class="math">θ</tspan><tspan dy="3" font-size="9">*</tspan><tspan dy="-3">=0</tspan></text>
+
+  <text class="math-up halo" x="765" y="314" font-size="12.5" font-weight="bold" fill="#1d4ed8" text-anchor="end">1D KPZ (<tspan class="math">θ</tspan><tspan dy="3" font-size="9">*</tspan><tspan dy="-3">=1/2)</tspan></text>
+  <text class="math-up halo" x="695" y="357" font-size="12.5" font-weight="bold" fill="#047857" text-anchor="middle">Φ<tspan dy="-4" font-size="9">4</tspan><tspan dy="7" dx="-4" font-size="9">3</tspan><tspan dy="-3"> (</tspan><tspan class="math">θ</tspan><tspan dy="3" font-size="9">*</tspan><tspan dy="-3">=1)</tspan></text>
+
+  <text class="txt halo" x="882" y="294" font-size="12" font-weight="bold" fill="#065f46" text-anchor="end">高斯自由不动点</text>
+  <text class="math halo" x="882" y="311" font-size="12" fill="#065f46" text-anchor="end">g<tspan class="math-up" dy="3" font-size="9">eff</tspan><tspan class="math-up" dy="-3"> → 0</tspan></text>
+
+  <!-- Right Axes Box -->
+  <rect x="635" y="48" width="255" height="324" fill="none" stroke="#1e293b" stroke-width="1.6"/>
+  <g class="math-up" font-size="12.5" fill="#334155" text-anchor="middle">
+    <text x="635" y="392">0</text>
+    <text x="720" y="392">0.5</text>
+    <text x="805" y="392">1.0</text>
+    <text x="890" y="392">1.5</text>
+  </g>
+  <text class="math-up" x="752" y="418" font-size="14" fill="#0f172a" text-anchor="middle">log<tspan dy="3" font-size="10">10</tspan><tspan dy="-3">(1/</tspan><tspan class="math">δ</tspan>)  (<tspan class="math">δ</tspan><tspan class="txt" font-size="13"> ↓ 0 紫外放大)</tspan></text>
+  <line x1="848" y1="413" x2="885" y2="413" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arr-axis)"/>
+
+  <g class="math-up" font-size="12.5" fill="#334155" text-anchor="end">
+    <text x="627" y="376">0</text>
+    <text x="627" y="275">1</text>
+    <text x="627" y="174">2</text>
+    <text x="627" y="72">3</text>
+  </g>
+  <text class="math" x="598" y="210" font-size="14" fill="#0f172a" text-anchor="middle" transform="rotate(-90 598 210)">g<tspan class="math-up" dy="3" font-size="10">eff</tspan><tspan class="math-up" dy="-3"> / </tspan><tspan class="math">g</tspan><tspan class="math-up" dy="3" font-size="10">0</tspan></text>
+</svg>
+</body>
+</html>

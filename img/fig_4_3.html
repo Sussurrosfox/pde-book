@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  svg {
+    display: block;
+    margin: auto;
+  }
+  .math {
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-style: italic;
+  }
+  .math-up {
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-style: normal;
+  }
+  .txt {
+    font-family: "PingFang SC", "Microsoft YaHei", "SimSun", sans-serif;
+  }
+  .halo {
+    paint-order: stroke;
+    stroke: #ffffff;
+    stroke-width: 3.5px;
+    stroke-linejoin: round;
+  }
+</style>
+</head>
+<body>
+<svg width="960" height="465" viewBox="0 0 960 465" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arr-dark" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 L2,3 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arr-orange" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 L2,3 z" fill="#ea580c"/>
+    </marker>
+    <marker id="arr-red" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto">
+      <path d="M0,0 L6.5,3 L0,6 L1.8,3 z" fill="#d62728"/>
+    </marker>
+    <linearGradient id="grad-cone-1" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#6d28d9" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#6d28d9" stop-opacity="0.04"/>
+    </linearGradient>
+    <linearGradient id="grad-cone-2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2563eb" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#2563eb" stop-opacity="0.03"/>
+    </linearGradient>
+    <linearGradient id="grad-cone-3" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#059669" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#059669" stop-opacity="0.02"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="465" fill="#ffffff"/>
+
+  <!-- Vertical separator -->
+  <line x1="478" y1="22" x2="478" y2="440" stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="6,4"/>
+
+  <!-- ==================== PANEL (a): Light Cone Flattening ==================== -->
+  <text class="txt" x="255" y="28" font-size="15.5" font-weight="600" fill="#1e293b" text-anchor="middle">(a) 时空光锥在 <tspan class="math">τ</tspan> ↓ 0 下压扁坍缩为等时面</text>
+
+  <!-- Plot Box (a): x in [-6, 6] -> [55, 455], t in [0, 1.5] -> [395, 75] -->
+  <rect x="55" y="75" width="400" height="320" fill="#f8fafc" fill-opacity="0.55" stroke="#cbd5e1" stroke-width="1.2"/>
+
+  <!-- Light grid lines -->
+  <line x1="55" y1="288.3" x2="455" y2="288.3" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="55" y1="181.7" x2="455" y2="181.7" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="121.7" y1="75" x2="121.7" y2="395" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="188.3" y1="75" x2="188.3" y2="395" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="321.7" y1="75" x2="321.7" y2="395" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="388.3" y1="75" x2="388.3" y2="395" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Cones shading (widest first) -->
+  <!-- tau = 0.08: (-5.30, 1.5) -> (78.2, 75), (431.8, 75) -->
+  <polygon points="78.2,75 255,395 431.8,75" fill="url(#grad-cone-3)"/>
+  <!-- tau = 0.25: (-3, 1.5) -> (155, 75), (355, 75) -->
+  <polygon points="155,75 255,395 355,75" fill="url(#grad-cone-2)"/>
+  <!-- tau = 1.0: (-1.5, 1.5) -> (205, 75), (305, 75) -->
+  <polygon points="205,75 255,395 305,75" fill="url(#grad-cone-1)"/>
+
+  <!-- Horizontal slice t = 1.0 reference line (y = 181.7) -->
+  <line x1="55" y1="181.7" x2="455" y2="181.7" stroke="#64748b" stroke-width="1.3" stroke-dasharray="5,4"/>
+  <text class="math halo" x="62" y="175" font-size="12.5" fill="#475569">t = 1.0</text>
+
+  <!-- Cone Boundary Rays -->
+  <!-- tau = 1.0 (c = 1) -->
+  <line x1="255" y1="395" x2="205" y2="75" stroke="#6d28d9" stroke-width="2.3"/>
+  <line x1="255" y1="395" x2="305" y2="75" stroke="#6d28d9" stroke-width="2.3"/>
+  <!-- tau = 0.25 (c = 2) -->
+  <line x1="255" y1="395" x2="155" y2="75" stroke="#2563eb" stroke-width="2.2"/>
+  <line x1="255" y1="395" x2="355" y2="75" stroke="#2563eb" stroke-width="2.2"/>
+  <!-- tau = 0.08 (c = 3.54) -->
+  <line x1="255" y1="395" x2="78.2" y2="75" stroke="#059669" stroke-width="2.1"/>
+  <line x1="255" y1="395" x2="431.8" y2="75" stroke="#059669" stroke-width="2.1"/>
+  <!-- tau = 0.02 (c = 7.07) -->
+  <line x1="255" y1="395" x2="55" y2="214" stroke="#d97706" stroke-width="1.9" stroke-dasharray="6,3"/>
+  <line x1="255" y1="395" x2="455" y2="214" stroke="#d97706" stroke-width="1.9" stroke-dasharray="6,3"/>
+
+  <!-- Parabolic limit hyperplane {t = 0} -->
+  <line x1="55" y1="395" x2="455" y2="395" stroke="#ea580c" stroke-width="3.2"/>
+  <line x1="55" y1="395" x2="455" y2="395" stroke="#1e293b" stroke-width="1.4" stroke-dasharray="6,4"/>
+
+  <!-- Curved flattening arrow -->
+  <path d="M272.8,281.4 L278.4,282.4 L284.0,283.7 L289.5,285.3 L295.0,287.2 L300.3,289.3 L305.5,291.7 L310.6,294.4 L315.6,297.3 L320.4,300.4 L325.1,303.8 L329.5,307.4 L333.8,311.2 L337.9,315.3"
+        fill="none" stroke="#ea580c" stroke-width="2.0" marker-end="url(#arr-orange)"/>
+  <path d="M352,328 Q368,354 374,386" fill="none" stroke="#ea580c" stroke-width="2.0" stroke-dasharray="4,3" marker-end="url(#arr-orange)"/>
+
+  <!-- Axes for (a) -->
+  <line x1="255" y1="402" x2="255" y2="52" stroke="#1e293b" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+  <line x1="50" y1="395" x2="465" y2="395" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arr-dark)"/>
+  <circle cx="255" cy="395" r="3.8" fill="#1e293b"/>
+
+  <!-- Ticks & Labels for (a) -->
+  <text class="math-up" x="48" y="399" font-size="13" fill="#475569" text-anchor="end">0</text>
+  <text class="math-up" x="48" y="293" font-size="13" fill="#475569" text-anchor="end">0.5</text>
+  <text class="math-up" x="48" y="186" font-size="13" fill="#475569" text-anchor="end">1.0</text>
+  <text class="math-up" x="48" y="80" font-size="13" fill="#475569" text-anchor="end">1.5</text>
+
+  <text class="math-up" x="121.7" y="413" font-size="13" fill="#475569" text-anchor="middle">−4</text>
+  <text class="math-up" x="188.3" y="413" font-size="13" fill="#475569" text-anchor="middle">−2</text>
+  <text class="math-up" x="255" y="413" font-size="13" fill="#475569" text-anchor="middle">0</text>
+  <text class="math-up" x="321.7" y="413" font-size="13" fill="#475569" text-anchor="middle">2</text>
+  <text class="math-up" x="388.3" y="413" font-size="13" fill="#475569" text-anchor="middle">4</text>
+  <text class="math-up" x="455" y="413" font-size="13" fill="#475569" text-anchor="middle">6</text>
+  <text class="math" x="469" y="399" font-size="16" fill="#1e293b">x</text>
+  <text class="math" x="264" y="58" font-size="16" fill="#1e293b">t</text>
+
+  <!-- Curve labels in (a) -->
+  <text class="math-up halo" x="315" y="68" font-size="12.5" fill="#6d28d9" text-anchor="middle">τ = 1.0 (c = 1)</text>
+  <text class="math-up halo" x="362" y="96" font-size="12.5" fill="#2563eb" text-anchor="start">τ = 0.25 (c = 2)</text>
+  <text class="math-up halo" x="405" y="138" font-size="12.5" fill="#059669" text-anchor="middle">τ = 0.08 (c = 3.54)</text>
+  <text class="math-up halo" x="392" y="232" font-size="12" fill="#d97706" text-anchor="middle">τ = 0.02</text>
+  <text class="math halo" x="358" y="280" font-size="13" fill="#ea580c" text-anchor="middle">α(τ) = arctan√(τ/κ) ↓ 0</text>
+  <text class="txt halo" x="255" y="440" font-size="13" font-weight="600" fill="#c2410c" text-anchor="middle">
+    抛物等时特征面 {<tspan class="math">t</tspan> = 0} (<tspan class="math">τ</tspan> → 0⁺, <tspan class="math">c</tspan>(<tspan class="math">τ</tspan>) → ∞)
+  </text>
+
+  <!-- ==================== PANEL (b): Spatial Waveforms at t=1.0 ==================== -->
+  <text class="txt" x="725" y="28" font-size="15.5" font-weight="600" fill="#1e293b" text-anchor="middle">(b) 时刻 <tspan class="math">t</tspan> = 1.0 精确谱解与波前超指数淬灭</text>
+
+  <!-- Plot Box (b): x in [-5, 5] -> [525, 925], u in [0, 1.15] -> [395, 70] -->
+  <rect x="525" y="70" width="400" height="325" fill="#f8fafc" fill-opacity="0.45" stroke="#cbd5e1" stroke-width="1.2"/>
+
+  <!-- Horizontal gridlines for u = 0.2, 0.4, 0.6, 0.8, 1.0 -->
+  <!-- sy = 395 - (u/1.15)*325 -->
+  <line x1="525" y1="338.5" x2="925" y2="338.5" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="525" y1="282.0" x2="925" y2="282.0" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="525" y1="225.4" x2="925" y2="225.4" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="525" y1="168.9" x2="925" y2="168.9" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="525" y1="112.4" x2="925" y2="112.4" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="725" y1="70" x2="725" y2="395" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Exact Spectral Curves -->
+  <!-- tau = 1.0 (deep purple) -->
+  <path d="M525.0,395.0 L663.8,395.0 L665.3,394.9 L666.9,394.8 L668.4,394.2 L670.0,392.8 L671.6,389.2 L673.1,381.3 L674.7,365.8 L676.2,339.1 L677.8,298.5 L679.4,245.1 L680.9,185.1 L682.5,129.9 L684.1,92.6 L685.3,82.2 L686.9,95.7 L688.4,133.1 L690.0,183.1 L691.6,233.2 L693.1,274.8 L694.7,304.2 L696.2,322.2 L697.8,332.0 L699.4,336.5 L700.9,338.4 L702.5,339.0 L704.1,339.2 L710.3,338.8 L724.1,338.4 L735.0,338.6 L745.6,339.2 L747.2,339.1 L748.8,338.6 L750.3,337.1 L751.9,333.2 L753.4,324.7 L755.0,308.6 L756.6,281.6 L758.1,242.4 L759.7,193.4 L761.2,142.5 L762.8,101.5 L764.4,82.6 L765.6,88.2 L767.2,120.7 L768.8,173.3 L770.3,233.3 L771.9,288.7 L773.4,332.1 L775.0,361.5 L776.6,378.9 L778.1,388.1 L779.7,392.3 L781.2,394.1 L782.8,394.7 L784.4,394.9 L785.9,395.0 L925.0,395.0"
+        fill="none" stroke="#6d28d9" stroke-width="2.2"/>
+
+  <!-- tau = 0.25 (ultramarine) -->
+  <path d="M525.0,395.0 L625.3,395.0 L626.9,394.9 L628.4,394.8 L630.0,394.5 L631.6,393.6 L632.8,392.2 L634.4,389.0 L635.9,383.1 L637.5,373.9 L639.1,361.1 L640.6,345.8 L642.2,330.2 L643.8,317.4 L645.3,310.0 L646.9,309.0 L648.4,313.7 L650.0,321.7 L651.6,330.3 L653.1,337.5 L654.7,342.4 L656.2,345.1 L657.8,346.1 L659.1,346.1 L660.6,345.6 L665.3,342.8 L671.6,338.9 L677.8,335.2 L684.1,331.9 L690.0,329.1 L696.2,326.6 L702.5,324.5 L708.8,322.9 L714.7,321.9 L720.9,321.3 L727.2,321.2 L733.4,321.6 L739.4,322.5 L745.6,324.0 L751.9,325.9 L758.1,328.3 L764.4,331.2 L770.3,334.2 L776.6,337.8 L782.8,341.6 L787.5,344.5 L789.1,345.4 L790.6,346.0 L791.9,346.2 L793.4,345.4 L795.0,343.1 L796.6,338.7 L798.1,331.9 L799.7,323.4 L801.2,315.1 L802.8,309.6 L804.4,309.3 L805.9,315.4 L807.5,327.3 L809.1,342.6 L810.6,358.2 L812.2,371.6 L813.8,381.6 L815.3,388.1 L816.9,391.8 L818.1,393.4 L819.7,394.4 L821.2,394.8 L822.8,394.9 L824.4,395.0 L925.0,395.0"
+        fill="none" stroke="#2563eb" stroke-width="2.1"/>
+
+  <!-- tau = 0.08 (emerald green) -->
+  <path d="M525.0,395.0 L571.2,395.0 L572.8,394.9 L574.4,394.8 L577.5,394.3 L581.9,393.2 L586.6,392.0 L591.2,391.2 L597.5,389.6 L603.8,387.6 L611.2,384.5 L619.1,380.6 L626.9,376.1 L635.9,370.1 L645.3,363.2 L654.7,355.8 L663.8,348.4 L673.1,340.9 L682.5,333.9 L691.6,327.9 L700.9,322.9 L708.8,319.8 L716.2,317.9 L724.1,317.2 L731.9,317.6 L739.4,319.3 L747.2,322.1 L755.0,325.9 L764.4,331.7 L773.4,338.3 L782.8,345.6 L793.4,354.3 L802.8,361.8 L812.2,368.8 L821.2,375.0 L830.6,380.5 L838.4,384.4 L845.9,387.4 L853.8,390.0 L861.6,391.7 L869.4,393.6 L875.3,394.8 L880.0,395.0 L925.0,395.0"
+        fill="none" stroke="#059669" stroke-width="2.0"/>
+
+  <!-- tau = 0.02 (amber) -->
+  <path d="M525.0,394.9 L543.4,394.7 L558.8,394.1 L574.4,392.9 L588.1,390.9 L602.2,387.5 L615.9,382.4 L628.4,376.1 L640.6,368.3 L653.1,358.8 L665.3,348.8 L677.8,338.4 L690.0,329.2 L700.9,322.5 L711.6,318.1 L720.9,316.1 L728.8,316.1 L736.6,317.5 L745.6,320.8 L755.0,325.9 L765.6,333.3 L776.6,342.0 L789.1,352.4 L801.2,362.3 L813.8,371.3 L825.9,378.5 L838.4,384.3 L852.2,388.8 L866.2,391.7 L881.6,393.5 L898.4,394.4 L925.0,394.9"
+        fill="none" stroke="#d97706" stroke-width="1.9"/>
+
+  <!-- tau = 0.0 (Heat equation limit: thick dark dashed) -->
+  <path d="M525.0,394.8 L543.4,394.5 L560.3,393.8 L577.5,392.3 L592.8,389.7 L608.1,385.5 L622.2,379.6 L635.9,371.8 L648.4,363.0 L660.6,353.2 L673.1,342.7 L685.3,332.8 L696.2,325.1 L707.2,319.4 L716.2,316.5 L725.6,315.6 L735.0,316.8 L744.1,319.9 L753.4,324.9 L764.4,332.5 L775.0,341.1 L787.5,351.7 L801.2,362.8 L813.8,371.6 L827.5,379.4 L841.6,385.3 L856.9,389.7 L873.8,392.4 L892.5,394.0 L925.0,394.8"
+        fill="none" stroke="#1e293b" stroke-width="2.3" stroke-dasharray="6,4"/>
+
+  <!-- Exponential quenching envelope annotation -->
+  <path d="M768,84 Q785,200 803,303" fill="none" stroke="#d62728" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arr-red)"/>
+  <circle cx="764.8" cy="82.6" r="3.4" fill="#6d28d9"/>
+  <circle cx="803.6" cy="309.0" r="3.4" fill="#2563eb"/>
+  <text class="math halo" x="788" y="210" font-size="13" fill="#d62728" text-anchor="start">波前淬灭 ∝ e<tspan dy="-5" font-size="9.5">−t/(2τ)</tspan></text>
+
+  <!-- Zero-cutoff highlight on right of tau=1 -->
+  <text class="txt halo" x="868" y="352" font-size="11.5" fill="#6d28d9" text-anchor="middle">有限波前截断</text>
+  <line x1="858" y1="357" x2="826" y2="392" stroke="#6d28d9" stroke-width="1.1" stroke-dasharray="3,2"/>
+
+  <!-- Axes for (b) -->
+  <line x1="525" y1="395" x2="932" y2="395" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arr-dark)"/>
+  <line x1="525" y1="395" x2="525" y2="52" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arr-dark)"/>
+
+  <!-- Axis ticks & labels for (b) -->
+  <text class="math-up" x="518" y="399" font-size="13" fill="#475569" text-anchor="end">0</text>
+  <text class="math-up" x="518" y="343" font-size="13" fill="#475569" text-anchor="end">0.2</text>
+  <text class="math-up" x="518" y="286" font-size="13" fill="#475569" text-anchor="end">0.4</text>
+  <text class="math-up" x="518" y="230" font-size="13" fill="#475569" text-anchor="end">0.6</text>
+  <text class="math-up" x="518" y="173" font-size="13" fill="#475569" text-anchor="end">0.8</text>
+  <text class="math-up" x="518" y="117" font-size="13" fill="#475569" text-anchor="end">1.0</text>
+
+  <text class="math-up" x="565" y="413" font-size="13" fill="#475569" text-anchor="middle">−4</text>
+  <text class="math-up" x="645" y="413" font-size="13" fill="#475569" text-anchor="middle">−2</text>
+  <text class="math-up" x="725" y="413" font-size="13" fill="#475569" text-anchor="middle">0</text>
+  <text class="math-up" x="805" y="413" font-size="13" fill="#475569" text-anchor="middle">2</text>
+  <text class="math-up" x="885" y="413" font-size="13" fill="#475569" text-anchor="middle">4</text>
+  <text class="math" x="936" y="400" font-size="16" fill="#1e293b">x</text>
+  <text class="math" x="534" y="58" font-size="15" fill="#1e293b">u<tspan dy="-5" font-size="11">τ</tspan><tspan dy="5">(x, 1.0)</tspan></text>
+
+  <!-- Compact Legend inside top-right / top-left of (b) -->
+  <rect x="786" y="78" width="132" height="106" rx="6" fill="#ffffff" fill-opacity="0.92" stroke="#cbd5e1" stroke-width="1.1"/>
+  <line x1="795" y1="95" x2="817" y2="95" stroke="#6d28d9" stroke-width="2.2"/>
+  <text class="math-up" x="822" y="99" font-size="11.5" fill="#1e293b">τ=1.0 (c=1.0)</text>
+  <line x1="795" y1="115" x2="817" y2="115" stroke="#2563eb" stroke-width="2.1"/>
+  <text class="math-up" x="822" y="119" font-size="11.5" fill="#1e293b">τ=0.25 (c=2.0)</text>
+  <line x1="795" y1="135" x2="817" y2="135" stroke="#059669" stroke-width="2.0"/>
+  <text class="math-up" x="822" y="139" font-size="11.5" fill="#1e293b">τ=0.08 (c=3.54)</text>
+  <line x1="795" y1="155" x2="817" y2="155" stroke="#d97706" stroke-width="1.9"/>
+  <text class="math-up" x="822" y="159" font-size="11.5" fill="#1e293b">τ=0.02 (c=7.07)</text>
+  <line x1="795" y1="175" x2="817" y2="175" stroke="#1e293b" stroke-width="2.2" stroke-dasharray="5,3"/>
+  <text class="math-up" x="822" y="179" font-size="11.5" fill="#1e293b">τ=0 (<tspan class="txt" font-size="11">热核极限</tspan>)</text>
+</svg>
+</body>
+</html>

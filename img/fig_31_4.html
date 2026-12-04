@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  svg {
+    display: block;
+    margin: auto;
+  }
+  .math {
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-style: italic;
+  }
+  .math-up {
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-style: normal;
+  }
+  .txt {
+    font-family: "PingFang SC", "Microsoft YaHei", "SimSun", sans-serif;
+  }
+  .halo {
+    paint-order: stroke fill;
+    stroke: #ffffff;
+    stroke-width: 2.8px;
+    stroke-linejoin: round;
+  }
+</style>
+</head>
+<body>
+<svg width="960" height="520" viewBox="0 0 960 520" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arr-dark" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 L1.8,3 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arr-blue" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 L1.8,3 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-amber" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 L1.8,3 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-red" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 L1.8,3 z" fill="#d62728"/>
+    </marker>
+    <marker id="arr-green" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 L1.8,3 z" fill="#059669"/>
+    </marker>
+    <clipPath id="clip-4b"><rect x="556" y="266" width="366" height="194"/></clipPath>
+  </defs>
+  <rect x="16" y="14" width="464" height="490" rx="8" fill="#fafbfc" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text class="txt" x="248" y="38" font-size="14" font-weight="600" fill="#0f172a" text-anchor="middle">(a) DeepONet 分支–主干双塔算子架构</text>
+  <rect x="30" y="68" width="126" height="114" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text class="txt" x="93.0" y="86" font-size="11" font-weight="600" fill="#1e293b" text-anchor="middle">输入函数族 <tspan class="math">a(x)</tspan></text>
+  <line x1="48" y1="96" x2="48" y2="166" stroke="#94a3b8" stroke-width="1.0" stroke-dasharray="3,2"/>
+  <line x1="66" y1="96" x2="66" y2="166" stroke="#94a3b8" stroke-width="1.0" stroke-dasharray="3,2"/>
+  <line x1="84" y1="96" x2="84" y2="166" stroke="#94a3b8" stroke-width="1.0" stroke-dasharray="3,2"/>
+  <line x1="102" y1="96" x2="102" y2="166" stroke="#94a3b8" stroke-width="1.0" stroke-dasharray="3,2"/>
+  <line x1="120" y1="96" x2="120" y2="166" stroke="#94a3b8" stroke-width="1.0" stroke-dasharray="3,2"/>
+  <line x1="138" y1="96" x2="138" y2="166" stroke="#94a3b8" stroke-width="1.0" stroke-dasharray="3,2"/>
+  <path d="M 42.00 132.00 L 44.62 128.47 L 47.23 125.06 L 49.85 121.86 L 52.46 118.98 L 55.08 116.51 L 57.69 114.52 L 60.31 113.08 L 62.92 112.23 L 65.54 112.01 L 68.15 112.40 L 70.77 113.42 L 73.38 115.01 L 76.00 117.14 L 78.62 119.73 L 81.23 122.71 L 83.85 125.97 L 86.46 129.43 L 89.08 132.97 L 91.69 136.47 L 94.31 139.84 L 96.92 142.96 L 99.54 145.74 L 102.15 148.09 L 104.77 149.93 L 107.38 151.21 L 110.00 151.89 L 112.62 151.95 L 115.23 151.38 L 117.85 150.20 L 120.46 148.46 L 123.08 146.20 L 125.69 143.49 L 128.31 140.43 L 130.92 137.10 L 133.54 133.61 L 136.15 130.07 L 138.77 126.59 L 141.38 123.28 L 144.00 120.24" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+  <path d="M 42.00 156.00 L 44.62 155.83 L 47.23 155.33 L 49.85 154.51 L 52.46 153.38 L 55.08 151.98 L 57.69 150.32 L 60.31 148.44 L 62.92 146.39 L 65.54 144.20 L 68.15 141.93 L 70.77 139.61 L 73.38 137.31 L 76.00 135.06 L 78.62 132.91 L 81.23 130.91 L 83.85 129.10 L 86.46 127.53 L 89.08 126.21 L 91.69 125.18 L 94.31 124.46 L 96.92 124.07 L 99.54 124.02 L 102.15 124.30 L 104.77 124.91 L 107.38 125.83 L 110.00 127.06 L 112.62 128.55 L 115.23 130.29 L 117.85 132.22 L 120.46 134.33 L 123.08 136.55 L 125.69 138.84 L 128.31 141.16 L 130.92 143.45 L 133.54 145.67 L 136.15 147.78 L 138.77 149.71 L 141.38 151.45 L 144.00 152.94" fill="none" stroke="#059669" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <circle cx="48" cy="124.1" r="2.8" fill="#2563eb" stroke="#ffffff" stroke-width="0.7"/>
+  <circle cx="66" cy="112.0" r="2.8" fill="#2563eb" stroke="#ffffff" stroke-width="0.7"/>
+  <circle cx="84" cy="126.2" r="2.8" fill="#2563eb" stroke="#ffffff" stroke-width="0.7"/>
+  <circle cx="102" cy="148.0" r="2.8" fill="#2563eb" stroke="#ffffff" stroke-width="0.7"/>
+  <circle cx="120" cy="148.8" r="2.8" fill="#2563eb" stroke="#ffffff" stroke-width="0.7"/>
+  <circle cx="138" cy="127.6" r="2.8" fill="#2563eb" stroke="#ffffff" stroke-width="0.7"/>
+  <text class="math" x="93.0" y="178" font-size="10.5" fill="#475569" text-anchor="middle">x<tspan dy="2" font-size="8" class="math-up">1</tspan><tspan dy="-2"> … x</tspan><tspan dy="2" font-size="8">m</tspan></text>
+  <line x1="156" y1="125" x2="178" y2="125" stroke="#2563eb" stroke-width="1.7" marker-end="url(#arr-blue)"/>
+  <text class="math" x="167" y="116" font-size="11" fill="#1d4ed8" text-anchor="middle">a<tspan dy="2" font-size="8" class="math-up">m</tspan></text>
+  <polygon points="184,74 306,88 306,162 184,176" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text class="txt" x="245" y="114" font-size="12.5" font-weight="600" fill="#1e3a8a" text-anchor="middle">Branch Net</text>
+  <text class="txt" x="245" y="133" font-size="11" fill="#2563eb" text-anchor="middle">分支网络</text>
+  <text class="math" x="245" y="152" font-size="11" fill="#1e40af" text-anchor="middle">(b<tspan dy="2" font-size="8" class="math-up">1</tspan><tspan dy="-2">, …, b</tspan><tspan dy="2" font-size="8">p</tspan><tspan dy="-2">)</tspan></text>
+  <rect x="30" y="266" width="126" height="108" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text class="txt" x="93.0" y="284" font-size="11" font-weight="600" fill="#1e293b" text-anchor="middle">目标查询坐标 <tspan class="math">y ∈ Ω</tspan><tspan dy="2.5" font-size="8" class="math-up">2</tspan></text>
+  <path d="M 52 328 Q 48 298 92 296 Q 138 294 138 326 Q 138 358 94 358 Q 54 358 52 328 Z" fill="rgba(217,119,6,0.10)" stroke="#d97706" stroke-width="1.3"/>
+  <circle cx="102" cy="324" r="3.8" fill="#d97706"/>
+  <text class="math" x="114" y="328" font-size="13" font-weight="600" fill="#b45309">y</text>
+  <line x1="156" y1="320" x2="178" y2="320" stroke="#d97706" stroke-width="1.7" marker-end="url(#arr-amber)"/>
+  <polygon points="184,268 306,282 306,356 184,370" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+  <text class="txt" x="245" y="308" font-size="12.5" font-weight="600" fill="#92400e" text-anchor="middle">Trunk Net</text>
+  <text class="txt" x="245" y="327" font-size="11" fill="#d97706" text-anchor="middle">主干基底网络</text>
+  <text class="math" x="245" y="346" font-size="11" fill="#b45309" text-anchor="middle">(t<tspan dy="2" font-size="8" class="math-up">1</tspan><tspan dy="-2">(y), …, t</tspan><tspan dy="2" font-size="8">p</tspan><tspan dy="-2">(y))</tspan></text>
+  <rect x="248" y="206" width="84" height="44" rx="4" fill="#ffffff" stroke="#fde68a" stroke-width="1.1"/>
+  <path d="M 256.00 228.00 L 258.83 226.56 L 261.67 225.15 L 264.50 223.79 L 267.33 222.50 L 270.17 221.30 L 273.00 220.22 L 275.83 219.27 L 278.67 218.47 L 281.50 217.84 L 284.33 217.37 L 287.17 217.09 L 290.00 217.00 L 292.83 217.09 L 295.67 217.37 L 298.50 217.84 L 301.33 218.47 L 304.17 219.27 L 307.00 220.22 L 309.83 221.30 L 312.67 222.50 L 315.50 223.79 L 318.33 225.15 L 321.17 226.56 L 324.00 228.00" fill="none" stroke="#d97706" stroke-width="1.3"/>
+  <path d="M 256.00 228.00 L 258.83 225.41 L 261.67 223.00 L 264.50 220.93 L 267.33 219.34 L 270.17 218.34 L 273.00 218.00 L 275.83 218.34 L 278.67 219.34 L 281.50 220.93 L 284.33 223.00 L 287.17 225.41 L 290.00 228.00 L 292.83 230.59 L 295.67 233.00 L 298.50 235.07 L 301.33 236.66 L 304.17 237.66 L 307.00 238.00 L 309.83 237.66 L 312.67 236.66 L 315.50 235.07 L 318.33 233.00 L 321.17 230.59 L 324.00 228.00" fill="none" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <path d="M 256.00 228.00 L 258.83 224.94 L 261.67 222.34 L 264.50 220.61 L 267.33 220.00 L 270.17 220.61 L 273.00 222.34 L 275.83 224.94 L 278.67 228.00 L 281.50 231.06 L 284.33 233.66 L 287.17 235.39 L 290.00 236.00 L 292.83 235.39 L 295.67 233.66 L 298.50 231.06 L 301.33 228.00 L 304.17 224.94 L 307.00 222.34 L 309.83 220.61 L 312.67 220.00 L 315.50 220.61 L 318.33 222.34 L 321.17 224.94 L 324.00 228.00" fill="none" stroke="#b45309" stroke-width="1.1"/>
+  <text class="math" x="290" y="200" font-size="10.5" fill="#b45309" text-anchor="middle">自适应基底 t<tspan dy="2" font-size="8">k</tspan><tspan dy="-2">(y)</tspan></text>
+  <path d="M 306 125 Q 340 125 352 150" fill="none" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <path d="M 306 318 Q 352 318 358 188" fill="none" stroke="#d97706" stroke-width="1.8" marker-end="url(#arr-amber)"/>
+  <circle cx="362" cy="166" r="18" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+  <text class="math-up" x="362" y="171" font-size="17" fill="#0f172a" text-anchor="middle">⊗</text>
+  <text class="math" x="362" y="199" font-size="11" fill="#475569" text-anchor="middle">∑ + b<tspan dy="2" font-size="8" class="math-up">0</tspan></text>
+  <line x1="380" y1="166" x2="394" y2="166" stroke="#059669" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <rect x="398" y="114" width="70" height="104" rx="5" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+  <path d="M 406.00 176.00 L 408.25 169.10 L 410.50 163.26 L 412.75 159.03 L 415.00 156.77 L 417.25 156.63 L 419.50 158.51 L 421.75 162.11 L 424.00 166.99 L 426.25 172.57 L 428.50 178.24 L 430.75 183.39 L 433.00 187.52 L 435.25 190.26 L 437.50 191.37 L 439.75 190.83 L 442.00 188.77 L 444.25 185.48 L 446.50 181.37 L 448.75 176.89 L 451.00 172.55 L 453.25 168.77 L 455.50 165.93 L 457.75 164.28 L 460.00 163.93" fill="none" stroke="#059669" stroke-width="2.1"/>
+  <text class="math" x="433.0" y="134" font-size="12" font-weight="600" fill="#065f46" text-anchor="middle">u(y)</text>
+  <text class="math" x="433.0" y="210" font-size="10.5" fill="#047857" text-anchor="middle">𝒢<tspan dy="2" font-size="8">θ</tspan><tspan dy="-2">(a)(y)</tspan></text>
+  <path d="M 433 218 L 433 402 Q 433 414 420 414 L 106 414 Q 93 414 93 402 L 93 378" fill="none" stroke="#d62728" stroke-width="1.4" stroke-dasharray="5,3" marker-end="url(#arr-red)"/>
+  <text class="txt halo" x="262" y="408" font-size="10.5" fill="#b91c1c" text-anchor="middle">支持对连续坐标 <tspan class="math">y</tspan> 自动微分 <tspan class="math">∂<tspan dy="2.5" font-size="8">y</tspan><tspan dy="-5.5" font-size="8" dx="-4">α</tspan><tspan dy="3" dx="2">𝒢</tspan><tspan dy="2" font-size="8">θ</tspan><tspan dy="-2">(a)(y)</tspan></tspan></text>
+  <rect x="34" y="438" width="428" height="46" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.0"/>
+  <text class="math" x="248" y="466" font-size="13.5" fill="#0f172a" text-anchor="middle">𝒢<tspan dy="3" font-size="9.5">θ</tspan><tspan dy="-3">(a)(y) = b</tspan><tspan dy="3" font-size="9.5" class="math-up">0</tspan><tspan dy="-3"> + ∑</tspan><tspan dy="4" font-size="9">k=1</tspan><tspan dy="-10" font-size="9" dx="-14">p</tspan><tspan dy="6" dx="8"> b</tspan><tspan dy="3" font-size="9.5">k</tspan><tspan dy="-3">(a</tspan><tspan dy="3" font-size="9.5" class="math-up">m</tspan><tspan dy="-3">) · t</tspan><tspan dy="3" font-size="9.5">k</tspan><tspan dy="-3">(y)</tspan></text>
+  <rect x="494" y="14" width="450" height="490" rx="8" fill="#fafbfc" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text class="txt" x="719" y="38" font-size="14" font-weight="600" fill="#0f172a" text-anchor="middle">(b) 解流形 <tspan class="math">Kolmogorov p</tspan>-宽度几何与奇异值衰减</text>
+  <rect x="510" y="54" width="202" height="176" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.0"/>
+  <text class="txt" x="611" y="73" font-size="11.5" font-weight="600" fill="#1d4ed8" text-anchor="middle">椭圆解流形 <tspan class="math">ℳ</tspan><tspan dy="2.5" font-size="8.5" class="math-up">elliptic</tspan></text>
+  <polygon points="528,176 570,122 694,122 652,176" fill="rgba(37,99,235,0.10)" stroke="#2563eb" stroke-width="1.3"/>
+  <ellipse cx="611" cy="149" rx="54" ry="13" transform="rotate(-6 611 149)" fill="rgba(37,99,235,0.28)" stroke="#1e40af" stroke-width="1.6"/>
+  <ellipse cx="611" cy="149" rx="34" ry="6" transform="rotate(-6 611 149)" fill="none" stroke="#93c5fd" stroke-width="1.0" stroke-dasharray="3,2"/>
+  <text class="math" x="676" y="168" font-size="11.5" fill="#2563eb" text-anchor="end">V<tspan dy="2.5" font-size="8.5">p</tspan></text>
+  <text class="txt" x="611" y="210" font-size="10.5" fill="#1e40af" text-anchor="middle">扁平超椭球贴合 <tspan class="math">V</tspan><tspan dy="2" font-size="8" class="math">p</tspan><tspan dy="-2"> (d</tspan><tspan dy="2" font-size="8" class="math">p</tspan><tspan dy="-2"> 指数衰减)</tspan></text>
+  <rect x="724" y="54" width="206" height="176" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.0"/>
+  <text class="txt" x="827" y="73" font-size="11.5" font-weight="600" fill="#d62728" text-anchor="middle">双曲激波流形 <tspan class="math">ℳ</tspan><tspan dy="2.5" font-size="8.5" class="math-up">shock</tspan></text>
+  <polygon points="742,184 780,144 910,144 872,184" fill="rgba(100,116,139,0.10)" stroke="#64748b" stroke-width="1.3"/>
+  <path d="M 760 176 C 772 158, 788 122, 804 114 C 818 106, 826 154, 840 144 C 854 134, 868 92, 888 94" fill="none" stroke="#d62728" stroke-width="2.4"/>
+  <circle cx="882" cy="94" r="3.4" fill="#d62728"/>
+  <circle cx="882" cy="162" r="2.8" fill="#475569"/>
+  <line x1="882" y1="162" x2="882" y2="99" stroke="#d62728" stroke-width="1.7" stroke-dasharray="3,2" marker-end="url(#arr-red)"/>
+  <text class="math halo" x="875" y="132" font-size="10.5" fill="#b91c1c" text-anchor="end">‖u<tspan dy="2" font-size="8">s</tspan><tspan dy="-2">−P</tspan><tspan dy="2" font-size="8">Vp</tspan><tspan dy="-2">u</tspan><tspan dy="2" font-size="8">s</tspan><tspan dy="-2">‖</tspan></text>
+  <text class="math" x="765" y="176" font-size="11" fill="#475569">V<tspan dy="2.5" font-size="8">p</tspan></text>
+  <text class="txt" x="827" y="210" font-size="10.5" fill="#b91c1c" text-anchor="middle">正交高曲率漂移 (<tspan class="math">d</tspan><tspan dy="2" font-size="8" class="math">p</tspan><tspan dy="-2"> ≍ </tspan><tspan class="math">p</tspan><tspan dy="-3" font-size="8" class="math-up">−1/2</tspan><tspan dy="3">)</tspan></text>
+  <rect x="556" y="266" width="366" height="194" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+  <line x1="556.0" y1="266" x2="556.0" y2="460" stroke="#e2e8f0" stroke-width="0.9"/>
+  <line x1="556.0" y1="460" x2="556.0" y2="464" stroke="#1e293b" stroke-width="1.1"/>
+  <text class="math-up" x="556.0" y="476" font-size="10.5" fill="#334155" text-anchor="middle">1</text>
+  <line x1="626.2" y1="266" x2="626.2" y2="460" stroke="#e2e8f0" stroke-width="0.9"/>
+  <line x1="626.2" y1="460" x2="626.2" y2="464" stroke="#1e293b" stroke-width="1.1"/>
+  <text class="math-up" x="626.2" y="476" font-size="10.5" fill="#334155" text-anchor="middle">20</text>
+  <line x1="700.2" y1="266" x2="700.2" y2="460" stroke="#e2e8f0" stroke-width="0.9"/>
+  <line x1="700.2" y1="460" x2="700.2" y2="464" stroke="#1e293b" stroke-width="1.1"/>
+  <text class="math-up" x="700.2" y="476" font-size="10.5" fill="#334155" text-anchor="middle">40</text>
+  <line x1="774.1" y1="266" x2="774.1" y2="460" stroke="#e2e8f0" stroke-width="0.9"/>
+  <line x1="774.1" y1="460" x2="774.1" y2="464" stroke="#1e293b" stroke-width="1.1"/>
+  <text class="math-up" x="774.1" y="476" font-size="10.5" fill="#334155" text-anchor="middle">60</text>
+  <line x1="848.1" y1="266" x2="848.1" y2="460" stroke="#e2e8f0" stroke-width="0.9"/>
+  <line x1="848.1" y1="460" x2="848.1" y2="464" stroke="#1e293b" stroke-width="1.1"/>
+  <text class="math-up" x="848.1" y="476" font-size="10.5" fill="#334155" text-anchor="middle">80</text>
+  <line x1="922.0" y1="266" x2="922.0" y2="460" stroke="#e2e8f0" stroke-width="0.9"/>
+  <line x1="922.0" y1="460" x2="922.0" y2="464" stroke="#1e293b" stroke-width="1.1"/>
+  <text class="math-up" x="922.0" y="476" font-size="10.5" fill="#334155" text-anchor="middle">100</text>
+  <line x1="556" y1="445.5" x2="922" y2="445.5" stroke="#e2e8f0" stroke-width="0.9"/>
+  <line x1="552" y1="445.5" x2="556" y2="445.5" stroke="#1e293b" stroke-width="1.1"/>
+  <text class="math-up" x="549" y="449.0" font-size="10.5" fill="#334155" text-anchor="end">10<tspan dy="-4" font-size="8">-6</tspan></text>
+  <line x1="556" y1="387.6" x2="922" y2="387.6" stroke="#e2e8f0" stroke-width="0.9"/>
+  <line x1="552" y1="387.6" x2="556" y2="387.6" stroke="#1e293b" stroke-width="1.1"/>
+  <text class="math-up" x="549" y="391.1" font-size="10.5" fill="#334155" text-anchor="end">10<tspan dy="-4" font-size="8">-4</tspan></text>
+  <line x1="556" y1="329.7" x2="922" y2="329.7" stroke="#e2e8f0" stroke-width="0.9"/>
+  <line x1="552" y1="329.7" x2="556" y2="329.7" stroke="#1e293b" stroke-width="1.1"/>
+  <text class="math-up" x="549" y="333.2" font-size="10.5" fill="#334155" text-anchor="end">10<tspan dy="-4" font-size="8">-2</tspan></text>
+  <line x1="556" y1="271.8" x2="922" y2="271.8" stroke="#e2e8f0" stroke-width="0.9"/>
+  <line x1="552" y1="271.8" x2="556" y2="271.8" stroke="#1e293b" stroke-width="1.1"/>
+  <text class="math-up" x="549" y="275.3" font-size="10.5" fill="#334155" text-anchor="end">10<tspan dy="-4" font-size="8">0</tspan></text>
+  <path d="M 556.00 304.16 L 559.70 307.36 L 563.39 319.77 L 567.09 321.44 L 570.79 332.09 L 574.48 334.18 L 578.18 343.07 L 581.88 345.96 L 585.58 353.52 L 589.27 354.36 L 592.97 363.59 L 596.67 364.69 L 600.36 373.44 L 604.06 374.80 L 607.76 383.15 L 611.45 384.75 L 615.15 392.76 L 618.85 394.58 L 622.55 402.30 L 626.24 404.33 L 629.94 411.80 L 633.64 414.03 L 637.33 421.27 L 641.03 423.68 L 644.73 430.71 L 648.42 433.30 L 652.12 440.15 L 655.82 442.90 L 659.52 449.58 L 663.21 452.48 L 666.91 459.01 L 670.61 462.06 L 674.30 468.44 L 678.00 471.63 L 681.70 474.48 L 685.39 474.48 L 689.09 474.48 L 692.79 474.48 L 696.48 474.48 L 700.18 474.48 L 703.88 474.48 L 707.58 474.48 L 711.27 474.48 L 714.97 474.48 L 718.67 474.48 L 722.36 474.48 L 726.06 474.48 L 729.76 474.48 L 733.45 474.48 L 737.15 474.48 L 740.85 474.48 L 744.55 474.48 L 748.24 474.48 L 751.94 474.48 L 755.64 474.48 L 759.33 474.48 L 763.03 474.48 L 766.73 474.48 L 770.42 474.48 L 774.12 474.48 L 777.82 474.48 L 781.52 474.48 L 785.21 474.48 L 788.91 474.48 L 792.61 474.48 L 796.30 474.48 L 800.00 474.48 L 803.70 474.48 L 807.39 474.48 L 811.09 474.48 L 814.79 474.48 L 818.48 474.48 L 822.18 474.48 L 825.88 474.48 L 829.58 474.48 L 833.27 474.48 L 836.97 474.48 L 840.67 474.48 L 844.36 474.48 L 848.06 474.48 L 851.76 474.48 L 855.45 474.48 L 859.15 474.48 L 862.85 474.48 L 866.55 474.48 L 870.24 474.48 L 873.94 474.48 L 877.64 474.48 L 881.33 474.48 L 885.03 474.48 L 888.73 474.48 L 892.42 474.48 L 896.12 474.48 L 899.82 474.48 L 903.52 474.48 L 907.21 474.48 L 910.91 474.48 L 914.61 474.48 L 918.30 474.48 L 922.00 474.48" fill="none" stroke="#2563eb" stroke-width="2.3" clip-path="url(#clip-4b)"/>
+  <path d="M 556.00 282.44 L 559.70 286.57 L 563.39 289.12 L 567.09 290.98 L 570.79 292.43 L 574.48 293.64 L 578.18 294.67 L 581.88 295.56 L 585.58 296.35 L 589.27 297.07 L 592.97 297.70 L 596.67 298.28 L 600.36 298.79 L 604.06 299.16 L 607.76 299.88 L 611.45 300.48 L 615.15 301.02 L 618.85 301.48 L 622.55 301.84 L 626.24 302.15 L 629.94 302.45 L 633.64 302.74 L 637.33 303.04 L 641.03 303.34 L 644.73 303.62 L 648.42 303.95 L 652.12 304.25 L 655.82 304.56 L 659.52 305.11 L 663.21 305.26 L 666.91 305.43 L 670.61 305.61 L 674.30 305.84 L 678.00 306.04 L 681.70 306.25 L 685.39 306.48 L 689.09 306.67 L 692.79 306.88 L 696.48 307.08 L 700.18 307.25 L 703.88 307.44 L 707.58 307.57 L 711.27 307.64 L 714.97 308.10 L 718.67 308.55 L 722.36 308.92 L 726.06 309.14 L 729.76 309.44 L 733.45 309.70 L 737.15 309.92 L 740.85 310.21 L 744.55 310.44 L 748.24 310.67 L 751.94 310.80 L 755.64 310.85 L 759.33 310.92 L 763.03 310.94 L 766.73 310.96 L 770.42 311.00 L 774.12 311.11 L 777.82 311.21 L 781.52 311.31 L 785.21 311.46 L 788.91 311.58 L 792.61 311.72 L 796.30 311.89 L 800.00 312.02 L 803.70 312.16 L 807.39 312.28 L 811.09 312.37 L 814.79 312.38 L 818.48 313.02 L 822.18 313.15 L 825.88 313.21 L 829.58 313.35 L 833.27 313.50 L 836.97 313.53 L 840.67 313.63 L 844.36 313.73 L 848.06 313.82 L 851.76 313.93 L 855.45 313.96 L 859.15 313.99 L 862.85 314.04 L 866.55 314.06 L 870.24 314.07 L 873.94 314.09 L 877.64 314.22 L 881.33 314.41 L 885.03 314.45 L 888.73 314.56 L 892.42 314.62 L 896.12 314.70 L 899.82 314.81 L 903.52 314.88 L 907.21 315.01 L 910.91 315.12 L 914.61 315.18 L 918.30 315.35 L 922.00 315.58" fill="none" stroke="#d62728" stroke-width="2.3" clip-path="url(#clip-4b)"/>
+  <path d="M 556.00 282.70 L 559.70 287.06 L 563.39 289.61 L 567.09 291.42 L 570.79 292.82 L 574.48 293.97 L 578.18 294.93 L 581.88 295.77 L 585.58 296.52 L 589.27 297.18 L 592.97 297.78 L 596.67 298.32 L 600.36 298.83 L 604.06 299.29 L 607.76 299.73 L 611.45 300.13 L 615.15 300.51 L 618.85 300.87 L 622.55 301.21 L 626.24 301.54 L 629.94 301.84 L 633.64 302.14 L 637.33 302.41 L 641.03 302.68 L 644.73 302.94 L 648.42 303.19 L 652.12 303.42 L 655.82 303.65 L 659.52 303.87 L 663.21 304.09 L 666.91 304.29 L 670.61 304.49 L 674.30 304.68 L 678.00 304.87 L 681.70 305.05 L 685.39 305.23 L 689.09 305.40 L 692.79 305.57 L 696.48 305.73 L 700.18 305.89 L 703.88 306.05 L 707.58 306.20 L 711.27 306.35 L 714.97 306.49 L 718.67 306.63 L 722.36 306.77 L 726.06 306.91 L 729.76 307.04 L 733.45 307.17 L 737.15 307.30 L 740.85 307.42 L 744.55 307.54 L 748.24 307.66 L 751.94 307.78 L 755.64 307.90 L 759.33 308.01 L 763.03 308.12 L 766.73 308.23 L 770.42 308.34 L 774.12 308.44 L 777.82 308.55 L 781.52 308.65 L 785.21 308.75 L 788.91 308.85 L 792.61 308.95 L 796.30 309.04 L 800.00 309.14 L 803.70 309.23 L 807.39 309.32 L 811.09 309.41 L 814.79 309.50 L 818.48 309.59 L 822.18 309.68 L 825.88 309.76 L 829.58 309.85 L 833.27 309.93 L 836.97 310.01 L 840.67 310.09 L 844.36 310.17 L 848.06 310.25 L 851.76 310.33 L 855.45 310.41 L 859.15 310.48 L 862.85 310.56 L 866.55 310.63 L 870.24 310.71 L 873.94 310.78 L 877.64 310.85 L 881.33 310.92 L 885.03 310.99 L 888.73 311.06 L 892.42 311.13 L 896.12 311.20 L 899.82 311.27 L 903.52 311.33 L 907.21 311.40 L 910.91 311.46 L 914.61 311.53 L 918.30 311.59 L 922.00 311.66" fill="none" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="5,3" clip-path="url(#clip-4b)"/>
+  <text class="txt halo" x="759.3" y="299.0" font-size="11" font-weight="600" fill="#d62728">移动激波 <tspan class="math">ℳ</tspan><tspan dy="2" font-size="8" class="math-up">shock</tspan></text>
+  <text class="math halo" x="840.7" y="327.4" font-size="11" fill="#0f172a">𝒪(<tspan>p</tspan><tspan dy="-3.5" font-size="8" class="math-up">−1/2</tspan><tspan dy="3.5">)</tspan></text>
+  <text class="txt halo" x="670.6" y="411.5" font-size="11" font-weight="600" fill="#2563eb">椭圆流形 <tspan class="math">ℳ</tspan><tspan dy="2" font-size="8" class="math-up">elliptic</tspan></text>
+  <text class="txt" x="739.0" y="492" font-size="12" fill="#0f172a" text-anchor="middle">主干线性基底维数 <tspan class="math">p</tspan></text>
+  <text class="math" x="515" y="363.0" font-size="11.5" fill="#0f172a" text-anchor="middle" transform="rotate(-90 515 363.0)">d<tspan dy="2.5" font-size="8.5">p</tspan><tspan dy="-2.5">(ℳ; L</tspan><tspan dy="-3.5" font-size="8.5" class="math-up">2</tspan><tspan dy="3.5">)</tspan></text>
+</svg>
+</body>
+</html>

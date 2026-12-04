@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  svg {
+    display: block;
+    margin: auto;
+  }
+  .math {
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-style: italic;
+  }
+  .math-up {
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-style: normal;
+  }
+  .txt {
+    font-family: "PingFang SC", "Microsoft YaHei", "SimSun", sans-serif;
+  }
+  .halo {
+    paint-order: stroke;
+    stroke: #ffffff;
+    stroke-width: 3.4px;
+    stroke-linejoin: round;
+  }
+</style>
+</head>
+<body>
+<svg width="940" height="476" viewBox="0 0 940 476" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="clip-54a-dom">
+      <rect x="24" y="182" width="420" height="282"/>
+    </clipPath>
+    <clipPath id="clip-54b-sec">
+      <path d="M 558.0,382.0 L 841.0,382.0 A 283.0,283.0 0 0,0 558.0,99.0 Z"/>
+    </clipPath>
+    <!-- Outside quadrant clip for highlighting lunar cap violations -->
+    <clipPath id="clip-out-q1">
+      <path d="M 480,100 L 558,100 L 558,382 L 880,382 L 880,455 L 480,455 Z"/>
+    </clipPath>
+    <marker id="arr-ax54" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 L1.5,3 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-red54" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 L2,3 z" fill="#d62728"/>
+    </marker>
+    <marker id="arr-delta-up" markerWidth="6" markerHeight="6" refX="3" refY="1" orient="auto">
+      <path d="M0,5 L3,0 L6,5 z" fill="#0284c7"/>
+    </marker>
+    <marker id="arr-delta-dn" markerWidth="6" markerHeight="6" refX="3" refY="5" orient="auto">
+      <path d="M0,1 L3,6 L6,1 z" fill="#0284c7"/>
+    </marker>
+  </defs>
+
+  <!-- Panel Headers -->
+  <text class="math-up" x="28" y="34" font-size="17" font-weight="bold" fill="#0f172a">(a) <tspan class="txt" font-size="14" font-weight="normal">内切球壳壁垒与径向高度剖面</tspan></text>
+  <text class="math-up" x="492" y="34" font-size="17" font-weight="bold" fill="#0f172a">(b) <tspan class="txt" font-size="14" font-weight="normal">凸直角域内球条件破缺反例</tspan></text>
+
+  <!-- Divider -->
+  <line x1="470" y1="26" x2="470" y2="454" stroke="#e2e8f0" stroke-width="1.2"/>
+
+  <!-- ====== PANEL (a) ====== -->
+  <!-- Vertical Alignment Guide Lines (from top profile down to 2D ball) -->
+  <line x1="168.0" y1="54" x2="168.0" y2="326.0" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="4,3"/>
+  <line x1="234.0" y1="54" x2="234.0" y2="326.0" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="4,3"/>
+  <line x1="300.0" y1="54" x2="300.0" y2="326.0" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="4,3"/>
+
+  <!-- Top Layer: 1D Radial Profile -->
+  <line x1="138" y1="166" x2="352" y2="166" stroke="#334155" stroke-width="1.4" marker-end="url(#arr-ax54)"/>
+  <line x1="168.0" y1="166" x2="168.0" y2="52" stroke="#334155" stroke-width="1.3" marker-end="url(#arr-ax54)"/>
+  <!-- Reference horizontal lines u(x0) and u(x0)-delta -->
+  <line x1="168.0" y1="64.0" x2="324.0" y2="64.0" stroke="#64748b" stroke-width="1.1" stroke-dasharray="3,3"/>
+  <line x1="168.0" y1="131.7" x2="234.0" y2="131.7" stroke="#64748b" stroke-width="1.1" stroke-dasharray="3,3"/>
+
+  <!-- Gap delta arrow at r = R/2 -->
+  <line x1="234.0" y1="68.0" x2="234.0" y2="127.7" stroke="#0284c7" stroke-width="1.5" marker-start="url(#arr-delta-up)" marker-end="url(#arr-delta-dn)"/>
+  <text class="math halo" x="228.0" y="101.9" font-size="14" fill="#0284c7" text-anchor="end">δ &gt; 0</text>
+
+  <!-- Barrier tangent line at r = R -->
+  <line x1="257.8" y1="72.1" x2="300.0" y2="64.0" stroke="#ea580c" stroke-width="1.2" stroke-dasharray="2,2"/>
+
+  <!-- Curves u(r) and barrier u(x0) - eps*v(r) -->
+  <path d="M 191.8,145.7 L 194.2,147.9 L 196.7,150.0 L 199.2,152.0 L 201.7,153.7 L 204.2,155.0 L 206.7,156.0 L 209.2,156.6 L 211.6,156.7 L 214.1,156.2 L 216.6,155.4 L 219.1,154.0 L 221.6,152.2 L 224.1,150.0 L 226.5,147.5 L 229.0,144.8 L 231.5,141.9 L 234.0,138.8" fill="none" stroke="#2563eb" stroke-width="2.0" stroke-dasharray="4,3" opacity="0.7"/>
+  <path d="M 234.0,138.8 L 235.3,137.3 L 236.6,135.9 L 238.0,134.5 L 239.3,133.1 L 240.6,131.8 L 241.9,130.6 L 243.2,129.4 L 244.6,128.2 L 245.9,127.0 L 247.2,125.9 L 248.5,124.8 L 249.8,123.7 L 251.2,122.6 L 252.5,121.5 L 253.8,120.4 L 255.1,119.3 L 256.4,118.2 L 257.8,117.1 L 259.1,115.9 L 260.4,114.8 L 261.7,113.6 L 263.0,112.4 L 264.4,111.1 L 265.7,109.8 L 267.0,108.5 L 268.3,107.2 L 269.6,105.8 L 271.0,104.3 L 272.3,102.8 L 273.6,101.3 L 274.9,99.7 L 276.2,98.1 L 277.6,96.4 L 278.9,94.7 L 280.2,93.0 L 281.5,91.2 L 282.8,89.4 L 284.2,87.6 L 285.5,85.7 L 286.8,83.8 L 288.1,81.9 L 289.4,79.9 L 290.8,77.9 L 292.1,75.9 L 293.4,74.0 L 294.7,72.0 L 296.0,70.0 L 297.4,68.0 L 298.7,66.0 L 300.0,64.0" fill="none" stroke="#2563eb" stroke-width="2.6"/>
+  <path d="M 234.0,131.7 L 235.3,128.8 L 236.6,125.9 L 238.0,123.1 L 239.3,120.4 L 240.6,117.7 L 241.9,115.1 L 243.2,112.6 L 244.6,110.2 L 245.9,107.8 L 247.2,105.5 L 248.5,103.3 L 249.8,101.2 L 251.2,99.1 L 252.5,97.2 L 253.8,95.2 L 255.1,93.4 L 256.4,91.6 L 257.8,90.0 L 259.1,88.3 L 260.4,86.8 L 261.7,85.3 L 263.0,83.9 L 264.4,82.5 L 265.7,81.2 L 267.0,80.0 L 268.3,78.8 L 269.6,77.7 L 271.0,76.7 L 272.3,75.7 L 273.6,74.7 L 274.9,73.8 L 276.2,73.0 L 277.6,72.2 L 278.9,71.4 L 280.2,70.7 L 281.5,70.0 L 282.8,69.4 L 284.2,68.8 L 285.5,68.2 L 286.8,67.7 L 288.1,67.2 L 289.4,66.7 L 290.8,66.3 L 292.1,65.9 L 293.4,65.5 L 294.7,65.2 L 296.0,64.9 L 297.4,64.5 L 298.7,64.3 L 300.0,64.0" fill="none" stroke="#ea580c" stroke-width="2.3" stroke-dasharray="5,3"/>
+  <circle cx="300.0" cy="64.0" r="3.8" fill="#d62728" stroke="#ffffff" stroke-width="1.1"/>
+
+  <!-- Top Profile Labels -->
+  <text class="math" x="358" y="170" font-size="13.5" fill="#334155">r = |x − y|</text>
+  <text class="math halo" x="168.0" y="180" font-size="12.5" fill="#475569" text-anchor="middle">0</text>
+  <text class="math halo" x="234.0" y="180" font-size="12.5" fill="#475569" text-anchor="middle">R/2</text>
+  <text class="math halo" x="300.0" y="180" font-size="12.5" fill="#475569" text-anchor="middle">R</text>
+  <text class="math halo" x="162.0" y="68.0" font-size="13.5" fill="#0f172a" text-anchor="end">u(x<tspan dy="3" font-size="10">0</tspan><tspan dy="-3">)</tspan></text>
+  <text class="math halo" x="256.0" y="128" font-size="13" fill="#2563eb">u</text>
+  <text class="math halo" x="308.0" y="96" font-size="13" fill="#ea580c">u(x<tspan dy="3" font-size="9.5">0</tspan><tspan dy="-3">) − εv(x)</tspan></text>
+  <text class="math halo" x="306.0" y="62" font-size="12.5" fill="#b91c1c">∂u/∂ν(x<tspan dy="3" font-size="9">0</tspan><tspan dy="-3">) ≥ 2ελRe</tspan><tspan dy="-5" font-size="9">−λR²</tspan><tspan dy="5"> &gt; 0</tspan></text>
+
+  <!-- Bottom Layer: 2D Interior Sphere & Annulus -->
+  <g clip-path="url(#clip-54a-dom)">
+    <!-- Annulus A shaded cyan -->
+    <path d="M 300.0,326.0 A 132.0,132.0 0 1,0 36.0,326.0 A 132.0,132.0 0 1,0 300.0,326.0 Z M 234.0,326.0 A 66.0,66.0 0 1,1 102.0,326.0 A 66.0,66.0 0 1,1 234.0,326.0 Z" fill="rgba(6,182,212,0.18)" fill-rule="evenodd"/>
+    <!-- Inner ball B(y, R/2) -->
+    <circle cx="168.0" cy="326.0" r="66.0" fill="#ffffff" stroke="#0284c7" stroke-width="1.6" stroke-dasharray="4,3"/>
+    <!-- Outer ball B(y, R) -->
+    <circle cx="168.0" cy="326.0" r="132.0" fill="none" stroke="#2563eb" stroke-width="2.1"/>
+    <!-- Smooth boundary dOmega -->
+    <path d="M 257.4,180.0 L 258.8,182.4 L 260.1,184.8 L 261.4,187.2 L 262.8,189.5 L 264.1,191.9 L 265.3,194.3 L 266.6,196.7 L 267.8,199.1 L 269.0,201.5 L 270.2,203.9 L 271.3,206.3 L 272.5,208.6 L 273.6,211.0 L 274.6,213.4 L 275.7,215.8 L 276.8,218.2 L 277.8,220.6 L 278.8,223.0 L 279.7,225.3 L 280.7,227.7 L 281.6,230.1 L 282.5,232.5 L 283.4,234.9 L 284.3,237.3 L 285.1,239.7 L 285.9,242.1 L 286.7,244.4 L 287.5,246.8 L 288.2,249.2 L 288.9,251.6 L 289.6,254.0 L 290.3,256.4 L 291.0,258.8 L 291.6,261.1 L 292.2,263.5 L 292.8,265.9 L 293.3,268.3 L 293.9,270.7 L 294.4,273.1 L 294.9,275.5 L 295.4,277.8 L 295.8,280.2 L 296.2,282.6 L 296.6,285.0 L 297.0,287.4 L 297.4,289.8 L 297.7,292.2 L 298.0,294.6 L 298.3,296.9 L 298.6,299.3 L 298.8,301.7 L 299.0,304.1 L 299.2,306.5 L 299.4,308.9 L 299.6,311.3 L 299.7,313.6 L 299.8,316.0 L 299.9,318.4 L 299.9,320.8 L 300.0,323.2 L 300.0,325.6 L 300.0,328.0 L 300.0,330.4 L 299.9,332.7 L 299.8,335.1 L 299.7,337.5 L 299.6,339.9 L 299.5,342.3 L 299.3,344.7 L 299.1,347.1 L 298.9,349.4 L 298.7,351.8 L 298.4,354.2 L 298.1,356.6 L 297.8,359.0 L 297.5,361.4 L 297.1,363.8 L 296.8,366.2 L 296.4,368.5 L 296.0,370.9 L 295.5,373.3 L 295.1,375.7 L 294.6,378.1 L 294.1,380.5 L 293.5,382.9 L 293.0,385.2 L 292.4,387.6 L 291.8,390.0 L 291.2,392.4 L 290.5,394.8 L 289.9,397.2 L 289.2,399.6 L 288.5,401.9 L 287.7,404.3 L 287.0,406.7 L 286.2,409.1 L 285.4,411.5 L 284.6,413.9 L 283.7,416.3 L 282.8,418.7 L 281.9,421.0 L 281.0,423.4 L 280.1,425.8 L 279.1,428.2 L 278.1,430.6 L 277.1,433.0 L 276.1,435.4 L 275.0,437.7 L 273.9,440.1 L 272.8,442.5 L 271.7,444.9 L 270.6,447.3 L 269.4,449.7 L 268.2,452.1 L 267.0,454.5 L 265.8,456.8 L 264.5,459.2 L 263.2,461.6 L 261.9,464.0" fill="none" stroke="#0f172a" stroke-width="2.5"/>
+  </g>
+
+  <!-- Radial vector y -> x0 and outward normal nu -->
+  <line x1="168.0" y1="326.0" x2="300.0" y2="326.0" stroke="#475569" stroke-width="1.4"/>
+  <line x1="300.0" y1="326.0" x2="368.0" y2="326.0" stroke="#d62728" stroke-width="2.5" marker-end="url(#arr-red54)"/>
+  <circle cx="168.0" cy="326.0" r="3.4" fill="#0f172a"/>
+  <circle cx="300.0" cy="326.0" r="4.0" fill="#d62728" stroke="#ffffff" stroke-width="1.1"/>
+
+  <!-- Bottom 2D Labels -->
+  <text class="math halo" x="44" y="232" font-size="18" fill="#0f172a">Ω</text>
+  <text class="math halo" x="278" y="206" font-size="16" fill="#0f172a">∂Ω</text>
+  <text class="math halo" x="160.0" y="342.0" font-size="14.5" fill="#0f172a" text-anchor="end">y</text>
+  <text class="math halo" x="312.0" y="314.0" font-size="15" fill="#d62728">x<tspan dy="3" font-size="10.5">0</tspan></text>
+  <text class="math halo" x="374.0" y="331.0" font-size="16" fill="#d62728" font-weight="bold">ν</text>
+  <text class="math halo" x="168.0" y="310.0" font-size="13.5" fill="#0369a1" text-anchor="middle">B(y, R/2)</text>
+  <text class="math halo" x="112.0" y="412.0" font-size="14" fill="#1d4ed8" text-anchor="middle">B(y, R)</text>
+  <text class="math halo" x="204.0" y="414.0" font-size="13.5" fill="#0e7490">A = B(y,R) \ <tspan style="text-decoration:overline">B</tspan>(y,R/2)</text>
+
+  <!-- ====== PANEL (b) ====== -->
+  <!-- Quadrant Sector Omega_(pi/2) -->
+  <path d="M 558.0,382.0 L 841.0,382.0 A 283.0,283.0 0 0,0 558.0,99.0 Z" fill="#eff6ff"/>
+  <g clip-path="url(#clip-54b-sec)">
+    <!-- Hyperbolic level curves u = -2 x1 x2 = -c -->
+    <path d="M 566.1,115.2 L 570.7,212.6 L 575.3,257.9 L 580.0,284.1 L 584.6,301.2 L 589.3,313.1 L 593.9,322.0 L 598.5,328.9 L 603.2,334.4 L 607.8,338.8 L 612.5,342.5 L 617.1,345.6 L 621.7,348.2 L 626.4,350.5 L 631.0,352.5 L 635.7,354.3 L 640.3,355.8 L 644.9,357.2 L 649.6,358.5 L 654.2,359.6 L 658.9,360.7 L 663.5,361.6 L 668.1,362.5 L 672.8,363.2 L 677.4,364.0 L 682.1,364.6 L 686.7,365.3 L 691.3,365.9 L 696.0,366.4 L 700.6,366.9 L 705.3,367.4 L 709.9,367.8 L 714.5,368.2 L 719.2,368.6 L 723.8,369.0 L 728.5,369.4 L 733.1,369.7 L 737.7,370.0 L 742.4,370.3 L 747.0,370.6 L 751.7,370.9 L 756.3,371.1 L 760.9,371.4 L 765.6,371.6 L 770.2,371.9 L 774.9,372.1 L 779.5,372.3 L 784.1,372.5 L 788.8,372.7 L 793.4,372.9 L 798.1,373.0 L 802.7,373.2 L 807.3,373.4 L 812.0,373.5 L 816.6,373.7 L 821.3,373.8" fill="none" stroke="#2563eb" stroke-width="1.5" opacity="0.78"/><path d="M 580.2,115.2 L 584.8,161.3 L 589.5,193.9 L 594.1,218.0 L 598.8,236.7 L 603.4,251.6 L 608.0,263.7 L 612.7,273.7 L 617.3,282.2 L 622.0,289.4 L 626.6,295.7 L 631.2,301.2 L 635.9,306.0 L 640.5,310.2 L 645.2,314.1 L 649.8,317.5 L 654.4,320.6 L 659.1,323.4 L 663.7,326.0 L 668.4,328.3 L 673.0,330.5 L 677.6,332.5 L 682.3,334.4 L 686.9,336.1 L 691.6,337.7 L 696.2,339.2 L 700.8,340.5 L 705.5,341.9 L 710.1,343.1 L 714.8,344.2 L 719.4,345.3 L 724.0,346.3 L 728.7,347.3 L 733.3,348.2 L 738.0,349.1 L 742.6,349.9 L 747.2,350.7 L 751.9,351.5 L 756.5,352.2 L 761.2,352.9 L 765.8,353.5 L 770.4,354.1 L 775.1,354.7 L 779.7,355.3 L 784.4,355.8 L 789.0,356.4 L 793.6,356.9 L 798.3,357.4 L 802.9,357.8 L 807.6,358.3 L 812.2,358.7 L 816.8,359.1 L 821.5,359.5" fill="none" stroke="#2563eb" stroke-width="1.5" opacity="0.78"/><path d="M 603.4,115.2 L 608.0,139.9 L 612.7,160.5 L 617.3,177.8 L 622.0,192.6 L 626.6,205.4 L 631.2,216.6 L 635.9,226.5 L 640.5,235.2 L 645.2,243.0 L 649.8,250.1 L 654.4,256.4 L 659.1,262.2 L 663.7,267.4 L 668.4,272.3 L 673.0,276.7 L 677.6,280.8 L 682.3,284.5 L 686.9,288.1 L 691.6,291.3 L 696.2,294.4 L 700.8,297.2 L 705.5,299.9 L 710.1,302.4 L 714.8,304.7 L 719.4,307.0 L 724.0,309.1 L 728.7,311.0 L 733.3,312.9 L 738.0,314.7 L 742.6,316.4 L 747.2,318.0 L 751.9,319.5 L 756.5,321.0 L 761.2,322.4 L 765.8,323.7 L 770.4,325.0 L 775.1,326.2 L 779.7,327.4 L 784.4,328.5 L 789.0,329.6 L 793.6,330.6 L 798.3,331.6 L 802.9,332.6 L 807.6,333.5 L 812.2,334.4 L 816.8,335.2 L 821.5,336.0" fill="none" stroke="#2563eb" stroke-width="1.5" opacity="0.78"/><path d="M 643.3,129.7 L 648.0,142.7 L 652.6,154.5 L 657.3,165.1 L 661.9,174.8 L 666.5,183.6 L 671.2,191.8 L 675.8,199.3 L 680.5,206.2 L 685.1,212.6 L 689.7,218.6 L 694.4,224.1 L 699.0,229.3 L 703.7,234.2 L 708.3,238.8 L 712.9,243.0 L 717.6,247.1 L 722.2,250.9 L 726.9,254.5 L 731.5,257.9 L 736.1,261.1 L 740.8,264.2 L 745.4,267.1 L 750.1,269.9 L 754.7,272.5 L 759.3,275.1 L 764.0,277.5 L 768.6,279.8 L 773.3,282.0 L 777.9,284.1 L 782.5,286.1 L 787.2,288.1 L 791.8,289.9 L 796.5,291.7 L 801.1,293.4 L 805.7,295.1 L 810.4,296.7 L 815.0,298.2" fill="none" stroke="#2563eb" stroke-width="1.5" opacity="0.78"/><path d="M 707.3,156.7 L 711.9,163.5 L 716.6,169.8 L 721.2,175.9 L 725.8,181.6 L 730.5,187.0 L 735.1,192.1 L 739.8,196.9 L 744.4,201.5 L 749.0,205.9 L 753.7,210.1 L 758.3,214.1 L 763.0,217.9 L 767.6,221.5 L 772.2,225.0 L 776.9,228.3 L 781.5,231.5 L 786.2,234.6" fill="none" stroke="#2563eb" stroke-width="1.5" opacity="0.78"/>
+  </g>
+
+  <!-- Protruding lunar caps outside Q1 filled coral red -->
+  <circle cx="639.2" cy="300.8" r="114.8" fill="rgba(214,39,40,0.22)" clip-path="url(#clip-out-q1)"/>
+
+  <!-- Attempted interior sphere B(y, R) in red dashed -->
+  <circle cx="639.2" cy="300.8" r="114.8" fill="rgba(214,39,40,0.06)" stroke="#d62728" stroke-width="2.1" stroke-dasharray="6,4"/>
+  <circle cx="639.2" cy="300.8" r="3.4" fill="#d62728"/>
+
+  <!-- Axes x1, x2 -->
+  <line x1="510.0" y1="382.0" x2="876.0" y2="382.0" stroke="#0f172a" stroke-width="2.0" marker-end="url(#arr-ax54)"/>
+  <line x1="558.0" y1="430.0" x2="558.0" y2="72.0" stroke="#0f172a" stroke-width="2.0" marker-end="url(#arr-ax54)"/>
+
+  <!-- Right angle arc theta = pi/2 -->
+  <path d="M 590.0,382.0 A 32,32 0 0,0 558.0,350.0" fill="none" stroke="#059669" stroke-width="2.0"/>
+
+  <!-- Origin extremum x0 = (0,0) -->
+  <circle cx="558.0" cy="382.0" r="4.5" fill="#d62728" stroke="#ffffff" stroke-width="1.2"/>
+
+  <!-- Panel (b) Labels -->
+  <text class="math" x="882.0" y="387.0" font-size="15" fill="#0f172a">x<tspan dy="3" font-size="10.5">1</tspan></text>
+  <text class="math" x="566.0" y="70.0" font-size="15" fill="#0f172a">x<tspan dy="3" font-size="10.5">2</tspan></text>
+  <text class="math halo" x="768.0" y="162.0" font-size="18" fill="#1e3a8a">Ω<tspan dy="3" font-size="12">π/2</tspan></text>
+  <text class="math halo" x="596.0" y="346.0" font-size="14" fill="#059669">θ = π/2 &lt; π</text>
+  <text class="math halo" x="647.2" y="294.8" font-size="14" fill="#d62728">y</text>
+  <text class="math halo" x="725.2" y="204.8" font-size="14" fill="#d62728">B(y, R) ⊄ Ω</text>
+
+  <text class="math halo" x="548.0" y="404.0" font-size="14.5" fill="#0f172a" text-anchor="end">x<tspan dy="3" font-size="10.5">0</tspan><tspan dy="-3"> = (0,0)</tspan></text>
+  <text class="math halo" x="550.0" y="424.0" font-size="14" fill="#b91c1c" text-anchor="end">∇u(0,0) = 0</text>
+  <text class="txt halo" x="646" y="438" font-size="13" fill="#b91c1c" text-anchor="middle">越界穿出区域（内球条件破缺）</text>
+  <path d="M 608,422 L 538,340" stroke="#b91c1c" stroke-width="1.1" stroke-dasharray="3,2"/>
+  <path d="M 646,422 L 644,400" stroke="#b91c1c" stroke-width="1.1" stroke-dasharray="3,2"/>
+
+  <!-- Function & Level Curve Label -->
+  <rect x="664" y="64" width="234" height="30" rx="5" fill="rgba(255,255,255,0.92)" stroke="#bfdbfe" stroke-width="1.0"/>
+  <text class="math" x="781" y="84" font-size="14" fill="#1e40af" text-anchor="middle">u(x<tspan dy="3" font-size="10">1</tspan><tspan dy="-3">, x</tspan><tspan dy="3" font-size="10">2</tspan><tspan dy="-3">) = −2x</tspan><tspan dy="3" font-size="10">1</tspan><tspan dy="-3">x</tspan><tspan dy="3" font-size="10">2</tspan><tspan dy="-3"> &lt; 0 = u(0,0)</tspan></text>
+</svg>
+</body>
+</html>

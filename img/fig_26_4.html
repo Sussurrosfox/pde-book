@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  svg {
+    display: block;
+    margin: auto;
+    background: #ffffff;
+  }
+  .math {
+    font-family: "Times New Roman", "Cambria Math", serif;
+    font-style: italic;
+  }
+  .math-up {
+    font-family: "Times New Roman", "Cambria Math", serif;
+    font-style: normal;
+  }
+  .txt {
+    font-family: "PingFang SC", "Microsoft YaHei", "SimSun", sans-serif;
+  }
+  .halo {
+    paint-order: stroke;
+    stroke: #ffffff;
+    stroke-width: 3.5px;
+    stroke-linejoin: round;
+  }
+</style>
+</head>
+<body>
+<svg width="960" height="525" viewBox="0 0 960 525" xmlns="http://www.w3.org/2000/svg">
+  <rect width="960" height="525" fill="#ffffff"/>
+  <defs>
+    <marker id="arr-blue" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto">
+      <path d="M0,0.5 L6.5,3 L0,5.5 L1.8,3 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-red" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto">
+      <path d="M0,0.5 L6.5,3 L0,5.5 L1.8,3 z" fill="#d62728"/>
+    </marker>
+    <marker id="arr-purple" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto">
+      <path d="M0,0.5 L6.5,3 L0,5.5 L1.8,3 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arr-green" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto">
+      <path d="M0,0.5 L6.5,3 L0,5.5 L1.8,3 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-amber" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto">
+      <path d="M0,0.5 L6.5,3 L0,5.5 L1.8,3 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-amber-rev" markerWidth="7" markerHeight="7" refX="1.5" refY="3" orient="auto">
+      <path d="M7,0.5 L0.5,3 L7,5.5 L5.2,3 z" fill="#d97706"/>
+    </marker>
+    <radialGradient id="probe-halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.22"/>
+      <stop offset="65%" stop-color="#7c3aed" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#7c3aed" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- ==================== TOP TIER: QUANTUM / OPERATOR LAYER ==================== -->
+  <g id="quantum-tier">
+    <text x="480" y="25" text-anchor="middle" font-size="14.5" fill="#334155">
+      <tspan class="txt" font-weight="600">上层：量子算子共轭演化（</tspan>
+      <tspan class="math">L</tspan><tspan class="math-up" dy="-4" font-size="10.5">2</tspan><tspan class="txt" dy="4" font-weight="600"> 波函数空间）</tspan>
+    </text>
+
+    <!-- Left wave-packet box -->
+    <rect x="65" y="42" width="250" height="142" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+    <line x1="88" y1="115" x2="292" y2="115" stroke="#cbd5e1" stroke-width="1.1"/>
+    <!-- Gaussian envelope & wave packet u0(y) -->
+    <polyline points="98.0,115.0 100.3,115.0 102.6,115.0 104.9,115.0 107.2,115.0 109.5,115.0 111.8,114.9 114.1,114.9 116.4,114.9 118.7,114.8 121.0,114.7 123.3,114.6 125.6,114.5 127.9,114.3 130.2,114.0 132.5,113.7 134.8,113.3 137.1,112.8 139.4,112.2 141.7,111.5 144.0,110.7 146.3,109.6 148.6,108.4 150.9,107.1 153.2,105.5 155.5,103.8 157.8,101.9 160.1,99.8 162.4,97.6 164.7,95.3 167.0,92.9 169.3,90.5 171.6,88.1 173.9,85.9 176.2,83.7 178.5,81.8 180.8,80.2 183.1,78.8 185.4,77.8 187.7,77.2 190.0,77.0 192.3,77.2 194.6,77.8 196.9,78.8 199.2,80.2 201.5,81.8 203.8,83.7 206.1,85.9 208.4,88.1 210.7,90.5 213.0,92.9 215.3,95.3 217.6,97.6 219.9,99.8 222.2,101.9 224.5,103.8 226.8,105.5 229.1,107.1 231.4,108.4 233.7,109.6 236.0,110.7 238.3,111.5 240.6,112.2 242.9,112.8 245.2,113.3 247.5,113.7 249.8,114.0 252.1,114.3 254.4,114.5 256.7,114.6 259.0,114.7 261.3,114.8 263.6,114.9 265.9,114.9 268.2,114.9 270.5,115.0 272.8,115.0 275.1,115.0 277.4,115.0 279.7,115.0 282.0,115.0"
+              fill="none" stroke="#94a3b8" stroke-width="1.0" stroke-dasharray="3,2"/>
+    <polyline points="98.0,115.0 100.3,115.0 102.6,115.0 104.9,115.0 107.2,115.0 109.5,115.0 111.8,115.1 114.1,115.1 116.4,115.1 118.7,115.2 121.0,115.3 123.3,115.4 125.6,115.5 127.9,115.7 130.2,116.0 132.5,116.3 134.8,116.7 137.1,117.2 139.4,117.8 141.7,118.5 144.0,119.3 146.3,120.4 148.6,121.6 150.9,122.9 153.2,124.5 155.5,126.2 157.8,128.1 160.1,130.2 162.4,132.4 164.7,134.7 167.0,137.1 169.3,139.5 171.6,141.9 173.9,144.1 176.2,146.3 178.5,148.2 180.8,149.8 183.1,151.2 185.4,152.2 187.7,152.8 190.0,153.0 192.3,152.8 194.6,152.2 196.9,151.2 199.2,149.8 201.5,148.2 203.8,146.3 206.1,144.1 208.4,141.9 210.7,139.5 213.0,137.1 215.3,134.7 217.6,132.4 219.9,130.2 222.2,128.1 224.5,126.2 226.8,124.5 229.1,122.9 231.4,121.6 233.7,120.4 236.0,119.3 238.3,118.5 240.6,117.8 242.9,117.2 245.2,116.7 247.5,116.3 249.8,116.0 252.1,115.7 254.4,115.5 256.7,115.4 259.0,115.3 261.3,115.2 263.6,115.1 265.9,115.1 268.2,115.1 270.5,115.0 272.8,115.0 275.1,115.0 277.4,115.0 279.7,115.0 282.0,115.0"
+              fill="none" stroke="#94a3b8" stroke-width="1.0" stroke-dasharray="3,2"/>
+    <polyline points="98.0,115.0 99.1,115.0 100.3,115.0 101.4,115.0 102.6,115.0 103.8,115.0 104.9,115.0 106.0,115.0 107.2,115.0 108.4,115.0 109.5,115.0 110.6,115.0 111.8,115.0 113.0,115.0 114.1,114.9 115.2,114.9 116.4,114.9 117.6,114.8 118.7,114.8 119.8,114.8 121.0,114.8 122.1,114.9 123.3,115.0 124.4,115.1 125.6,115.2 126.8,115.4 127.9,115.6 129.0,115.8 130.2,116.0 131.3,116.0 132.5,116.0 133.6,115.8 134.8,115.4 136.0,114.9 137.1,114.3 138.2,113.5 139.4,112.8 140.6,112.1 141.7,111.5 142.8,111.3 144.0,111.3 145.2,111.9 146.3,112.9 147.4,114.4 148.6,116.3 149.8,118.4 150.9,120.7 152.0,122.7 153.2,124.3 154.3,125.2 155.5,125.2 156.6,124.1 157.8,121.8 159.0,118.4 160.1,114.2 161.2,109.4 162.4,104.4 163.6,99.9 164.7,96.3 165.8,94.1 167.0,93.8 168.2,95.6 169.3,99.5 170.4,105.3 171.6,112.7 172.8,120.9 173.9,129.3 175.0,136.9 176.2,143.0 177.3,146.8 178.5,147.8 179.6,145.8 180.8,140.7 182.0,133.0 183.1,123.2 184.2,112.4 185.4,101.5 186.6,91.7 187.7,83.8 188.8,78.7 190.0,77.0 191.2,78.7 192.3,83.8 193.4,91.7 194.6,101.5 195.8,112.4 196.9,123.2 198.0,133.0 199.2,140.7 200.3,145.8 201.5,147.8 202.6,146.8 203.8,143.0 205.0,136.9 206.1,129.3 207.2,120.9 208.4,112.7 209.6,105.3 210.7,99.5 211.8,95.6 213.0,93.8 214.2,94.1 215.3,96.3 216.4,99.9 217.6,104.4 218.8,109.4 219.9,114.2 221.0,118.4 222.2,121.8 223.4,124.1 224.5,125.2 225.6,125.2 226.8,124.3 228.0,122.7 229.1,120.7 230.2,118.4 231.4,116.3 232.6,114.4 233.7,112.9 234.8,111.9 236.0,111.3 237.2,111.3 238.3,111.5 239.4,112.1 240.6,112.8 241.8,113.5 242.9,114.3 244.0,114.9 245.2,115.4 246.4,115.8 247.5,116.0 248.6,116.0 249.8,116.0 251.0,115.8 252.1,115.6 253.2,115.4 254.4,115.2 255.6,115.1 256.7,115.0 257.8,114.9 259.0,114.8 260.2,114.8 261.3,114.8 262.4,114.8 263.6,114.9 264.8,114.9 265.9,114.9 267.0,115.0 268.2,115.0 269.4,115.0 270.5,115.0 271.6,115.0 272.8,115.0 273.9,115.0 275.1,115.0 276.2,115.0 277.4,115.0 278.6,115.0 279.7,115.0 280.8,115.0 282.0,115.0"
+              fill="none" stroke="#003324" stroke-width="1.8"/>
+    <text class="halo" x="190" y="64" text-anchor="middle" font-size="13.5" fill="#003324">
+      <tspan class="txt">初始波包 </tspan><tspan class="math">u</tspan><tspan class="math-up" dy="3" font-size="10">0</tspan><tspan class="math-up" dy="-3">(</tspan><tspan class="math">y</tspan><tspan class="math-up">)  (</tspan><tspan class="math">y</tspan><tspan class="math-up" dy="3" font-size="10">0</tspan><tspan class="math-up" dy="-3">, </tspan><tspan class="math">η</tspan><tspan class="math-up" dy="3" font-size="10">0</tspan><tspan class="math-up" dy="-3">)</tspan>
+    </text>
+    <text class="halo" x="190" y="170" text-anchor="middle" font-size="13" fill="#059669">
+      <tspan class="math">Q</tspan><tspan class="math-up">(</tspan><tspan class="math">t</tspan><tspan class="math-up">) = </tspan><tspan class="math">U</tspan><tspan class="math-up">(</tspan><tspan class="math">t</tspan><tspan class="math-up">)</tspan><tspan class="math-up" dy="-4" font-size="10">*</tspan><tspan class="math" dy="4"> P U</tspan><tspan class="math-up">(</tspan><tspan class="math">t</tspan><tspan class="math-up">) ∈ Ψ</tspan><tspan class="math" dy="-4" font-size="10">m</tspan>
+    </text>
+
+    <!-- Right wave-packet + probe box -->
+    <rect x="645" y="42" width="250" height="142" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+    <circle cx="770" cy="113" r="43" fill="url(#probe-halo)" stroke="#7c3aed" stroke-width="1.4" stroke-dasharray="4,3"/>
+    <line x1="668" y1="115" x2="872" y2="115" stroke="#cbd5e1" stroke-width="1.1"/>
+    <!-- Refracted wave packet (U(t)u0)(x) -->
+    <polyline points="678.0,114.9 680.3,114.8 682.6,114.8 684.9,114.7 687.2,114.6 689.5,114.5 691.8,114.3 694.1,114.2 696.4,114.0 698.7,113.7 701.0,113.4 703.3,113.1 705.6,112.6 707.9,112.1 710.2,111.6 712.5,110.9 714.8,110.1 717.1,109.3 719.4,108.3 721.7,107.2 724.0,106.0 726.3,104.7 728.6,103.3 730.9,101.8 733.2,100.2 735.5,98.5 737.8,96.8 740.1,95.0 742.4,93.2 744.7,91.3 747.0,89.6 749.3,87.8 751.6,86.2 753.9,84.6 756.2,83.2 758.5,82.0 760.8,80.9 763.1,80.1 765.4,79.5 767.7,79.1 770.0,79.0 772.3,79.1 774.6,79.5 776.9,80.1 779.2,80.9 781.5,82.0 783.8,83.2 786.1,84.6 788.4,86.2 790.7,87.8 793.0,89.6 795.3,91.3 797.6,93.2 799.9,95.0 802.2,96.8 804.5,98.5 806.8,100.2 809.1,101.8 811.4,103.3 813.7,104.7 816.0,106.0 818.3,107.2 820.6,108.3 822.9,109.3 825.2,110.1 827.5,110.9 829.8,111.6 832.1,112.1 834.4,112.6 836.7,113.1 839.0,113.4 841.3,113.7 843.6,114.0 845.9,114.2 848.2,114.3 850.5,114.5 852.8,114.6 855.1,114.7 857.4,114.8 859.7,114.8 862.0,114.9"
+              fill="none" stroke="#94a3b8" stroke-width="1.0" stroke-dasharray="3,2"/>
+    <polyline points="678.0,115.1 680.3,115.2 682.6,115.2 684.9,115.3 687.2,115.4 689.5,115.5 691.8,115.7 694.1,115.8 696.4,116.0 698.7,116.3 701.0,116.6 703.3,116.9 705.6,117.4 707.9,117.9 710.2,118.4 712.5,119.1 714.8,119.9 717.1,120.7 719.4,121.7 721.7,122.8 724.0,124.0 726.3,125.3 728.6,126.7 730.9,128.2 733.2,129.8 735.5,131.5 737.8,133.2 740.1,135.0 742.4,136.8 744.7,138.7 747.0,140.4 749.3,142.2 751.6,143.8 753.9,145.4 756.2,146.8 758.5,148.0 760.8,149.1 763.1,149.9 765.4,150.5 767.7,150.9 770.0,151.0 772.3,150.9 774.6,150.5 776.9,149.9 779.2,149.1 781.5,148.0 783.8,146.8 786.1,145.4 788.4,143.8 790.7,142.2 793.0,140.4 795.3,138.7 797.6,136.8 799.9,135.0 802.2,133.2 804.5,131.5 806.8,129.8 809.1,128.2 811.4,126.7 813.7,125.3 816.0,124.0 818.3,122.8 820.6,121.7 822.9,120.7 825.2,119.9 827.5,119.1 829.8,118.4 832.1,117.9 834.4,117.4 836.7,116.9 839.0,116.6 841.3,116.3 843.6,116.0 845.9,115.8 848.2,115.7 850.5,115.5 852.8,115.4 855.1,115.3 857.4,115.2 859.7,115.2 862.0,115.1"
+              fill="none" stroke="#94a3b8" stroke-width="1.0" stroke-dasharray="3,2"/>
+    <polyline points="678.0,115.0 679.1,114.9 680.3,114.9 681.4,114.9 682.6,114.8 683.8,114.8 684.9,114.7 686.0,114.7 687.2,114.6 688.4,114.5 689.5,114.5 690.6,114.5 691.8,114.4 693.0,114.4 694.1,114.5 695.2,114.5 696.4,114.6 697.5,114.7 698.7,114.9 699.8,115.1 701.0,115.4 702.1,115.7 703.3,116.0 704.4,116.4 705.6,116.8 706.8,117.2 707.9,117.7 709.0,118.1 710.2,118.4 711.4,118.7 712.5,118.9 713.6,119.0 714.8,119.0 716.0,118.7 717.1,118.3 718.2,117.7 719.4,116.9 720.5,115.8 721.7,114.5 722.8,113.1 724.0,111.5 725.1,109.8 726.3,108.0 727.4,106.2 728.6,104.6 729.8,103.1 730.9,101.9 732.0,101.0 733.2,100.6 734.4,100.7 735.5,101.3 736.6,102.6 737.8,104.4 739.0,106.9 740.1,109.9 741.2,113.5 742.4,117.4 743.5,121.6 744.7,125.9 745.8,130.1 747.0,134.1 748.1,137.6 749.3,140.6 750.4,142.7 751.6,143.8 752.8,143.9 753.9,142.9 755.0,140.7 756.2,137.3 757.4,133.0 758.5,127.7 759.6,121.7 760.8,115.2 762.0,108.6 763.1,102.0 764.2,95.7 765.4,90.1 766.5,85.5 767.7,81.9 768.8,79.7 770.0,79.0 771.1,79.8 772.3,82.0 773.4,85.6 774.6,90.4 775.8,96.2 776.9,102.8 778.0,109.7 779.2,116.7 780.4,123.5 781.5,129.8 782.6,135.1 783.8,139.5 785.0,142.5 786.1,144.2 787.2,144.6 788.4,143.5 789.5,141.2 790.7,137.9 791.8,133.7 793.0,128.8 794.1,123.7 795.3,118.4 796.4,113.4 797.6,108.8 798.8,104.9 799.9,101.8 801.0,99.6 802.2,98.3 803.4,98.0 804.5,98.5 805.6,99.8 806.8,101.8 808.0,104.2 809.1,106.9 810.2,109.8 811.4,112.6 812.5,115.2 813.7,117.5 814.8,119.3 816.0,120.8 817.1,121.7 818.3,122.1 819.4,122.1 820.6,121.7 821.8,121.0 822.9,120.0 824.0,118.9 825.2,117.8 826.4,116.6 827.5,115.6 828.6,114.6 829.8,113.9 831.0,113.3 832.1,112.9 833.2,112.7 834.4,112.7 835.5,112.9 836.7,113.1 837.8,113.4 839.0,113.8 840.2,114.1 841.3,114.5 842.4,114.8 843.6,115.1 844.8,115.3 845.9,115.4 847.0,115.5 848.2,115.6 849.4,115.6 850.5,115.5 851.6,115.4 852.8,115.4 854.0,115.3 855.1,115.2 856.2,115.1 857.4,115.0 858.5,115.0 859.7,114.9 860.8,114.9 862.0,114.9"
+              fill="none" stroke="#2563eb" stroke-width="1.8"/>
+    <text class="halo" x="770" y="64" text-anchor="middle" font-size="13.5" fill="#1d4ed8">
+      <tspan class="txt">折射波包 </tspan><tspan class="math-up">(</tspan><tspan class="math">U</tspan><tspan class="math-up">(</tspan><tspan class="math">t</tspan><tspan class="math-up">)</tspan><tspan class="math">u</tspan><tspan class="math-up" dy="3" font-size="10">0</tspan><tspan class="math-up" dy="-3">)(</tspan><tspan class="math">x</tspan><tspan class="math-up">)</tspan>
+    </text>
+    <text class="halo" x="770" y="173" text-anchor="middle" font-size="13" fill="#7c3aed">
+      <tspan class="txt">微局部探针 </tspan><tspan class="math">P</tspan><tspan class="math-up"> = Op(</tspan><tspan class="math">p</tspan><tspan class="math-up">) ∈ Ψ</tspan><tspan class="math" dy="-4" font-size="10">m</tspan>
+    </text>
+
+    <!-- Forward FIO arrow (top arc) -->
+    <path d="M326,80 Q480,42 634,80" fill="none" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arr-blue)"/>
+    <text class="halo" x="480" y="54" text-anchor="middle" font-size="13" fill="#1d4ed8">
+      <tspan class="txt">前向 FIO: </tspan><tspan class="math">F</tspan><tspan class="math-up"> = </tspan><tspan class="math">U</tspan><tspan class="math-up">(</tspan><tspan class="math">t</tspan><tspan class="math-up">) = </tspan><tspan class="math">e</tspan><tspan class="math" dy="-4" font-size="10">−itH</tspan><tspan class="math-up" dy="4"> (∉ ΨDO)</tspan>
+    </text>
+    <text class="halo" x="480" y="75" text-anchor="middle" font-size="11.5" fill="#475569">
+      <tspan class="txt">程函相位 </tspan><tspan class="math">S</tspan><tspan class="math-up">(</tspan><tspan class="math">t, x, η</tspan><tspan class="math-up">)</tspan>
+    </text>
+
+    <!-- Adjoint inverse FIO arrow (middle-lower arc) -->
+    <path d="M634,126 Q480,152 326,126" fill="none" stroke="#d62728" stroke-width="2.2" marker-end="url(#arr-red)"/>
+    <text class="halo" x="480" y="128" text-anchor="middle" font-size="13" fill="#b91c1c">
+      <tspan class="txt">伴随逆演化: </tspan><tspan class="math">F</tspan><tspan class="math-up" dy="-4" font-size="10">−1</tspan><tspan class="math-up" dy="4"> = </tspan><tspan class="math">U</tspan><tspan class="math-up">(</tspan><tspan class="math">t</tspan><tspan class="math-up">)</tspan><tspan class="math-up" dy="-4" font-size="10">*</tspan><tspan class="math-up" dy="4"> = </tspan><tspan class="math">e</tspan><tspan class="math" dy="-4" font-size="10">+itH</tspan>
+    </text>
+
+    <!-- Conjugated return horizontal arrow -->
+    <line x1="635" y1="168" x2="328" y2="168" stroke="#059669" stroke-width="2.2" stroke-dasharray="6,3" marker-end="url(#arr-green)"/>
+    <text class="halo" x="480" y="162" text-anchor="middle" font-size="12.5" fill="#047857">
+      <tspan class="txt">往返位移抵消，复合重归 </tspan><tspan class="math-up">Ψ</tspan><tspan class="math" dy="-4" font-size="9.5">m</tspan>
+    </text>
+  </g>
+
+  <!-- ==================== VERTICAL SYMBOL BRIDGES & EGOROV BADGE ==================== -->
+  <g id="bridges">
+    <!-- Left bridge -->
+    <line x1="190" y1="192" x2="190" y2="288" stroke="#d97706" stroke-width="2.2" marker-start="url(#arr-amber-rev)" marker-end="url(#arr-amber)"/>
+    <text class="halo" x="178" y="242" text-anchor="end" font-size="13" fill="#b45309">
+      <tspan class="txt">主象征 </tspan><tspan class="math">σ</tspan><tspan class="math" dy="3" font-size="10">m</tspan><tspan class="math-up" dy="-3">(</tspan><tspan class="math">Q</tspan><tspan class="math-up">(</tspan><tspan class="math">t</tspan><tspan class="math-up">)) = </tspan><tspan class="math">q</tspan><tspan class="math" dy="3" font-size="10">m</tspan><tspan class="math-up" dy="-3">(</tspan><tspan class="math">t</tspan><tspan class="math-up">, ·)</tspan>
+    </text>
+
+    <!-- Right bridge -->
+    <line x1="770" y1="192" x2="770" y2="288" stroke="#d97706" stroke-width="2.2" marker-start="url(#arr-amber-rev)" marker-end="url(#arr-amber)"/>
+    <text class="halo" x="782" y="242" text-anchor="start" font-size="13" fill="#b45309">
+      <tspan class="txt">主象征 </tspan><tspan class="math">σ</tspan><tspan class="math" dy="3" font-size="10">m</tspan><tspan class="math-up" dy="-3">(</tspan><tspan class="math">P</tspan><tspan class="math-up">) = </tspan><tspan class="math">p</tspan><tspan class="math" dy="3" font-size="10">m</tspan>
+    </text>
+
+    <!-- Central Egorov Commutative Theorem Core -->
+    <rect x="315" y="213" width="330" height="44" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+    <text x="480" y="231" text-anchor="middle" font-size="12" fill="#92400e">
+      <tspan class="txt" font-weight="600">Egorov 辛共轭交换恒等式</tspan>
+    </text>
+    <text x="480" y="249" text-anchor="middle" font-size="14.5" fill="#0f172a">
+      <tspan class="math">σ</tspan><tspan class="math" dy="3" font-size="10.5">m</tspan><tspan class="math-up" dy="-3">(</tspan><tspan class="math">U</tspan><tspan class="math-up">(</tspan><tspan class="math">t</tspan><tspan class="math-up">)</tspan><tspan class="math-up" dy="-4" font-size="10">*</tspan><tspan class="math" dy="4"> P U</tspan><tspan class="math-up">(</tspan><tspan class="math">t</tspan><tspan class="math-up">)) = </tspan><tspan class="math">χ</tspan><tspan class="math" dy="3" font-size="10.5">t</tspan><tspan class="math-up" dy="-7" font-size="10.5">*</tspan><tspan class="math" dy="4"> σ</tspan><tspan class="math" dy="3" font-size="10.5">m</tspan><tspan class="math-up" dy="-3">(</tspan><tspan class="math">P</tspan><tspan class="math-up">)</tspan>
+    </text>
+  </g>
+
+  <!-- ==================== BOTTOM TIER: CLASSICAL SYMPLECTIC MANIFOLD ==================== -->
+  <g id="classical-tier">
+    <rect x="65" y="294" width="830" height="205" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="480" y="315" text-anchor="middle" font-size="14" fill="#334155">
+      <tspan class="txt" font-weight="600">下层：余切丛辛流形 </tspan>
+      <tspan class="math-up">(</tspan><tspan class="math">T</tspan><tspan class="math-up" dy="-4" font-size="10">*</tspan><tspan class="math" dy="4">M</tspan><tspan class="math-up"> ∖ 0, </tspan><tspan class="math">ω</tspan><tspan class="math-up"> = ∑ </tspan><tspan class="math">dξ</tspan><tspan class="math" dy="3" font-size="10">j</tspan><tspan class="math-up" dy="-3"> ∧ </tspan><tspan class="math">dx</tspan><tspan class="math" dy="3" font-size="10">j</tspan><tspan class="math-up" dy="-3">)</tspan>
+    </text>
+
+    <!-- Phase axes -->
+    <line x1="112" y1="487" x2="850" y2="487" stroke="#94a3b8" stroke-width="1.2"/>
+    <line x1="112" y1="487" x2="112" y2="330" stroke="#94a3b8" stroke-width="1.2"/>
+    <text class="math" x="862" y="490" font-size="13.5" fill="#475569">y, x</text>
+    <text class="math" x="102" y="336" text-anchor="end" font-size="13.5" fill="#475569">η, ξ</text>
+
+    <!-- Pulled-back observable contours q_m(t, y, eta) on left -->
+    <polygon points="327.6,379.1 327.1,375.5 325.8,372.0 323.5,368.7 320.4,365.6 316.4,362.9 311.7,360.5 306.4,358.5 300.5,357.0 294.1,355.9 287.3,355.4 280.2,355.4 273.0,356.0 265.8,357.1 258.6,358.6 251.7,360.6 245.1,363.0 238.9,365.8 233.3,368.8 228.4,372.1 224.2,375.5 220.9,379.0 218.5,382.5 217.0,386.1 216.5,389.5 217.0,392.8 218.5,396.0 220.9,398.9 224.2,401.6 228.4,403.9 233.3,406.0 238.9,407.6 245.1,409.0 251.7,409.9 258.6,410.4 265.8,410.4 273.0,410.1 280.2,409.3 287.3,408.1 294.1,406.5 300.5,404.5 306.4,402.2 311.7,399.5 316.4,396.5 320.4,393.3 323.5,389.9 325.8,386.4 327.1,382.8"
+             fill="rgba(124,58,237,0.08)" stroke="#7c3aed" stroke-width="1.3" stroke-dasharray="4,2"/>
+    <polygon points="366.7,378.0 365.9,371.7 363.5,365.6 359.6,359.7 354.3,354.1 347.5,349.1 339.5,344.7 330.4,341.0 320.2,338.1 309.2,336.2 297.6,335.2 285.4,335.3 273.0,336.3 260.5,338.3 248.0,341.3 235.9,345.0 224.4,349.5 213.5,354.5 203.7,360.0 194.9,365.8 187.5,371.8 181.5,377.9 177.2,383.9 174.5,389.9 173.6,395.6 174.5,401.1 177.2,406.2 181.5,411.0 187.5,415.3 194.9,419.2 203.7,422.5 213.5,425.3 224.4,427.5 235.9,429.1 248.0,430.0 260.5,430.2 273.0,429.7 285.4,428.6 297.6,426.7 309.2,424.1 320.2,420.9 330.4,417.0 339.5,412.6 347.5,407.7 354.3,402.3 359.6,396.5 363.5,390.5 365.9,384.3"
+             fill="rgba(124,58,237,0.04)" stroke="#7c3aed" stroke-width="1.3" stroke-dasharray="4,2"/>
+
+    <!-- Observable contours p_m(x, xi) on right -->
+    <polygon points="729.1,433.8 728.4,431.5 726.2,429.1 722.8,426.9 718.0,424.8 712.0,422.8 704.9,421.0 696.8,419.4 687.9,418.1 678.2,417.1 668.0,416.3 657.4,415.8 646.6,415.7 635.9,415.8 625.3,416.3 615.1,417.1 605.4,418.1 596.5,419.4 588.4,421.0 581.3,422.8 575.3,424.8 570.5,426.9 567.1,429.1 564.9,431.5 564.2,433.8 564.9,436.2 567.1,438.5 570.5,440.8 575.3,442.9 581.3,444.9 588.4,446.7 596.5,448.3 605.4,449.6 615.1,450.6 625.3,451.4 635.9,451.9 646.6,452.0 657.4,451.9 668.0,451.4 678.2,450.6 687.9,449.6 696.8,448.3 704.9,446.7 712.0,444.9 718.0,442.9 722.8,440.8 726.2,438.5 728.4,436.2"
+             fill="rgba(124,58,237,0.08)" stroke="#7c3aed" stroke-width="1.3"/>
+    <polygon points="789.0,433.8 787.8,429.7 784.1,425.7 778.2,421.8 769.9,418.2 759.6,414.7 747.3,411.7 733.3,408.9 717.8,406.7 701.1,404.9 683.5,403.5 665.2,402.7 646.6,402.5 628.1,402.7 609.8,403.5 592.2,404.9 575.5,406.7 560.0,408.9 546.0,411.7 533.7,414.7 523.4,418.2 515.1,421.8 509.2,425.7 505.5,429.7 504.3,433.8 505.5,437.9 509.2,442.0 515.1,445.9 523.4,449.5 533.7,452.9 546.0,456.0 560.0,458.7 575.5,461.0 592.2,462.8 609.8,464.2 628.1,465.0 646.6,465.2 665.2,465.0 683.5,464.2 701.1,462.8 717.8,461.0 733.3,458.7 747.3,456.0 759.6,452.9 769.9,449.5 778.2,445.9 784.1,442.0 787.8,437.9"
+             fill="rgba(124,58,237,0.04)" stroke="#7c3aed" stroke-width="1.3"/>
+
+    <!-- Initial symplectic area rectangle -->
+    <polygon points="204.0,403.7 342.0,403.7 342.0,362.4 204.0,362.4" fill="rgba(217,119,6,0.22)" stroke="#d97706" stroke-width="2.0"/>
+
+    <!-- Flowed area-preserving quadrilateral -->
+    <polygon points="546.5,442.7 556.3,443.3 566.1,443.9 576.0,444.4 585.9,445.0 595.9,445.5 605.9,446.0 616.0,446.5 626.2,446.9 636.4,447.3 646.6,447.7 656.9,448.1 667.3,448.4 677.6,448.7 688.1,449.0 698.5,449.3 709.0,449.6 719.5,449.8 730.0,450.0 740.5,450.1 751.1,450.3 751.1,423.3 740.5,423.1 730.0,422.9 719.5,422.7 709.0,422.4 698.5,422.1 688.1,421.7 677.6,421.3 667.3,420.9 656.9,420.5 646.6,420.0 636.4,419.5 626.2,418.9 616.0,418.3 605.9,417.7 595.9,417.1 585.9,416.4 576.0,415.7 566.1,415.0 556.3,414.2 546.5,413.4"
+             fill="rgba(217,119,6,0.22)" stroke="#d97706" stroke-width="2.0"/>
+
+    <!-- Hamiltonian flow streamlines chi_t = exp(t H_h1) -->
+    <g fill="none" stroke="#2563eb" stroke-width="1.4" stroke-opacity="0.72" marker-end="url(#arr-blue)">
+      <polyline points="213.9,357.2 227.4,358.9 241.0,360.6 254.8,362.5 268.7,364.5 282.8,366.6 297.1,368.8 311.5,371.1 326.2,373.5 341.1,375.9 356.2,378.4 371.6,381.0 387.2,383.6 403.1,386.3 419.2,389.0 435.7,391.7 452.5,394.5 469.6,397.3 487.0,400.0 504.8,402.8 523.0,405.5 541.5,408.2 560.5,410.9"/>
+      <polyline points="332.1,408.8 347.1,410.8 362.3,412.8 377.8,414.8 393.5,416.9 409.5,419.1 425.8,421.2 442.4,423.4 459.3,425.5 476.5,427.7 494.1,429.9 512.1,432.1 530.4,434.2 549.1,436.4 568.2,438.5 587.6,440.5 607.5,442.5 627.9,444.5 648.6,446.4 669.8,448.3 691.4,450.1 713.5,451.8 736.0,453.4"/>
+      <polyline points="213.9,408.8 227.4,410.0 241.0,411.3 254.8,412.6 268.7,414.1 282.8,415.6 297.1,417.1 311.5,418.8 326.2,420.4 341.1,422.2 356.2,424.0 371.6,425.8 387.2,427.7 403.1,429.6 419.2,431.5 435.7,433.5 452.5,435.5 469.6,437.4 487.0,439.4 504.8,441.4 523.0,443.3 541.5,445.3 560.5,447.2"/>
+      <polyline points="332.1,357.2 347.1,360.0 362.3,362.8 377.8,365.6 393.5,368.6 409.5,371.5 425.8,374.5 442.4,377.6 459.3,380.6 476.5,383.7 494.1,386.7 512.1,389.7 530.4,392.8 549.1,395.7 568.2,398.7 587.6,401.6 607.5,404.4 627.9,407.2 648.6,409.9 669.8,412.5 691.4,415.0 713.5,417.4 736.0,419.7"/>
+    </g>
+    <!-- Central trajectory -->
+    <polyline points="273.0,383.0 287.1,384.9 301.5,386.9 316.0,389.0 330.7,391.2 345.7,393.4 360.9,395.6 376.3,398.0 392.0,400.3 408.0,402.7 424.2,405.2 440.8,407.6 457.7,410.1 474.9,412.6 492.4,415.0 510.3,417.5 528.6,420.0 547.3,422.4 566.3,424.8 585.8,427.1 605.6,429.4 625.9,431.7 643.0,433.4"
+              fill="none" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arr-blue)"/>
+
+    <!-- Pullback dashed arrow from p_m to q_m -->
+    <path d="M585,464 Q465,484 352,430" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arr-purple)"/>
+
+    <!-- Center phase points -->
+    <circle cx="273.0" cy="383.0" r="4.0" fill="#003324" stroke="#ffffff" stroke-width="1.2"/>
+    <circle cx="646.6" cy="433.8" r="4.0" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+
+    <!-- Labels inside bottom panel -->
+    <text class="halo" x="255" y="330" text-anchor="middle" font-size="12.5" fill="#7c3aed">
+      <tspan class="math">q</tspan><tspan class="math" dy="3" font-size="9.5">m</tspan><tspan class="math-up" dy="-3">(</tspan><tspan class="math">t, y, η</tspan><tspan class="math-up">) = </tspan><tspan class="math">p</tspan><tspan class="math" dy="3" font-size="9.5">m</tspan><tspan class="math-up" dy="-3">(</tspan><tspan class="math">χ</tspan><tspan class="math" dy="3" font-size="9.5">t</tspan><tspan class="math-up" dy="-3">(</tspan><tspan class="math">y, η</tspan><tspan class="math-up">))</tspan>
+    </text>
+    <text class="halo" x="166" y="387" text-anchor="end" font-size="13" fill="#003324">
+      <tspan class="math-up">(</tspan><tspan class="math">y</tspan><tspan class="math-up" dy="3" font-size="10">0</tspan><tspan class="math-up" dy="-3">, </tspan><tspan class="math">η</tspan><tspan class="math-up" dy="3" font-size="10">0</tspan><tspan class="math-up" dy="-3">)</tspan>
+    </text>
+    <text class="halo" x="273" y="420" text-anchor="middle" font-size="12" fill="#b45309">
+      <tspan class="math">δy ∧ δη</tspan>
+    </text>
+
+    <text class="halo" x="480" y="366" text-anchor="middle" font-size="13.5" fill="#1d4ed8">
+      <tspan class="math">χ</tspan><tspan class="math" dy="3" font-size="10">t</tspan><tspan class="math-up" dy="-3"> = exp(</tspan><tspan class="math">t H</tspan><tspan class="math" dy="3" font-size="10">h₁</tspan><tspan class="math-up" dy="-3">)</tspan>
+    </text>
+    <text class="halo" x="462" y="476" text-anchor="middle" font-size="12.5" fill="#7c3aed">
+      <tspan class="txt">经典拉回 </tspan><tspan class="math">χ</tspan><tspan class="math" dy="3" font-size="9.5">t</tspan><tspan class="math-up" dy="-7" font-size="9.5">*</tspan><tspan class="math" dy="4"> p</tspan><tspan class="math" dy="3" font-size="9.5">m</tspan><tspan class="math-up" dy="-3"> = </tspan><tspan class="math">p</tspan><tspan class="math" dy="3" font-size="9.5">m</tspan><tspan class="math-up" dy="-3"> ∘ </tspan><tspan class="math">χ</tspan><tspan class="math" dy="3" font-size="9.5">t</tspan>
+    </text>
+
+    <text class="halo" x="795" y="410" font-size="12.5" fill="#7c3aed">
+      <tspan class="math">p</tspan><tspan class="math" dy="3" font-size="9.5">m</tspan><tspan class="math-up" dy="-3">(</tspan><tspan class="math">x, ξ</tspan><tspan class="math-up">)</tspan>
+    </text>
+    <text class="halo" x="772" y="475" font-size="12.5" fill="#2563eb">
+      <tspan class="math-up">(</tspan><tspan class="math">x</tspan><tspan class="math" dy="3" font-size="9.5">t</tspan><tspan class="math-up" dy="-3">, </tspan><tspan class="math">ξ</tspan><tspan class="math" dy="3" font-size="9.5">t</tspan><tspan class="math-up" dy="-3">) = </tspan><tspan class="math">χ</tspan><tspan class="math" dy="3" font-size="9.5">t</tspan><tspan class="math-up" dy="-3">(</tspan><tspan class="math">y</tspan><tspan class="math-up" dy="3" font-size="9.5">0</tspan><tspan class="math-up" dy="-3">, </tspan><tspan class="math">η</tspan><tspan class="math-up" dy="3" font-size="9.5">0</tspan><tspan class="math-up" dy="-3">)</tspan>
+    </text>
+    <text class="halo" x="648" y="394" text-anchor="middle" font-size="12" fill="#b45309">
+      <tspan class="txt">保面积 </tspan><tspan class="math">χ</tspan><tspan class="math" dy="3" font-size="9.5">t</tspan><tspan class="math-up" dy="-7" font-size="9.5">*</tspan><tspan class="math-up" dy="4">(</tspan><tspan class="math">dξ ∧ dx</tspan><tspan class="math-up">) = </tspan><tspan class="math">dη ∧ dy</tspan>
+    </text>
+  </g>
+</svg>
+</body>
+</html>

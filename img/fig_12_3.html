@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  svg {
+    display: block;
+    margin: auto;
+  }
+  .math {
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-style: italic;
+  }
+  .math-up {
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-style: normal;
+  }
+  .txt {
+    font-family: "PingFang SC", "Microsoft YaHei", "SimSun", sans-serif;
+  }
+  .halo {
+    paint-order: stroke;
+    stroke: #ffffff;
+    stroke-width: 3.5px;
+    stroke-linejoin: round;
+  }
+</style>
+</head>
+<body>
+<svg width="920" height="430" viewBox="0 0 920 430" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arr-red" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0.5 L7,3 L0,5.5 L1.8,3 z" fill="#d62728"/>
+    </marker>
+    <marker id="arr-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0.5 L7,3 L0,5.5 L1.8,3 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-dark" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto">
+      <path d="M0,0.5 L6.5,3 L0,5.5 L1.5,3 z" fill="#0f172a"/>
+    </marker>
+    <marker id="arr-stream" markerWidth="6" markerHeight="6" refX="5" refY="2.5" orient="auto">
+      <path d="M0,0.5 L5.5,2.5 L0,4.5 L1.2,2.5 z" fill="#3b82f6"/>
+    </marker>
+    <clipPath id="clip-dom-a">
+      <rect x="45" y="62" width="375" height="305" rx="14"/>
+    </clipPath>
+    <clipPath id="clip-box-b">
+      <rect x="485" y="85" width="400" height="280"/>
+    </clipPath>
+  </defs>
+
+  <!-- ==================== PANEL (a) ==================== -->
+  <text class="math-up" x="26" y="34" font-size="16" font-weight="bold" fill="#0f172a">(a)</text>
+  <text class="txt" x="50" y="34" font-size="14" font-weight="600" fill="#0f172a">跨界面虚功检验药盒与法向通量对消</text>
+
+  <g clip-path="url(#clip-dom-a)">
+    <!-- Omega_2 (top-right, high conductivity) -->
+    <rect x="45" y="62" width="375" height="305" fill="rgba(37,99,235,0.08)"/>
+    <!-- Omega_1 (bottom-left, low conductivity) bounded by Sigma -->
+    <polygon fill="rgba(148,163,184,0.16)"
+      points="38.0,62.0 38.0,82.6 70.0,95.0 76.4,97.3 82.8,99.7 89.2,102.2 95.6,104.7 102.0,107.4 108.4,110.3 114.8,113.3 121.2,116.6 127.6,120.1 134.0,123.9 140.4,127.9 146.8,132.2 153.2,136.8 159.6,141.7 166.0,146.9 172.4,152.3 178.8,158.0 185.2,163.9 191.6,170.1 198.0,176.4 204.4,182.9 210.8,189.6 217.2,196.3 223.6,203.1 230.0,210.0 236.4,216.9 242.8,223.7 249.2,230.4 255.6,237.1 262.0,243.6 268.4,249.9 274.8,256.1 281.2,262.0 287.6,267.7 294.0,273.1 300.4,278.3 306.8,283.2 313.2,287.8 319.6,292.1 326.0,296.1 332.4,299.9 338.8,303.4 345.2,306.7 351.6,309.7 358.0,312.6 364.4,315.3 370.8,317.8 377.2,320.3 383.6,322.7 390.0,325.0 422.0,337.4 422.0,367.0 38.0,367.0"/>
+    <!-- Interface Sigma -->
+    <polyline fill="none" stroke="#003324" stroke-width="2.3"
+      points="38.0,82.6 70.0,95.0 76.4,97.3 82.8,99.7 89.2,102.2 95.6,104.7 102.0,107.4 108.4,110.3 114.8,113.3 121.2,116.6 127.6,120.1 134.0,123.9 140.4,127.9 146.8,132.2 153.2,136.8 159.6,141.7 166.0,146.9 172.4,152.3 178.8,158.0 185.2,163.9 191.6,170.1 198.0,176.4 204.4,182.9 210.8,189.6 217.2,196.3 223.6,203.1 230.0,210.0 236.4,216.9 242.8,223.7 249.2,230.4 255.6,237.1 262.0,243.6 268.4,249.9 274.8,256.1 281.2,262.0 287.6,267.7 294.0,273.1 300.4,278.3 306.8,283.2 313.2,287.8 319.6,292.1 326.0,296.1 332.4,299.9 338.8,303.4 345.2,306.7 351.6,309.7 358.0,312.6 364.4,315.3 370.8,317.8 377.2,320.3 383.6,322.7 390.0,325.0 422.0,337.4"/>
+  </g>
+  <!-- Domain border -->
+  <rect x="45" y="62" width="375" height="305" rx="14" fill="none" stroke="#334155" stroke-width="1.6"/>
+
+  <!-- Pillbox supp(v) centered at Q=(230,210), rotated 47 deg -->
+  <g transform="translate(230, 210) rotate(47)">
+    <rect x="-74" y="-34" width="148" height="68" rx="34" fill="rgba(217,119,6,0.08)" stroke="#d97706" stroke-width="1.8" stroke-dasharray="6,4"/>
+    <ellipse cx="0" cy="0" rx="54" ry="23" fill="rgba(217,119,6,0.07)" stroke="#d97706" stroke-width="1.0" stroke-dasharray="3,3"/>
+    <ellipse cx="0" cy="0" rx="32" ry="13" fill="rgba(217,119,6,0.09)" stroke="#d97706" stroke-width="1.0"/>
+  </g>
+
+  <!-- Normal vectors +nu and -nu facing across Sigma -->
+  <line x1="204" y1="184" x2="246" y2="145" stroke="#d62728" stroke-width="2.4" marker-end="url(#arr-red)"/>
+  <line x1="256" y1="236" x2="214" y2="275" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arr-blue)"/>
+  <circle cx="204" cy="184" r="2.8" fill="#d62728"/>
+  <circle cx="256" cy="236" r="2.8" fill="#2563eb"/>
+
+  <!-- Labels Panel (a) -->
+  <text class="math" x="96" y="330" font-size="16" fill="#334155">Ω<tspan dy="3" font-size="11">1</tspan><tspan dy="-3" class="math-up"> (</tspan>a<tspan dy="3" font-size="11">1</tspan><tspan dy="-3" class="math-up">)</tspan></text>
+  <text class="math" x="305" y="106" font-size="16" fill="#1e40af">Ω<tspan dy="3" font-size="11">2</tspan><tspan dy="-3" class="math-up"> (</tspan>a<tspan dy="3" font-size="11">2</tspan><tspan dy="-3" class="math-up"> = 4</tspan>a<tspan dy="3" font-size="11">1</tspan><tspan dy="-3" class="math-up">)</tspan></text>
+  <text class="math halo" x="394" y="314" font-size="16" fill="#003324">Σ</text>
+  <text class="math halo" x="255" y="148" font-size="16" font-weight="bold" fill="#d62728">ν</text>
+  <text class="math halo" x="195" y="284" font-size="16" font-weight="bold" fill="#2563eb"><tspan class="math-up">-</tspan>ν</text>
+
+  <text class="math halo" x="308" y="218" font-size="13.5" fill="#b45309">supp(v) ⋐ Ω</text>
+  <text class="math halo" x="308" y="236" font-size="12.5" fill="#b45309">v ∈ C<tspan dy="-4" font-size="9.5">∞</tspan><tspan dy="7" dx="-3" font-size="9.5">c</tspan><tspan dy="-3" dx="1" class="math-up">(Ω)</tspan></text>
+
+  <text class="math halo" x="256" y="128" font-size="12.5" fill="#d62728">A<tspan dy="-4" font-size="9">(1)</tspan><tspan dy="4">∇</tspan>u<tspan dy="-4" font-size="9">(1)</tspan><tspan dy="4">⋅</tspan><tspan font-weight="bold">ν</tspan></text>
+  <text class="math halo" x="172" y="302" font-size="12.5" fill="#2563eb" text-anchor="middle">A<tspan dy="-4" font-size="9">(2)</tspan><tspan dy="4">∇</tspan>u<tspan dy="-4" font-size="9">(2)</tspan><tspan dy="4">⋅(-</tspan><tspan font-weight="bold">ν</tspan><tspan class="math-up">)</tspan></text>
+
+  <text class="math halo" x="232" y="395" font-size="13.5" fill="#0f172a" text-anchor="middle">[A∇u ⋅ <tspan font-weight="bold">ν</tspan>]<tspan dy="3" font-size="10">Σ</tspan><tspan dy="-3" class="math-up"> = 0</tspan></text>
+
+  <!-- ==================== PANEL (b) ==================== -->
+  <text class="math-up" x="470" y="34" font-size="16" font-weight="bold" fill="#0f172a">(b)</text>
+  <text class="txt" x="494" y="34" font-size="14" font-weight="600" fill="#0f172a">等势线折角与通量正切斯涅尔折射</text>
+
+  <!-- Regions in Panel (b) -->
+  <rect x="485" y="85" width="400" height="140" fill="rgba(37,99,235,0.07)"/>
+  <rect x="485" y="225" width="400" height="140" fill="rgba(148,163,184,0.14)"/>
+
+  <!-- Equipotentials & Streamlines clipped to box [485,885]x[85,365] -->
+  <g clip-path="url(#clip-box-b)" fill="none">
+    <!-- Gray Equipotentials u = const with kink on Sigma (y = 225) -->
+    <g stroke="#94a3b8" stroke-width="1.15">
+      <polyline points="1168.2,365.0 868.0,225.0 792.9,85.0"/>
+      <polyline points="1130.2,365.0 830.0,225.0 754.9,85.0"/>
+      <polyline points="1092.2,365.0 792.0,225.0 716.9,85.0"/>
+      <polyline points="1054.2,365.0 754.0,225.0 678.9,85.0"/>
+      <polyline points="1016.2,365.0 716.0,225.0 640.9,85.0"/>
+      <polyline points="978.2,365.0 678.0,225.0 602.9,85.0"/>
+      <polyline points="940.2,365.0 640.0,225.0 564.9,85.0"/>
+      <polyline points="902.2,365.0 602.0,225.0 526.9,85.0"/>
+      <polyline points="864.2,365.0 564.0,225.0 488.9,85.0"/>
+      <polyline points="826.2,365.0 526.0,225.0 450.9,85.0"/>
+      <polyline points="788.2,365.0 488.0,225.0 412.9,85.0"/>
+      <polyline points="750.2,365.0 450.0,225.0 374.9,85.0"/>
+      <polyline points="712.2,365.0 412.0,225.0 336.9,85.0"/>
+      <polyline points="674.2,365.0 374.0,225.0 298.9,85.0"/>
+      <polyline points="636.2,365.0 336.0,225.0 260.9,85.0"/>
+      <polyline points="598.2,365.0 298.0,225.0 222.9,85.0"/>
+    </g>
+
+    <!-- Parallel flux streamlines refracting at y = 225 -->
+    <g stroke="#60a5fa" stroke-width="1.6">
+      <line x1="454.7" y1="365" x2="520" y2="225"/>
+      <line x1="520" y1="225" x2="781.1" y2="85"/>
+      <line x1="514.7" y1="365" x2="580" y2="225"/>
+      <line x1="580" y1="225" x2="841.1" y2="85"/>
+      <line x1="634.7" y1="365" x2="700" y2="225"/>
+      <line x1="700" y1="225" x2="961.1" y2="85"/>
+    </g>
+    <!-- Small mid-streamline direction arrows -->
+    <line x1="547" y1="295" x2="554" y2="280" stroke="#60a5fa" stroke-width="1.6" marker-end="url(#arr-stream)"/>
+    <line x1="695" y1="163" x2="715" y2="152.3" stroke="#60a5fa" stroke-width="1.6" marker-end="url(#arr-stream)"/>
+    <line x1="667" y1="295" x2="674" y2="280" stroke="#60a5fa" stroke-width="1.6" marker-end="url(#arr-stream)"/>
+    <line x1="805" y1="169" x2="825" y2="158.3" stroke="#60a5fa" stroke-width="1.6" marker-end="url(#arr-stream)"/>
+  </g>
+
+  <!-- Box border & horizontal interface Sigma -->
+  <rect x="485" y="85" width="400" height="280" fill="none" stroke="#334155" stroke-width="1.4"/>
+  <line x1="485" y1="225" x2="885" y2="225" stroke="#003324" stroke-width="2.2"/>
+
+  <!-- Normal line through P = (640, 225) -->
+  <line x1="640" y1="95" x2="640" y2="355" stroke="#475569" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <line x1="640" y1="225" x2="640" y2="178" stroke="#0f172a" stroke-width="2.0" marker-end="url(#arr-dark)"/>
+
+  <!-- Orthogonal decomposition dashed triangles for J^(1) and J^(2) -->
+  <line x1="588" y1="336.5" x2="640" y2="336.5" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <line x1="640" y1="336.5" x2="640" y2="225" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <line x1="640" y1="225" x2="640" y2="113.5" stroke="#d62728" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <line x1="640" y1="113.5" x2="848" y2="113.5" stroke="#d62728" stroke-width="1.4" stroke-dasharray="4,3"/>
+
+  <!-- Equal normal flux tick marks on vertical legs -->
+  <line x1="635" y1="281" x2="645" y2="281" stroke="#059669" stroke-width="2.0"/>
+  <line x1="635" y1="169" x2="645" y2="169" stroke="#059669" stroke-width="2.0"/>
+
+  <!-- Right-angle markers -->
+  <polyline fill="none" stroke="#475569" stroke-width="1.1" points="632.0,336.5 632.0,328.5 640.0,328.5"/>
+  <polyline fill="none" stroke="#475569" stroke-width="1.1" points="648.0,113.5 648.0,121.5 640.0,121.5"/>
+
+  <!-- Main refracted flux vectors J^(1) & J^(2) -->
+  <line x1="588" y1="336.5" x2="637" y2="231" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arr-blue)"/>
+  <line x1="640" y1="225" x2="842" y2="116.5" stroke="#d62728" stroke-width="2.6" marker-end="url(#arr-red)"/>
+
+  <!-- Refraction angle arcs theta_1=25 deg & theta_2=61.8 deg -->
+  <path d="M640,267 A42,42 0 0,1 622.2,263.1" fill="none" stroke="#2563eb" stroke-width="1.5"/>
+  <path d="M640,191 A34,34 0 0,1 670.0,208.9" fill="none" stroke="#d62728" stroke-width="1.5"/>
+
+  <circle cx="640" cy="225" r="4.0" fill="#003324" stroke="#ffffff" stroke-width="1.2"/>
+
+  <!-- Labels Panel (b) -->
+  <text class="math halo" x="500" y="106" font-size="14" fill="#1e40af">Ω<tspan dy="2.5" font-size="10">2</tspan><tspan dy="-2.5" class="math-up"> (</tspan>a<tspan dy="2.5" font-size="10">2</tspan><tspan dy="-2.5" class="math-up"> = 4)</tspan></text>
+  <text class="math halo" x="500" y="352" font-size="14" fill="#334155">Ω<tspan dy="2.5" font-size="10">1</tspan><tspan dy="-2.5" class="math-up"> (</tspan>a<tspan dy="2.5" font-size="10">1</tspan><tspan dy="-2.5" class="math-up"> = 1)</tspan></text>
+  <text class="math halo" x="872" y="218" font-size="15" fill="#003324" text-anchor="end">Σ</text>
+  <text class="math halo" x="628" y="217" font-size="14" fill="#003324" text-anchor="end">P</text>
+  <text class="math halo" x="628" y="185" font-size="14" font-weight="bold" fill="#0f172a">ν</text>
+
+  <text class="math halo" x="633" y="261" font-size="12.5" fill="#2563eb" text-anchor="end">θ<tspan dy="2.5" font-size="9">1</tspan></text>
+  <text class="math halo" x="676" y="175" font-size="13" fill="#d62728">θ<tspan dy="2.5" font-size="9.5">2</tspan><tspan dy="-2.5" class="math-up"> = 61.8°</tspan></text>
+
+  <text class="math halo" x="596" y="274" font-size="13.5" font-weight="bold" fill="#2563eb" text-anchor="end">J<tspan dy="-4" font-size="9.5" font-weight="normal">(1)</tspan><tspan dy="4" font-size="11.5" font-weight="normal"> (θ<tspan dy="2" font-size="8.5">1</tspan><tspan dy="-2" class="math-up">=25°)</tspan></tspan></text>
+  <text class="math halo" x="772" y="178" font-size="13.5" font-weight="bold" fill="#d62728">J<tspan dy="-4" font-size="9.5" font-weight="normal">(2)</tspan></text>
+
+  <text class="math halo" x="614" y="353" font-size="12" fill="#2563eb" text-anchor="middle">J<tspan dy="2.5" font-size="9">τ</tspan><tspan dy="-6.5" font-size="9">(1)</tspan></text>
+  <text class="math halo" x="748" y="106" font-size="12" fill="#d62728" text-anchor="middle">J<tspan dy="2.5" font-size="9">τ</tspan><tspan dy="-6.5" font-size="9">(2)</tspan><tspan dy="4" class="math-up"> = 4</tspan>J<tspan dy="2.5" font-size="9">τ</tspan><tspan dy="-6.5" font-size="9">(1)</tspan></text>
+  <text class="math halo" x="655" y="294" font-size="12" fill="#059669">J<tspan dy="2.5" font-size="9" font-weight="bold">ν</tspan><tspan dy="-6.5" font-size="9">(1)</tspan><tspan dy="4" class="math-up"> = </tspan>J<tspan dy="2.5" font-size="9" font-weight="bold">ν</tspan><tspan dy="-6.5" font-size="9">(2)</tspan></text>
+
+  <text class="txt halo" x="802" y="346" font-size="11.5" fill="#64748b" text-anchor="middle">等势线 <tspan class="math">u = <tspan class="math-up">const</tspan></tspan></text>
+
+  <!-- Concise law equations below panel (b) -->
+  <text class="math" x="572" y="395" font-size="13" fill="#0f172a" text-anchor="middle">[u]<tspan dy="2.5" font-size="9.5">Σ</tspan><tspan dy="-2.5" class="math-up">=0 ⇒ ∇</tspan><tspan dy="2.5" font-size="9.5">τ</tspan><tspan dy="-2.5">u</tspan><tspan dy="-4" font-size="9.5">(1)</tspan><tspan dy="4" class="math-up">=</tspan>∇<tspan dy="2.5" font-size="9.5">τ</tspan><tspan dy="-2.5">u</tspan><tspan dy="-4" font-size="9.5">(2)</tspan></text>
+  <text class="math" x="785" y="395" font-size="13.5" fill="#d62728" text-anchor="middle">tan θ<tspan dy="2.5" font-size="9.5">1</tspan><tspan dy="-2.5" class="math-up"> / </tspan>tan θ<tspan dy="2.5" font-size="9.5">2</tspan><tspan dy="-2.5" class="math-up"> = </tspan>a<tspan dy="2.5" font-size="9.5">1</tspan><tspan dy="-2.5" class="math-up"> / </tspan>a<tspan dy="2.5" font-size="9.5">2</tspan></text>
+</svg>
+</body>
+</html>

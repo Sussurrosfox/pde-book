@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  svg {
+    display: block;
+    margin: auto;
+  }
+  .math {
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-style: italic;
+  }
+  .math-up {
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-style: normal;
+  }
+  .txt {
+    font-family: "PingFang SC", "Microsoft YaHei", "SimSun", sans-serif;
+  }
+  .halo {
+    paint-order: stroke;
+    stroke: #ffffff;
+    stroke-width: 3.5px;
+    stroke-linejoin: round;
+  }
+</style>
+</head>
+<body>
+<svg width="940" height="585" viewBox="0 0 940 585" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arr-blue-sm" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto">
+      <path d="M0,0.5 L5,2.5 L0,4.5 L1.4,2.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-blue" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto">
+      <path d="M0,0.5 L6.5,3 L0,5.5 L1.8,3 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-red" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto">
+      <path d="M0,0.5 L6.5,3 L0,5.5 L1.8,3 z" fill="#d62728"/>
+    </marker>
+    <marker id="arr-orange" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto">
+      <path d="M0,0.5 L6.5,3 L0,5.5 L1.8,3 z" fill="#ea580c"/>
+    </marker>
+    <marker id="arr-emerald-sm" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto">
+      <path d="M0,0.5 L5,2.5 L0,4.5 L1.4,2.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-amber" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto">
+      <path d="M0,0.5 L6.5,3 L0,5.5 L1.8,3 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-slate" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+      <path d="M0,0.5 L6,3 L0,5.5 L1.6,3 z" fill="#475569"/>
+    </marker>
+    <radialGradient id="scalar-cloud-1" cx="38%" cy="42%" r="48%">
+      <stop offset="0%" stop-color="#ef4444" stop-opacity="0.32"/>
+      <stop offset="65%" stop-color="#f59e0b" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="scalar-cloud-2" cx="65%" cy="62%" r="45%">
+      <stop offset="0%" stop-color="#2563eb" stop-opacity="0.30"/>
+      <stop offset="65%" stop-color="#38bdf8" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Subtle top panel frames -->
+  <rect x="24" y="18" width="196" height="202" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+  <rect x="250" y="18" width="196" height="202" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+  <rect x="476" y="18" width="196" height="202" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+  <rect x="702" y="18" width="196" height="202" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+
+  <!-- Panel titles -->
+  <text class="txt" x="122" y="40" font-size="14" font-weight="600" fill="#1e293b" text-anchor="middle">(a0) 0-形式：点采样</text>
+  <text class="txt" x="348" y="40" font-size="14" font-weight="600" fill="#1e293b" text-anchor="middle">(a1) 1-形式：刺穿片层</text>
+  <text class="txt" x="574" y="40" font-size="14" font-weight="600" fill="#1e293b" text-anchor="middle">(a2) 2-形式：蜂窝通量管</text>
+  <text class="txt" x="800" y="40" font-size="14" font-weight="600" fill="#1e293b" text-anchor="middle">(a3) 3-形式：体晶格盒</text>
+
+  <!-- ================= (a0) 0-form ================= -->
+  <ellipse cx="122" cy="126" rx="76" ry="54" fill="url(#scalar-cloud-1)"/>
+  <ellipse cx="122" cy="126" rx="76" ry="54" fill="url(#scalar-cloud-2)"/>
+  <!-- Faint contour rings -->
+  <ellipse cx="96" cy="112" rx="28" ry="20" fill="none" stroke="rgba(214,39,40,0.28)" stroke-width="1.1" stroke-dasharray="3,3"/>
+  <ellipse cx="148" cy="140" rx="26" ry="18" fill="none" stroke="rgba(37,99,235,0.28)" stroke-width="1.1" stroke-dasharray="3,3"/>
+  <!-- Connecting dashed curve gamma -->
+  <path d="M 86,138 Q 118,96 156,112" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <circle cx="86" cy="138" r="5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="156" cy="112" r="5" fill="#d62728" stroke="#ffffff" stroke-width="1.5"/>
+  <text class="math halo" x="72" y="158" font-size="15" font-weight="bold" fill="#2563eb" text-anchor="middle">−p</text>
+  <text class="math halo" x="168" y="102" font-size="15" font-weight="bold" fill="#d62728" text-anchor="middle">+q</text>
+  <text class="math" x="122" y="206" font-size="14" fill="#334155" text-anchor="middle">∫<tspan dy="4" font-size="10">∂γ</tspan><tspan dy="-4"> f = f(q) − f(p)</tspan></text>
+
+  <!-- ================= (a1) 1-form laminae ================= -->
+  <g fill="rgba(56,189,248,0.20)" stroke="#0284c7" stroke-width="1.1">
+    <path d="M 299.3,183.7 L 301.7,175.9 L 303.7,168.1 L 305.0,160.2 L 305.9,152.4 L 306.1,144.5 L 305.9,136.7 L 305.0,128.9 L 303.7,121.0 L 301.7,113.2 L 299.3,105.3 L 299.8,102.8 L 299.8,100.3 L 299.2,97.8 L 298.0,95.3 L 296.3,92.8 L 294.1,90.3 L 291.3,87.8 L 288.0,85.3 L 284.1,82.8 L 279.7,80.3 L 282.1,88.1 L 284.1,95.9 L 285.4,103.8 L 286.3,111.6 L 286.5,119.5 L 286.3,127.3 L 285.4,135.1 L 284.1,143.0 L 282.1,150.8 L 279.7,158.7 L 284.1,161.2 L 288.0,163.7 L 291.3,166.2 L 294.1,168.7 L 296.3,171.2 L 298.0,173.7 L 299.2,176.2 L 299.8,178.7 L 299.8,181.2 Z"/>
+    <path d="M 330.1,183.7 L 332.5,175.9 L 334.5,168.1 L 335.8,160.2 L 336.7,152.4 L 336.9,144.5 L 336.7,136.7 L 335.8,128.9 L 334.5,121.0 L 332.5,113.2 L 330.1,105.3 L 330.6,102.8 L 330.6,100.3 L 330.0,97.8 L 328.8,95.3 L 327.1,92.8 L 324.9,90.3 L 322.1,87.8 L 318.8,85.3 L 314.9,82.8 L 310.5,80.3 L 312.9,88.1 L 314.9,95.9 L 316.2,103.8 L 317.1,111.6 L 317.3,119.5 L 317.1,127.3 L 316.2,135.1 L 314.9,143.0 L 312.9,150.8 L 310.5,158.7 L 314.9,161.2 L 318.8,163.7 L 322.1,166.2 L 324.9,168.7 L 327.1,171.2 L 328.8,173.7 L 330.0,176.2 L 330.6,178.7 L 330.6,181.2 Z"/>
+    <path d="M 360.9,183.7 L 363.3,175.9 L 365.3,168.1 L 366.6,160.2 L 367.5,152.4 L 367.7,144.5 L 367.5,136.7 L 366.6,128.9 L 365.3,121.0 L 363.3,113.2 L 360.9,105.3 L 361.4,102.8 L 361.4,100.3 L 360.8,97.8 L 359.6,95.3 L 357.9,92.8 L 355.7,90.3 L 352.9,87.8 L 349.6,85.3 L 345.7,82.8 L 341.3,80.3 L 343.7,88.1 L 345.7,95.9 L 347.0,103.8 L 347.9,111.6 L 348.1,119.5 L 347.9,127.3 L 347.0,135.1 L 345.7,143.0 L 343.7,150.8 L 341.3,158.7 L 345.7,161.2 L 349.6,163.7 L 352.9,166.2 L 355.7,168.7 L 357.9,171.2 L 359.6,173.7 L 360.8,176.2 L 361.4,178.7 L 361.4,181.2 Z"/>
+    <path d="M 391.7,183.7 L 394.1,175.9 L 396.1,168.1 L 397.4,160.2 L 398.3,152.4 L 398.5,144.5 L 398.3,136.7 L 397.4,128.9 L 396.1,121.0 L 394.1,113.2 L 391.7,105.3 L 392.2,102.8 L 392.2,100.3 L 391.6,97.8 L 390.4,95.3 L 388.7,92.8 L 386.5,90.3 L 383.7,87.8 L 380.4,85.3 L 376.5,82.8 L 372.1,80.3 L 374.5,88.1 L 376.5,95.9 L 377.8,103.8 L 378.7,111.6 L 378.9,119.5 L 378.7,127.3 L 377.8,135.1 L 376.5,143.0 L 374.5,150.8 L 372.1,158.7 L 376.5,161.2 L 380.4,163.7 L 383.7,166.2 L 386.5,168.7 L 388.7,171.2 L 390.4,173.7 L 391.6,176.2 L 392.2,178.7 L 392.2,181.2 Z"/>
+  </g>
+  <!-- Piercing curve gamma(s) -->
+  <path d="M 288.2,155.6 L 290.6,157.7 L 293.0,159.6 L 295.3,161.1 L 297.6,162.3 L 299.8,163.1 L 302.1,163.5 L 304.3,163.6 L 306.4,163.3 L 308.6,162.6 L 310.8,161.5 L 313.0,160.1 L 315.2,158.3 L 317.5,156.2 L 319.7,153.8 L 322.0,151.2 L 324.4,148.3 L 326.8,145.2 L 329.2,142.0 L 331.7,138.6 L 334.3,135.2 L 336.9,131.7 L 339.6,128.3 L 342.4,124.8 L 345.2,121.5 L 348.1,118.3 L 351.1,115.2 L 354.1,112.4 L 357.2,109.8 L 360.4,107.5 L 363.6,105.4 L 366.8,103.7 L 370.1,102.3 L 373.5,101.3 L 376.8,100.7 L 380.2,100.4 L 383.6,100.5 L 387.0,101.0 L 390.4,101.9 L 393.9,103.1 L 397.3,104.7 L 400.6,106.6 L 404.0,108.8 L 407.3,111.3 L 410.6,114.1 L 413.8,117.0 L 417.0,120.2"
+        fill="none" stroke="#ea580c" stroke-width="2.4" marker-end="url(#arr-orange)"/>
+  <!-- Piercing beads -->
+  <circle cx="301.1" cy="163.4" r="3.6" fill="#d62728" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="326.6" cy="145.5" r="3.6" fill="#d62728" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="357.2" cy="109.8" r="3.6" fill="#d62728" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="392.2" cy="102.4" r="3.6" fill="#d62728" stroke="#ffffff" stroke-width="1.2"/>
+  <text class="math halo" x="421" y="131" font-size="15" font-weight="bold" fill="#ea580c">γ</text>
+  <text class="math" x="348" y="206" font-size="14" fill="#334155" text-anchor="middle">∫<tspan dy="4" font-size="10">γ</tspan><tspan dy="-4"> α  (穿刺净次数)</tspan></text>
+
+  <!-- ================= (a2) 2-form flux tubes ================= -->
+  <!-- Back half of tubes -->
+  <g fill="none" stroke="#10b981" stroke-width="2.2" opacity="0.65">
+    <path d="M 534.9,124.0 L 541.0,124.7 L 547.0,125.3 L 552.8,126.0 L 558.6,126.9 L 564.4,127.8 L 570.0,128.9 L 575.6,130.1 L 581.1,131.4 L 586.6,132.9"/>
+    <path d="M 534.9,100.1 L 541.0,100.7 L 547.0,101.4 L 552.8,102.1 L 558.6,102.9 L 564.4,103.9 L 570.0,104.9 L 575.6,106.1 L 581.1,107.5 L 586.6,109."/>
+    <path d="M 522.2,132.3 L 528.3,132.9 L 534.3,133.6 L 540.2,134.3 L 546.0,135.1 L 551.7,136.1 L 557.3,137.1 L 562.9,138.3 L 568.5,139.7 L 574.0,141.2"/>
+    <path d="M 522.2,108.4 L 528.3,109.0 L 534.3,109.7 L 540.2,110.4 L 546.0,111.2 L 551.7,112.1 L 557.3,113.2 L 562.9,114.4 L 568.5,115.8 L 574.0,117.3"/>
+    <path d="M 509.6,140.6 L 515.7,141.2 L 521.7,141.9 L 527.5,142.6 L 533.3,143.4 L 539.1,144.3 L 544.7,145.4 L 550.3,146.6 L 555.8,148.0 L 561.4,149.5"/>
+    <path d="M 509.6,116.6 L 515.7,117.3 L 521.7,117.9 L 527.5,118.7 L 533.3,119.5 L 539.1,120.4 L 544.7,121.5 L 550.3,122.7 L 555.8,124.0 L 561.4,125.5"/>
+  </g>
+  <!-- Transverse oriented surface Sigma -->
+  <path d="M 589.6,154.2 L 585.7,156.8 L 582.1,159.4 L 578.7,162.1 L 575.5,164.8 L 572.4,167.5 L 569.3,170.3 L 566.1,173.0 L 562.7,175.6 L 559.1,178.3 L 555.2,180.8 L 555.0,180.8 L 555.4,171.9 L 555.9,163.0 L 556.3,154.2 L 556.8,145.3 L 557.3,136.4 L 557.7,127.6 L 558.2,118.7 L 558.7,109.8 L 558.4,109.8 L 562.3,107.2 L 565.9,104.6 L 569.3,101.9 L 572.5,99.2 L 575.6,96.5 L 578.7,93.7 L 581.9,91.0 L 585.3,88.4 L 588.9,85.7 L 592.8,83.2 L 593.0,83.2 L 592.6,92.1 L 592.1,101.0 L 591.7,109.8 L 591.2,118.7 L 590.7,127.6 L 590.3,136.4 L 589.8,145.3 L 589.3,154.2 Z"
+        fill="rgba(192,38,211,0.16)" stroke="#a21caf" stroke-width="1.8"/>
+  <!-- Front half of tubes with arrows -->
+  <g fill="none" stroke="#059669" stroke-width="2.2" marker-end="url(#arr-emerald-sm)">
+    <path d="M 586.6,132.9 L 592.2,134.6 L 597.7,136.4 L 603.3,138.2 L 608.9,140.2 L 614.7,142.1 L 620.5,144.1 L 626.3,146.1 L 632.3,148.0 L 638.4,149.8"/>
+    <path d="M 586.6,109.0 L 592.2,110.7 L 597.7,112.4 L 603.3,114.3 L 608.9,116.2 L 614.7,118.2 L 620.5,120.2 L 626.3,122.2 L 632.3,124.1 L 638.4,125.9"/>
+    <path d="M 574.0,141.2 L 579.5,142.8 L 585.1,144.6 L 590.7,146.5 L 596.3,148.4 L 602.0,150.4 L 607.8,152.4 L 613.7,154.4 L 619.7,156.2 L 625.8,158.1"/>
+    <path d="M 574.0,117.3 L 579.5,118.9 L 585.1,120.7 L 590.7,122.6 L 596.3,124.5 L 602.0,126.5 L 607.8,128.5 L 613.7,130.4 L 619.7,132.3 L 625.8,134.1"/>
+    <path d="M 561.4,149.5 L 566.9,151.1 L 572.4,152.9 L 578.0,154.8 L 583.6,156.7 L 589.4,158.7 L 595.2,160.7 L 601.0,162.6 L 607.0,164.5 L 613.1,166.3"/>
+    <path d="M 561.4,125.5 L 566.9,127.2 L 572.4,129.0 L 578.0,130.8 L 583.6,132.8 L 589.4,134.8 L 595.2,136.7 L 601.0,138.7 L 607.0,140.6 L 613.1,142.4"/>
+  </g>
+  <!-- Punctures on Sigma -->
+  <g fill="#059669" stroke="#ffffff" stroke-width="1">
+    <circle cx="586.6" cy="132.9" r="3"/>
+    <circle cx="586.6" cy="109.0" r="3"/>
+    <circle cx="574.0" cy="141.2" r="3"/>
+    <circle cx="574.0" cy="117.3" r="3"/>
+    <circle cx="561.4" cy="149.5" r="3"/>
+    <circle cx="561.4" cy="125.5" r="3"/>
+  </g>
+  <text class="math halo" x="574" y="75" font-size="15" font-weight="bold" fill="#a21caf" text-anchor="middle">Σ</text>
+  <text class="math" x="574" y="206" font-size="14" fill="#334155" text-anchor="middle">∫<tspan dy="4" font-size="10">Σ</tspan><tspan dy="-4"> β  (穿面管净根数)</tspan></text>
+
+  <!-- ================= (a3) 3-form crystal lattice ================= -->
+  <g stroke="#64748b" stroke-width="0.9" opacity="0.68">
+    <path d="M 786.3,144.8 L 851.7,159.2"/><path d="M 786.3,114.4 L 851.7,128.8"/><path d="M 786.3,84.0 L 851.7,98.4"/>
+    <path d="M 773.6,153.1 L 839.0,167.5"/><path d="M 773.6,122.7 L 839.0,137.1"/><path d="M 773.6,92.3 L 839.0,106.7"/>
+    <path d="M 761.0,161.3 L 826.4,175.7"/><path d="M 761.0,130.9 L 826.4,145.3"/><path d="M 761.0,100.5 L 826.4,114.9"/>
+    <path d="M 748.3,169.6 L 813.7,184."/><path d="M 748.3,139.2 L 813.7,153.6"/><path d="M 748.3,108.8 L 813.7,123.2"/>
+    <path d="M 786.3,144.8 L 748.3,169.6"/><path d="M 786.3,114.4 L 748.3,139.2"/><path d="M 786.3,84.0 L 748.3,108.8"/>
+    <path d="M 808.2,149.6 L 770.2,174.4"/><path d="M 808.2,119.2 L 770.2,144."/><path d="M 808.2,88.8 L 770.2,113.6"/>
+    <path d="M 829.8,154.4 L 791.8,179.2"/><path d="M 829.8,124.0 L 791.8,148.8"/><path d="M 829.8,93.6 L 791.8,118.4"/>
+    <path d="M 851.7,159.2 L 813.7,184."/><path d="M 851.7,128.8 L 813.7,153.6"/><path d="M 851.7,98.4 L 813.7,123.2"/>
+    <path d="M 786.3,144.8 L 786.3,84."/><path d="M 773.6,153.1 L 773.6,92.3"/><path d="M 761.0,161.3 L 761.0,100.5"/><path d="M 748.3,169.6 L 748.3,108.8"/>
+    <path d="M 808.2,149.6 L 808.2,88.8"/><path d="M 795.5,157.9 L 795.5,97.1"/><path d="M 782.9,166.1 L 782.9,105.3"/><path d="M 770.2,174.4 L 770.2,113.6"/>
+    <path d="M 829.8,154.4 L 829.8,93.6"/><path d="M 817.1,162.7 L 817.1,101.9"/><path d="M 804.5,170.9 L 804.5,110.1"/><path d="M 791.8,179.2 L 791.8,118.4"/>
+    <path d="M 851.7,159.2 L 851.7,98.4"/><path d="M 839.0,167.5 L 839.0,106.7"/><path d="M 826.4,175.7 L 826.4,114.9"/><path d="M 813.7,184.0 L 813.7,123.2"/>
+  </g>
+  <!-- Highlighted unit crystal cell inside lattice -->
+  <polygon points="795.5,127.5 817.1,132.3 817.1,101.9 795.5,97.1" fill="rgba(37,99,235,0.22)" stroke="#2563eb" stroke-width="1.3"/>
+  <polygon points="782.9,135.7 795.5,127.5 795.5,97.1 782.9,105.3" fill="rgba(5,150,105,0.22)" stroke="#059669" stroke-width="1.3"/>
+  <polygon points="782.9,105.3 795.5,97.1 817.1,101.9 804.5,110.1" fill="rgba(217,119,6,0.24)" stroke="#d97706" stroke-width="1.3"/>
+  <!-- Outer smooth control volume U -->
+  <ellipse cx="800" cy="134" rx="68" ry="48" fill="rgba(37,99,235,0.06)" stroke="#1e293b" stroke-width="1.8" stroke-dasharray="5,3"/>
+  <text class="math halo" x="858" y="90" font-size="16" font-weight="bold" fill="#1e293b">U</text>
+  <text class="math" x="800" y="206" font-size="14" fill="#334155" text-anchor="middle">∫<tspan dy="4" font-size="10">U</tspan><tspan dy="-4"> μ  (内部晶格计数)</tspan></text>
+
+  <!-- ================= de Rham Sequence Bar ================= -->
+  <text class="math" x="122" y="246" font-size="15.5" fill="#0f172a" text-anchor="middle">Ω<tspan dy="-5" font-size="11">0</tspan><tspan dy="5">(ℝ</tspan><tspan dy="-5" font-size="11">3</tspan><tspan dy="5">)</tspan></text>
+  <line x1="164" y1="241" x2="296" y2="241" stroke="#475569" stroke-width="1.5" marker-end="url(#arr-slate)"/>
+  <text class="math halo" x="230" y="236" font-size="13.5" fill="#2563eb" text-anchor="middle">d = ∇</text>
+
+  <text class="math" x="348" y="246" font-size="15.5" fill="#0f172a" text-anchor="middle">Ω<tspan dy="-5" font-size="11">1</tspan><tspan dy="5">(ℝ</tspan><tspan dy="-5" font-size="11">3</tspan><tspan dy="5">)</tspan></text>
+  <line x1="390" y1="241" x2="522" y2="241" stroke="#475569" stroke-width="1.5" marker-end="url(#arr-slate)"/>
+  <text class="math halo" x="456" y="236" font-size="13.5" fill="#2563eb" text-anchor="middle">d = ∇×</text>
+
+  <text class="math" x="574" y="246" font-size="15.5" fill="#0f172a" text-anchor="middle">Ω<tspan dy="-5" font-size="11">2</tspan><tspan dy="5">(ℝ</tspan><tspan dy="-5" font-size="11">3</tspan><tspan dy="5">)</tspan></text>
+  <line x1="616" y1="241" x2="748" y2="241" stroke="#475569" stroke-width="1.5" marker-end="url(#arr-slate)"/>
+  <text class="math halo" x="682" y="236" font-size="13.5" fill="#2563eb" text-anchor="middle">d = ∇·</text>
+
+  <text class="math" x="800" y="246" font-size="15.5" fill="#0f172a" text-anchor="middle">Ω<tspan dy="-5" font-size="11">3</tspan><tspan dy="5">(ℝ</tspan><tspan dy="-5" font-size="11">3</tspan><tspan dy="5">)</tspan></text>
+
+  <!-- Horizontal separator -->
+  <line x1="28" y1="264" x2="912" y2="264" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- ================= PANEL (b) ================= -->
+  <text class="txt" x="470" y="288" font-size="15.5" font-weight="600" fill="#1e293b" text-anchor="middle">(b) 抛物帽曲面 <tspan class="math">Σ</tspan> 三角剖分的微观环量抵消与 <tspan class="math">∂²Σ = ∅ ⇔ d² = 0</tspan></text>
+
+  <!-- Back half of outer boundary loop ∂Σ (occluded behind paraboloid dome) -->
+  <path d="M 136.0,481.0 L 136.0,475.2 L 137.4,469.4 L 140.2,463.7 L 144.3,458.1 L 149.8,452.7 L 156.6,447.4 L 164.6,442.4 L 173.8,437.7 L 184.1,433.3 L 195.5,429.2 L 207.8,425.4 L 220.9,422.1 L 234.8,419.2 L 249.4,416.8 L 264.5,414.8 L 280.0,413.3 L 295.8,412.3 L 311.8,411.8 L 327.8,411.8 L 343.9,412.3 L 359.7,413.3 L 375.2,414.8 L 390.3,416.7 L 404.9,419.2 L 418.8,422.1 L 432.0,425.4 L 444.3,429.1 L 455.6,433.2 L 466.0,437.6 L 475.2,442.3 L 483.3,447.3 L 490.1,452.6 L 495.6,458.0 L 499.7,463.6 L 502.5,469.3 L 504.0,475.0 L 504.0,480.8"
+        fill="none" stroke="#d97706" stroke-width="2.0" stroke-dasharray="5,4" opacity="0.45"/>
+
+  <!-- 50-triangle paraboloid cap mesh + internal CCW curl arcs -->
+  <g>
+    <path d="M 330.3,352.6 L 334.3,411.9 L 439.5,427.5 Z" fill="rgba(37,99,235,0.06)" stroke="#64748b" stroke-width="1.0"/>
+    <path d="M 372.6,405.7 L 379.0,404.8 L 381.8,401.4 L 380.1,396.6 L 374.4,392.2 L 366.7,389.4 L 359.3,389.2 L 354.8,391.7" fill="none" stroke="#2563eb" stroke-width="1.2" marker-end="url(#arr-blue-sm)"/>
+    <path d="M 250.6,359.5 L 223.6,421.5 L 334.3,411.9 Z" fill="rgba(37,99,235,0.06)" stroke="#64748b" stroke-width="1.0"/>
+    <path d="M 270.2,405.4 L 278.0,402.8 L 283.0,398.5 L 283.6,393.9 L 279.5,390.5 L 272.2,389.5 L 264.0,391.1 L 257.6,394.9" fill="none" stroke="#2563eb" stroke-width="1.2" marker-end="url(#arr-blue-sm)"/>
+    <path d="M 250.6,359.5 L 334.3,411.9 L 330.3,352.6 Z" fill="rgba(37,99,235,0.06)" stroke="#64748b" stroke-width="1.0"/>
+    <path d="M 316.5,377.8 L 319.4,373.2 L 317.6,369.0 L 311.8,366.7 L 303.7,367.0 L 296.0,369.8 L 291.4,374.2 L 291.1,378.7" fill="none" stroke="#2563eb" stroke-width="1.2" marker-end="url(#arr-blue-sm)"/>
+    <path d="M 330.3,352.6 L 439.5,427.5 L 406.0,363.8 Z" fill="rgba(37,99,235,0.06)" stroke="#64748b" stroke-width="1.0"/>
+    <path d="M 404.8,387.3 L 405.4,383.1 L 401.6,378.3 L 394.6,374.5 L 386.7,372.9 L 380.5,374.1 L 378.1,377.6 L 380.1,382.4" fill="none" stroke="#2563eb" stroke-width="1.2" marker-end="url(#arr-blue-sm)"/>
+    <path d="M 283.4,318.3 L 250.6,359.5 L 330.3,352.6 Z" fill="rgba(37,99,235,0.06)" stroke="#64748b" stroke-width="1.0"/>
+    <path d="M 287.5,349.3 L 295.5,347.3 L 301.1,344.1 L 302.4,340.6 L 299.1,338.1 L 292.1,337.3 L 283.9,338.6 L 277.0,341.4" fill="none" stroke="#2563eb" stroke-width="1.2" marker-end="url(#arr-blue-sm)"/>
+    <path d="M 325.4,314.6 L 330.3,352.6 L 406.0,363.8 Z" fill="rgba(37,99,235,0.06)" stroke="#64748b" stroke-width="1.0"/>
+    <path d="M 358.7,350.0 L 365.2,349.7 L 367.9,347.5 L 366.1,344.0 L 360.3,340.4 L 352.4,337.9 L 345.0,337.3 L 340.5,338.7" fill="none" stroke="#2563eb" stroke-width="1.2" marker-end="url(#arr-blue-sm)"/>
+    <path d="M 197.5,381.9 L 223.6,421.5 L 250.6,359.5 Z" fill="rgba(37,99,235,0.06)" stroke="#64748b" stroke-width="1.0"/>
+    <path d="M 229.5,388.8 L 233.6,383.3 L 234.6,379.3 L 232.0,378.0 L 226.8,379.8 L 220.7,384.2 L 215.6,389.8 L 213.2,394.6" fill="none" stroke="#2563eb" stroke-width="1.2" marker-end="url(#arr-blue-sm)"/>
+    <path d="M 283.4,318.3 L 330.3,352.6 L 325.4,314.6 Z" fill="rgba(37,99,235,0.06)" stroke="#64748b" stroke-width="1.0"/>
+    <path d="M 322.6,331.4 L 327.0,328.0 L 326.8,324.7 L 322.1,322.7 L 314.4,322.6 L 306.3,324.4 L 300.4,327.5 L 298.6,331." fill="none" stroke="#2563eb" stroke-width="1.2" marker-end="url(#arr-blue-sm)"/>
+    <path d="M 325.4,314.6 L 406.0,363.8 L 365.4,320.5 Z" fill="rgba(37,99,235,0.06)" stroke="#64748b" stroke-width="1.0"/>
+    <path d="M 378.2,338.5 L 379.5,335.7 L 376.3,332.1 L 369.5,328.7 L 361.5,326.8 L 354.8,326.8 L 351.7,328.9 L 353.1,332.4" fill="none" stroke="#2563eb" stroke-width="1.2" marker-end="url(#arr-blue-sm)"/>
+    <path d="M 406.0,363.8 L 439.5,427.5 L 499.0,462.5 Z" fill="rgba(37,99,235,0.06)" stroke="#64748b" stroke-width="1.0"/>
+    <path d="M 454.9,427.7 L 457.5,427.7 L 457.0,424.6 L 453.7,419.3 L 448.5,413.6 L 443.3,409.2 L 439.6,407.8 L 438.7,409.6" fill="none" stroke="#2563eb" stroke-width="1.2" marker-end="url(#arr-blue-sm)"/>
+    <path d="M 197.5,381.9 L 149.8,452.7 L 223.6,421.5 Z" fill="rgba(37,99,235,0.06)" stroke="#64748b" stroke-width="1.0"/>
+    <path d="M 186.9,426.8 L 193.0,422.5 L 198.3,417.0 L 200.9,412.1 L 200.1,409.3 L 196.0,409.6 L 190.1,412.9 L 184.2,418.1" fill="none" stroke="#2563eb" stroke-width="1.2" marker-end="url(#arr-blue-sm)"/>
+    <path d="M 255.3,330.1 L 250.6,359.5 L 283.4,318.3 Z" fill="rgba(37,99,235,0.06)" stroke="#64748b" stroke-width="1.0"/>
+    <path d="M 266.0,337.4 L 271.8,332.8 L 274.7,329.2 L 273.8,327.8 L 269.5,329.1 L 263.0,332.6 L 256.6,337.2 L 252.3,341.4" fill="none" stroke="#2563eb" stroke-width="1.2" marker-end="url(#arr-blue-sm)"/>
+    <path d="M 255.3,330.1 L 197.5,381.9 L 250.6,359.5 Z" fill="rgba(37,99,235,0.06)" stroke="#64748b" stroke-width="1.0"/>
+    <path d="M 228.6,363.8 L 235.2,360.1 L 241.5,355.5 L 245.5,351.4 L 245.9,349.2 L 242.6,349.7 L 236.6,352.6 L 229.9,357." fill="none" stroke="#2563eb" stroke-width="1.2" marker-end="url(#arr-blue-sm)"/>
+    <path d="M 365.4,320.5 L 406.0,363.8 L 448.9,389.0 Z" fill="rgba(37,99,235,0.06)" stroke="#64748b" stroke-width="1.0"/>
+    <path d="M 415.2,365.7 L 417.6,366.4 L 416.4,364.3 L 412.1,360.1 L 406.1,355.2 L 400.2,351.0 L 396.5,349.1 L 396.2,350.1" fill="none" stroke="#2563eb" stroke-width="1.2" marker-end="url(#arr-blue-sm)"/>
+    <path d="M 320.0,316.4 L 283.4,318.3 L 325.4,314.6 Z" fill="rgba(37,99,235,0.06)" stroke="#64748b" stroke-width="1.0"/>
+    <path d="M 306.6,316.4 L 315.0,315.7 L 321.6,315.3 L 324.3,315.2 L 322.1,315.5 L 315.9,316.1 L 307.6,316.8 L 300.0,317.4" fill="none" stroke="#2563eb" stroke-width="1.2" marker-end="url(#arr-blue-sm)"/>
+    <path d="M 320.0,316.4 L 325.4,314.6 L 365.4,320.5 Z" fill="rgba(37,99,235,0.06)" stroke="#64748b" stroke-width="1.0"/>
+    <path d="M 342.2,317.4 L 348.8,318.5 L 351.5,319.1 L 349.4,319.1 L 343.3,318.5 L 335.0,317.4 L 327.4,316.3 L 323.0,315.4" fill="none" stroke="#2563eb" stroke-width="1.2" marker-end="url(#arr-blue-sm)"/>
+    <path d="M 406.0,363.8 L 499.0,462.5 L 448.9,389.0 Z" fill="rgba(37,99,235,0.06)" stroke="#64748b" stroke-width="1.0"/>
+    <path d="M 460.8,413.7 L 458.8,409.3 L 454.4,403.5 L 449.0,398.3 L 444.3,395.2 L 441.9,395.4 L 442.6,398.8 L 446.1,404.2" fill="none" stroke="#2563eb" stroke-width="1.2" marker-end="url(#arr-blue-sm)"/>
+    <path d="M 320.0,316.4 L 255.3,330.1 L 283.4,318.3 Z" fill="rgba(37,99,235,0.06)" stroke="#64748b" stroke-width="1.0"/>
+    <path d="M 276.1,323.1 L 283.1,320.6 L 291.1,318.5 L 297.5,317.3 L 300.2,317.6 L 298.4,319.1 L 292.6,321.5 L 284.7,323.9" fill="none" stroke="#2563eb" stroke-width="1.2" marker-end="url(#arr-blue-sm)"/>
+    <path d="M 365.4,320.5 L 448.9,389.0 L 388.0,333.8 Z" fill="rgba(37,99,235,0.06)" stroke="#64748b" stroke-width="1.0"/>
+    <path d="M 411.6,356.0 L 409.3,353.2 L 404.3,348.5 L 398.1,343.6 L 392.7,340.1 L 390.0,339.1 L 390.8,340.9 L 394.9,345." fill="none" stroke="#2563eb" stroke-width="1.2" marker-end="url(#arr-blue-sm)"/>
+    <path d="M 320.0,316.4 L 365.4,320.5 L 388.0,333.8 Z" fill="rgba(37,99,235,0.06)" stroke="#64748b" stroke-width="1.0"/>
+    <path d="M 369.4,325.8 L 371.6,327.9 L 369.4,328.6 L 363.3,327.6 L 355.5,325.4 L 348.4,322.5 L 344.4,320.0 L 344.8,318.7" fill="none" stroke="#2563eb" stroke-width="1.2" marker-end="url(#arr-blue-sm)"/>
+    <path d="M 252.0,345.6 L 197.5,381.9 L 255.3,330.1 Z" fill="rgba(37,99,235,0.06)" stroke="#64748b" stroke-width="1.0"/>
+    <path d="M 230.0,354.2 L 235.0,348.4 L 239.9,343.9 L 243.2,342.2 L 243.8,343.9 L 241.5,348.5 L 237.0,354.4 L 231.9,359.6" fill="none" stroke="#2563eb" stroke-width="1.2" marker-end="url(#arr-blue-sm)"/>
+    <path d="M 191.1,411.4 L 149.8,452.7 L 197.5,381.9 Z" fill="rgba(37,99,235,0.06)" stroke="#64748b" stroke-width="1.0"/>
+    <path d="M 177.0,416.1 L 180.8,409.7 L 184.1,405.2 L 185.9,403.9 L 185.6,406.4 L 183.3,411.8 L 179.7,418.4 L 176.0,423.9" fill="none" stroke="#2563eb" stroke-width="1.2" marker-end="url(#arr-blue-sm)"/>
+    <path d="M 320.0,316.4 L 252.0,345.6 L 255.3,330.1 Z" fill="rgba(37,99,235,0.06)" stroke="#64748b" stroke-width="1.0"/>
+    <path d="M 262.4,335.0 L 265.3,331.4 L 271.6,327.5 L 279.3,324.7 L 285.8,323.9 L 289.1,325.3 L 288.0,328.4 L 282.9,332.3" fill="none" stroke="#2563eb" stroke-width="1.2" marker-end="url(#arr-blue-sm)"/>
+    <path d="M 320.0,316.4 L 388.0,333.8 L 384.7,349.3 Z" fill="rgba(37,99,235,0.06)" stroke="#64748b" stroke-width="1.0"/>
+    <path d="M 377.6,338.3 L 374.7,340.4 L 368.4,340.0 L 360.7,337.5 L 354.2,333.5 L 350.9,329.4 L 352.0,326.6 L 357.1,325.9" fill="none" stroke="#2563eb" stroke-width="1.2" marker-end="url(#arr-blue-sm)"/>
+    <path d="M 252.0,345.6 L 191.1,411.4 L 197.5,381.9 Z" fill="rgba(37,99,235,0.06)" stroke="#64748b" stroke-width="1.0"/>
+    <path d="M 204.7,387.9 L 207.3,383.2 L 211.9,377.3 L 217.0,372.2 L 221.0,369.5 L 222.6,370.1 L 221.1,373.9 L 217.2,379.5" fill="none" stroke="#2563eb" stroke-width="1.2" marker-end="url(#arr-blue-sm)"/>
+    <path d="M 388.0,333.8 L 448.9,389.0 L 442.5,418.4 Z" fill="rgba(37,99,235,0.06)" stroke="#64748b" stroke-width="1.0"/>
+    <path d="M 435.3,390.3 L 432.7,391.0 L 428.1,388.3 L 423.0,383.0 L 419.0,376.8 L 417.4,371.8 L 418.9,369.6 L 422.8,371." fill="none" stroke="#2563eb" stroke-width="1.2" marker-end="url(#arr-blue-sm)"/>
+    <path d="M 320.0,316.4 L 274.6,358.9 L 252.0,345.6 Z" fill="rgba(37,99,235,0.06)" stroke="#64748b" stroke-width="1.0"/>
+    <path d="M 270.6,347.5 L 268.4,343.8 L 270.6,339.0 L 276.7,334.6 L 284.5,332.0 L 291.6,332.2 L 295.6,335.0 L 295.2,339.6" fill="none" stroke="#2563eb" stroke-width="1.2" marker-end="url(#arr-blue-sm)"/>
+    <path d="M 388.0,333.8 L 442.5,418.4 L 384.7,349.3 Z" fill="rgba(37,99,235,0.06)" stroke="#64748b" stroke-width="1.0"/>
+    <path d="M 410.0,377.3 L 405.0,373.6 L 400.1,367.7 L 396.8,361.8 L 396.2,357.5 L 398.5,356.5 L 403.0,358.9 L 408.1,364.1" fill="none" stroke="#2563eb" stroke-width="1.2" marker-end="url(#arr-blue-sm)"/>
+    <path d="M 320.0,316.4 L 384.7,349.3 L 356.6,361.2 Z" fill="rgba(37,99,235,0.06)" stroke="#64748b" stroke-width="1.0"/>
+    <path d="M 363.9,350.2 L 356.9,351.1 L 348.9,349.1 L 342.5,344.9 L 339.8,339.8 L 341.6,335.6 L 347.4,333.5 L 355.3,334.4" fill="none" stroke="#2563eb" stroke-width="1.2" marker-end="url(#arr-blue-sm)"/>
+    <path d="M 448.9,389.0 L 499.0,462.5 L 490.2,503.3 Z" fill="rgba(37,99,235,0.06)" stroke="#64748b" stroke-width="1.0"/>
+    <path d="M 485.6,462.8 L 483.4,462.9 L 479.9,459.3 L 476.2,453.2 L 473.5,446.5 L 472.8,441.5 L 474.2,439.8 L 477.3,441.9" fill="none" stroke="#2563eb" stroke-width="1.2" marker-end="url(#arr-blue-sm)"/>
+    <path d="M 191.1,411.4 L 141.0,493.5 L 149.8,452.7 Z" fill="rgba(37,99,235,0.06)" stroke="#64748b" stroke-width="1.0"/>
+    <path d="M 154.4,461.7 L 156.6,456.5 L 160.1,450.0 L 163.8,444.3 L 166.5,441.3 L 167.2,441.9 L 165.8,446.1 L 162.7,452.3" fill="none" stroke="#2563eb" stroke-width="1.2" marker-end="url(#arr-blue-sm)"/>
+    <path d="M 274.6,358.9 L 191.1,411.4 L 252.0,345.6 Z" fill="rgba(37,99,235,0.06)" stroke="#64748b" stroke-width="1.0"/>
+    <path d="M 228.4,375.5 L 230.7,368.8 L 235.7,363.1 L 241.9,360.3 L 247.3,361.4 L 250.0,365.9 L 249.2,372.4 L 245.1,378.7" fill="none" stroke="#2563eb" stroke-width="1.2" marker-end="url(#arr-blue-sm)"/>
+    <path d="M 320.0,316.4 L 314.6,364.8 L 274.6,358.9 Z" fill="rgba(37,99,235,0.06)" stroke="#64748b" stroke-width="1.0"/>
+    <path d="M 297.8,355.9 L 291.2,353.2 L 288.5,348.4 L 290.6,343.1 L 296.7,338.9 L 305.0,337.3 L 312.6,338.8 L 317.0,342.8" fill="none" stroke="#2563eb" stroke-width="1.2" marker-end="url(#arr-blue-sm)"/>
+    <path d="M 320.0,316.4 L 356.6,361.2 L 314.6,364.8 Z" fill="rgba(37,99,235,0.06)" stroke="#64748b" stroke-width="1.0"/>
+    <path d="M 333.4,356.9 L 325.0,356.0 L 318.4,352.3 L 315.7,347.0 L 317.9,341.9 L 324.1,338.6 L 332.4,338.2 L 340.0,340.8" fill="none" stroke="#2563eb" stroke-width="1.2" marker-end="url(#arr-blue-sm)"/>
+    <path d="M 448.9,389.0 L 490.2,503.3 L 442.5,418.4 Z" fill="rgba(37,99,235,0.06)" stroke="#64748b" stroke-width="1.0"/>
+    <path d="M 463.0,446.9 L 459.2,441.8 L 455.9,435.2 L 454.1,429.1 L 454.4,425.5 L 456.7,425.7 L 460.3,429.5 L 464.0,435.8" fill="none" stroke="#2563eb" stroke-width="1.2" marker-end="url(#arr-blue-sm)"/>
+    <path d="M 384.7,349.3 L 389.4,440.8 L 356.6,361.2 Z" fill="rgba(37,99,235,0.06)" stroke="#64748b" stroke-width="1.0"/>
+    <path d="M 374.0,394.1 L 368.2,389.1 L 365.3,382.4 L 366.2,376.1 L 370.5,372.4 L 377.0,372.3 L 383.4,376.0 L 387.7,382.3" fill="none" stroke="#2563eb" stroke-width="1.2" marker-end="url(#arr-blue-sm)"/>
+    <path d="M 274.6,358.9 L 234.0,436.5 L 191.1,411.4 Z" fill="rgba(37,99,235,0.06)" stroke="#64748b" stroke-width="1.0"/>
+    <path d="M 224.8,412.6 L 222.4,407.8 L 223.6,401.2 L 227.9,395.0 L 233.9,391.1 L 239.8,390.9 L 243.5,394.4 L 243.8,400.5" fill="none" stroke="#2563eb" stroke-width="1.2" marker-end="url(#arr-blue-sm)"/>
+    <path d="M 384.7,349.3 L 442.5,418.4 L 389.4,440.8 Z" fill="rgba(37,99,235,0.06)" stroke="#64748b" stroke-width="1.0"/>
+    <path d="M 411.4,414.5 L 404.8,414.1 L 398.5,410.1 L 394.5,403.7 L 394.1,397.0 L 397.4,392.3 L 403.4,391.0 L 410.1,393.6" fill="none" stroke="#2563eb" stroke-width="1.2" marker-end="url(#arr-blue-sm)"/>
+    <path d="M 314.6,364.8 L 234.0,436.5 L 274.6,358.9 Z" fill="rgba(37,99,235,0.06)" stroke="#64748b" stroke-width="1.0"/>
+    <path d="M 261.8,393.0 L 260.5,386.2 L 263.7,379.5 L 270.5,375.3 L 278.5,374.7 L 285.2,378.1 L 288.3,384.3 L 286.9,391.3" fill="none" stroke="#2563eb" stroke-width="1.2" marker-end="url(#arr-blue-sm)"/>
+    <path d="M 234.0,436.5 L 141.0,493.5 L 191.1,411.4 Z" fill="rgba(37,99,235,0.06)" stroke="#64748b" stroke-width="1.0"/>
+    <path d="M 179.2,449.3 L 181.2,442.2 L 185.6,436.8 L 191.0,434.7 L 195.7,436.7 L 198.1,442.1 L 197.4,449.2 L 193.9,455.5" fill="none" stroke="#2563eb" stroke-width="1.2" marker-end="url(#arr-blue-sm)"/>
+    <path d="M 356.6,361.2 L 309.7,447.8 L 314.6,364.8 Z" fill="rgba(37,99,235,0.06)" stroke="#64748b" stroke-width="1.0"/>
+    <path d="M 317.4,400.1 L 313.0,394.0 L 313.2,386.9 L 317.9,381.3 L 325.6,378.9 L 333.7,380.6 L 339.6,385.8 L 341.4,392.7" fill="none" stroke="#2563eb" stroke-width="1.2" marker-end="url(#arr-blue-sm)"/>
+    <path d="M 314.6,364.8 L 309.7,447.8 L 234.0,436.5 Z" fill="rgba(37,99,235,0.06)" stroke="#64748b" stroke-width="1.0"/>
+    <path d="M 281.3,428.2 L 274.8,424.5 L 272.1,418.1 L 273.9,411.1 L 279.7,405.9 L 287.6,404.1 L 295.0,406.3 L 299.5,411.8" fill="none" stroke="#2563eb" stroke-width="1.2" marker-end="url(#arr-blue-sm)"/>
+    <path d="M 356.6,361.2 L 389.4,440.8 L 309.7,447.8 Z" fill="rgba(37,99,235,0.06)" stroke="#64748b" stroke-width="1.0"/>
+    <path d="M 352.5,428.9 L 344.5,426.9 L 338.9,421.5 L 337.6,414.5 L 340.9,408.2 L 347.9,404.6 L 356.1,405.0 L 363.0,409.1" fill="none" stroke="#2563eb" stroke-width="1.2" marker-end="url(#arr-blue-sm)"/>
+    <path d="M 442.5,418.4 L 490.2,503.3 L 416.4,534.5 Z" fill="rgba(37,99,235,0.06)" stroke="#64748b" stroke-width="1.0"/>
+    <path d="M 453.1,497.8 L 447.0,496.9 L 441.7,492.3 L 439.1,485.4 L 439.9,478.5 L 444.0,473.9 L 449.9,473.0 L 455.8,476.2" fill="none" stroke="#2563eb" stroke-width="1.2" marker-end="url(#arr-blue-sm)"/>
+    <path d="M 234.0,436.5 L 200.5,528.5 L 141.0,493.5 Z" fill="rgba(37,99,235,0.06)" stroke="#64748b" stroke-width="1.0"/>
+    <path d="M 185.1,496.9 L 182.5,491.7 L 183.0,484.7 L 186.3,478.2 L 191.5,474.3 L 196.7,474.2 L 200.4,478.1 L 201.3,484.6" fill="none" stroke="#2563eb" stroke-width="1.2" marker-end="url(#arr-blue-sm)"/>
+    <path d="M 442.5,418.4 L 416.4,534.5 L 389.4,440.8 Z" fill="rgba(37,99,235,0.06)" stroke="#64748b" stroke-width="1.0"/>
+    <path d="M 410.5,474.2 L 406.4,468.2 L 405.4,461.0 L 408.0,455.0 L 413.2,452.1 L 419.3,453.3 L 424.4,458.2 L 426.8,465.1" fill="none" stroke="#2563eb" stroke-width="1.2" marker-end="url(#arr-blue-sm)"/>
+    <path d="M 309.7,447.8 L 200.5,528.5 L 234.0,436.5 Z" fill="rgba(37,99,235,0.06)" stroke="#64748b" stroke-width="1.0"/>
+    <path d="M 235.2,475.7 L 234.6,468.5 L 238.4,462.0 L 245.4,458.5 L 253.3,459.0 L 259.5,463.4 L 261.9,470.3 L 259.9,477.3" fill="none" stroke="#2563eb" stroke-width="1.2" marker-end="url(#arr-blue-sm)"/>
+    <path d="M 389.4,440.8 L 305.7,544.1 L 309.7,447.8 Z" fill="rgba(37,99,235,0.06)" stroke="#64748b" stroke-width="1.0"/>
+    <path d="M 323.5,485.2 L 320.6,478.4 L 322.4,471.3 L 328.2,466.3 L 336.3,464.9 L 344.0,467.7 L 348.6,473.7 L 348.9,481." fill="none" stroke="#2563eb" stroke-width="1.2" marker-end="url(#arr-blue-sm)"/>
+    <path d="M 389.4,440.8 L 416.4,534.5 L 305.7,544.1 Z" fill="rgba(37,99,235,0.06)" stroke="#64748b" stroke-width="1.0"/>
+    <path d="M 369.8,519.1 L 362.0,516.7 L 357.0,510.8 L 356.4,503.6 L 360.5,497.3 L 367.8,494.0 L 376.0,494.8 L 382.4,499.4" fill="none" stroke="#2563eb" stroke-width="1.2" marker-end="url(#arr-blue-sm)"/>
+    <path d="M 309.7,447.8 L 305.7,544.1 L 200.5,528.5 Z" fill="rgba(37,99,235,0.06)" stroke="#64748b" stroke-width="1.0"/>
+    <path d="M 267.4,518.8 L 261.0,514.7 L 258.2,507.9 L 259.9,500.8 L 265.6,495.7 L 273.3,494.1 L 280.7,496.7 L 285.2,502.6" fill="none" stroke="#2563eb" stroke-width="1.2" marker-end="url(#arr-blue-sm)"/>
+  </g>
+
+  <!-- Highlight shared internal edge on cap -->
+  <line x1="389.4" y1="440.8" x2="416.4" y2="534.5" stroke="#d62728" stroke-width="2.6"/>
+
+  <!-- Bold gold front half of outer boundary loop ∂Σ -->
+  <path d="M 504.0,480.8 L 502.6,486.6 L 499.8,492.3 L 495.7,497.9 L 490.2,503.3 L 483.4,508.6 L 475.4,513.6 L 466.2,518.3 L 455.9,522.7 L 444.5,526.8 L 432.2,530.6 L 419.1,533.9 L 405.2,536.8 L 390.6,539.2 L 375.5,541.2 L 360.0,542.7 L 344.2,543.7 L 328.2,544.2 L 312.2,544.2 L 296.1,543.7 L 280.3,542.7 L 264.8,541.2 L 249.7,539.3 L 235.1,536.8 L 221.2,533.9 L 208.0,530.6 L 195.7,526.9 L 184.4,522.8 L 174.0,518.4 L 164.8,513.7 L 156.7,508.7 L 149.9,503.4 L 144.4,498.0 L 140.3,492.4 L 137.5,486.7 L 136.0,481.0"
+        fill="none" stroke="#d97706" stroke-width="3.4" stroke-linecap="round"/>
+  <!-- Front boundary orientation arrow along ∂Σ -->
+  <path d="M 332,544.1 L 312,544.2" fill="none" stroke="#d97706" stroke-width="3.4" marker-end="url(#arr-amber)"/>
+
+  <!-- Labels on paraboloid cap -->
+  <text class="math halo" x="150" y="394" font-size="20" font-weight="bold" fill="#1e3a8a">Σ</text>
+  <text class="math halo" x="208" y="556" font-size="18" font-weight="bold" fill="#b45309">∂Σ</text>
+  <text class="txt halo" x="130" y="556" font-size="13" fill="#b45309" text-anchor="middle">闭合无端点</text>
+
+  <!-- Zoom connector from highlighted edge to right detail -->
+  <line x1="404" y1="486" x2="565" y2="412" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4,3"/>
+
+  <!-- ================= Zoomed Internal Edge Cancellation ================= -->
+  <!-- Triangle T1 (left) -->
+  <polygon points="578,416 694,332 694,500" fill="rgba(37,99,235,0.08)" stroke="#334155" stroke-width="1.6"/>
+  <!-- Triangle T2 (right) -->
+  <polygon points="694,332 810,416 694,500" fill="rgba(214,39,40,0.07)" stroke="#334155" stroke-width="1.6"/>
+  <!-- Shared internal edge cancelling arrows -->
+  <line x1="689" y1="482" x2="689" y2="352" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arr-blue)"/>
+  <line x1="699" y1="352" x2="699" y2="482" stroke="#d62728" stroke-width="2.4" marker-end="url(#arr-red)"/>
+  <!-- Small CCW loop inside T1 and T2 -->
+  <path d="M 642,428 A 18,18 0 1,0 658,408" fill="none" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arr-blue-sm)"/>
+  <path d="M 730,428 A 18,18 0 1,0 746,408" fill="none" stroke="#d62728" stroke-width="1.6" marker-end="url(#arr-red)"/>
+
+  <!-- Labels on zoomed cancellation -->
+  <text class="math halo" x="676" y="422" font-size="15" font-weight="bold" fill="#2563eb" text-anchor="end">e<tspan dy="3" font-size="11">ij</tspan></text>
+  <text class="math halo" x="712" y="422" font-size="15" font-weight="bold" fill="#d62728" text-anchor="start">e<tspan dy="3" font-size="11">ji</tspan></text>
+  <text class="math halo" x="646" y="388" font-size="14" fill="#2563eb" text-anchor="middle">dα</text>
+  <text class="math halo" x="742" y="388" font-size="14" fill="#d62728" text-anchor="middle">dα</text>
+
+  <text class="math" x="694" y="528" font-size="16" font-weight="bold" fill="#0f172a" text-anchor="middle">e<tspan dy="3" font-size="11">ij</tspan><tspan dy="-3"> + e</tspan><tspan dy="3" font-size="11">ji</tspan><tspan dy="-3"> = 0</tspan><tspan class="txt" font-size="13" font-weight="normal" fill="#475569">  (内部公共棱抵消)</tspan></text>
+  <text class="math" x="694" y="556" font-size="16" fill="#1e3a8a" text-anchor="middle">⟨Σ, dω⟩ = ⟨∂Σ, ω⟩ ,   ∂(∂Σ) = ∅ ⇔ d<tspan dy="-5" font-size="11">2</tspan><tspan dy="5"> = 0</tspan></text>
+</svg>
+</body>
+</html>

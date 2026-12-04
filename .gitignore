@@ -1,0 +1,23 @@
+# Quarto build artifacts
+/_book/
+/.quarto/
+
+# LaTeX intermediate files
+*.aux
+*.log
+*.out
+*.toc
+*.bcf
+*.run.xml
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+
+# Large compiled PDF (92 MB; uncomment below if publishing PDF via GitHub Releases instead)
+/main.pdf
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+
+**/*.quarto_ipynb

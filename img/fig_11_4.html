@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  svg {
+    display: block;
+    margin: auto;
+  }
+  .math {
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-style: italic;
+  }
+  .math-up {
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-style: normal;
+  }
+  .txt {
+    font-family: "PingFang SC", "Microsoft YaHei", "SimSun", sans-serif;
+  }
+  .halo {
+    paint-order: stroke;
+    stroke: #ffffff;
+    stroke-width: 2.5px;
+    stroke-linejoin: round;
+  }
+  .halo tspan {
+    stroke-width: 0;
+  }
+</style>
+</head>
+<body>
+<svg width="940" height="420" viewBox="0 0 940 420" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arr-dark" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto">
+      <path d="M0,0 L6.5,3 L0,6 L1.8,3 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arr-blue" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto">
+      <path d="M0,0 L6.5,3 L0,6 L1.8,3 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-emerald" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto">
+      <path d="M0,0 L6.5,3 L0,6 L1.8,3 z" fill="#059669"/>
+    </marker>
+    <radialGradient id="polar-grad" cx="0%" cy="50%" r="100%">
+      <stop offset="0%" stop-color="#1e40af" stop-opacity="0.55"/>
+      <stop offset="55%" stop-color="#3b82f6" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#93c5fd" stop-opacity="0.02"/>
+    </radialGradient>
+    <clipPath id="clip-4b">
+      <rect x="515" y="55" width="390" height="310"/>
+    </clipPath>
+  </defs>
+
+  <!-- Panel Titles -->
+  <text class="txt" x="240" y="28" font-size="15.5" font-weight="600" fill="#0f172a" text-anchor="middle">(a) 双圆锥视界桥与 Riesz 势极坐标汇聚</text>
+  <text class="txt" x="710" y="28" font-size="15.5" font-weight="600" fill="#0f172a" text-anchor="middle">(b) 超维数 Hölder 连续包络双锥锁死</text>
+
+  <!-- ==================== PANEL (a): Double-Cone Bridge ==================== -->
+  <g id="panel-4a">
+    <!-- Outer spindle B_{2r}(x) \cap B_{2r}(y) -->
+    <path d="M 150.0,225.0 L 153.6,189.2 L 157.2,174.6 L 160.8,163.6 L 164.4,154.5 L 168.0,146.5 L 171.6,139.5 L 175.2,133.1 L 178.8,127.3 L 182.4,122.0 L 186.0,117.0 L 189.6,112.4 L 193.2,108.0 L 196.8,103.9 L 200.4,100.1 L 204.0,96.5 L 207.6,93.0 L 211.2,89.8 L 214.8,86.7 L 218.4,83.8 L 222.0,81.0 L 225.6,78.4 L 229.2,75.9 L 232.8,73.5 L 236.4,71.3 L 240.0,69.1 L 243.6,71.3 L 247.2,73.5 L 250.8,75.9 L 254.4,78.4 L 258.0,81.0 L 261.6,83.8 L 265.2,86.7 L 268.8,89.8 L 272.4,93.0 L 276.0,96.5 L 279.6,100.1 L 283.2,103.9 L 286.8,108.0 L 290.4,112.4 L 294.0,117.0 L 297.6,122.0 L 301.2,127.3 L 304.8,133.1 L 308.4,139.5 L 312.0,146.5 L 315.6,154.5 L 319.2,163.6 L 322.8,174.6 L 326.4,189.2 L 330.0,225.0 L 326.4,260.8 L 322.8,275.4 L 319.2,286.4 L 315.6,295.5 L 312.0,303.5 L 308.4,310.5 L 304.8,316.9 L 301.2,322.7 L 297.6,328.0 L 294.0,333.0 L 290.4,337.6 L 286.8,342.0 L 283.2,346.1 L 279.6,349.9 L 276.0,353.5 L 272.4,357.0 L 268.8,360.2 L 265.2,363.3 L 261.6,366.2 L 258.0,369.0 L 254.4,371.6 L 250.8,374.1 L 247.2,376.5 L 243.6,378.7 L 240.0,380.9 L 236.4,378.7 L 232.8,376.5 L 229.2,374.1 L 225.6,371.6 L 222.0,369.0 L 218.4,366.2 L 214.8,363.3 L 211.2,360.2 L 207.6,357.0 L 204.0,353.5 L 200.4,349.9 L 196.8,346.1 L 193.2,342.0 L 189.6,337.6 L 186.0,333.0 L 182.4,328.0 L 178.8,322.7 L 175.2,316.9 L 171.6,310.5 L 168.0,303.5 L 164.4,295.5 L 160.8,286.4 L 157.2,275.4 L 153.6,260.8 L 150.0,225.0 Z" fill="rgba(148,163,184,0.05)" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="3,4"/>
+
+    <!-- Central relay ball B = B_r(x0) -->
+    <circle cx="240.0" cy="225.0" r="90.0" fill="rgba(217,119,6,0.11)" stroke="#d97706" stroke-width="1.8"/>
+
+    <!-- Polar Jacobian convergence wedge near vertex x -->
+    <path d="M 150.0,225.0 L 185.0,260.0 L 188.3,256.4 L 191.2,252.5 L 193.7,248.3 L 195.7,243.9 L 197.4,239.4 L 198.5,234.7 L 199.3,229.9 L 199.5,225.0 L 199.3,220.1 L 198.5,215.3 L 197.4,210.6 L 195.7,206.1 L 193.7,201.7 L 191.2,197.5 L 188.3,193.6 L 185.0,190.0 Z" fill="url(#polar-grad)" stroke="none"/>
+
+    <!-- Left cone rays from x (blue) -->
+    <line x1="150.0" y1="225.0" x2="182.0" y2="290.6" stroke="#2563eb" stroke-width="1.1" opacity="0.50"/>
+    <line x1="150.0" y1="225.0" x2="224.5" y2="307.8" stroke="#2563eb" stroke-width="1.1" opacity="0.50"/>
+    <line x1="150.0" y1="225.0" x2="269.7" y2="299.8" stroke="#2563eb" stroke-width="1.1" opacity="0.50"/>
+    <line x1="150.0" y1="225.0" x2="303.9" y2="269.1" stroke="#2563eb" stroke-width="1.1" opacity="0.50"/>
+    <line x1="150.0" y1="225.0" x2="303.9" y2="180.9" stroke="#2563eb" stroke-width="1.1" opacity="0.50"/>
+    <line x1="150.0" y1="225.0" x2="269.7" y2="150.2" stroke="#2563eb" stroke-width="1.1" opacity="0.50"/>
+    <line x1="150.0" y1="225.0" x2="224.5" y2="142.2" stroke="#2563eb" stroke-width="1.1" opacity="0.50"/>
+    <line x1="150.0" y1="225.0" x2="182.0" y2="159.4" stroke="#2563eb" stroke-width="1.1" opacity="0.50"/>
+
+    <!-- Right cone rays from y (emerald) -->
+    <line x1="330.0" y1="225.0" x2="298.0" y2="290.6" stroke="#059669" stroke-width="1.1" opacity="0.50"/>
+    <line x1="330.0" y1="225.0" x2="255.5" y2="307.8" stroke="#059669" stroke-width="1.1" opacity="0.50"/>
+    <line x1="330.0" y1="225.0" x2="210.3" y2="299.8" stroke="#059669" stroke-width="1.1" opacity="0.50"/>
+    <line x1="330.0" y1="225.0" x2="176.1" y2="269.1" stroke="#059669" stroke-width="1.1" opacity="0.50"/>
+    <line x1="330.0" y1="225.0" x2="176.1" y2="180.9" stroke="#059669" stroke-width="1.1" opacity="0.50"/>
+    <line x1="330.0" y1="225.0" x2="210.3" y2="150.2" stroke="#059669" stroke-width="1.1" opacity="0.50"/>
+    <line x1="330.0" y1="225.0" x2="255.5" y2="142.2" stroke="#059669" stroke-width="1.1" opacity="0.50"/>
+    <line x1="330.0" y1="225.0" x2="298.0" y2="159.4" stroke="#059669" stroke-width="1.1" opacity="0.50"/>
+
+    <!-- Direct 1D segment trap x <-> y -->
+    <line x1="150.0" y1="225.0" x2="330.0" y2="225.0" stroke="#475569" stroke-width="1.6" stroke-dasharray="5,4"/>
+    <!-- Red cross singularity on 1D segment -->
+    <line x1="202.5" y1="219.0" x2="214.5" y2="231.0" stroke="#d62728" stroke-width="2.6"/>
+    <line x1="202.5" y1="231.0" x2="214.5" y2="219.0" stroke="#d62728" stroke-width="2.6"/>
+
+    <!-- Highlighted relay path x -> z -> y -->
+    <line x1="150.0" y1="225.0" x2="253.5" y2="175.5" stroke="#1d4ed8" stroke-width="2.4" marker-end="url(#arr-blue)"/>
+    <line x1="253.5" y1="175.5" x2="325.0" y2="221.5" stroke="#047857" stroke-width="2.4" marker-end="url(#arr-emerald)"/>
+
+    <!-- Key points -->
+    <circle cx="240.0" cy="225.0" r="3.0" fill="#b45309"/>
+    <circle cx="150.0" cy="225.0" r="4.8" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.2"/>
+    <circle cx="330.0" cy="225.0" r="4.8" fill="#047857" stroke="#ffffff" stroke-width="1.2"/>
+    <circle cx="253.5" cy="175.5" r="4.5" fill="#d97706" stroke="#ffffff" stroke-width="1.2"/>
+    <circle cx="203.8" cy="199.3" r="3.8" fill="#1e40af" stroke="#ffffff" stroke-width="1.0"/>
+
+    <!-- Labels for (a) -->
+    <text class="math halo" x="136" y="230" font-size="16" font-weight="bold" fill="#1d4ed8" text-anchor="end">x</text>
+    <text class="math halo" x="344" y="230" font-size="16" font-weight="bold" fill="#047857" text-anchor="start">y</text>
+    <text class="math halo" x="242" y="244" font-size="13" fill="#92400e" text-anchor="middle">x<tspan dy="3" font-size="9">0</tspan><tspan dy="-3"> = (x+y)/2</tspan></text>
+    <text class="math halo" x="256" y="164" font-size="14" font-weight="bold" fill="#b45309" text-anchor="start">z ∈ B</text>
+    <text class="math halo" x="198" y="188" font-size="12.5" fill="#1e40af" text-anchor="end">w = x + tω</text>
+    <text class="math" x="240" y="61" font-size="12.5" fill="#64748b" text-anchor="middle">B<tspan dy="3" font-size="9">2r</tspan><tspan dy="-3">(x) ∩ B</tspan><tspan dy="3" font-size="9">2r</tspan><tspan dy="-3">(y)</tspan></text>
+    <text class="math" x="240" y="403" font-size="13" fill="#b45309" text-anchor="middle">B = B<tspan dy="3" font-size="9">r</tspan><tspan dy="-3">(x</tspan><tspan dy="3" font-size="9">0</tspan><tspan dy="-3">), r = ½|x−y|</tspan></text>
+    <text class="txt halo" x="208" y="266" font-size="11.5" fill="#d62728" text-anchor="middle">零测度线段奇点</text>
+    <text class="math" x="108" y="112" font-size="12.5" fill="#1e40af" text-anchor="middle">Riesz 核</text>
+    <text class="math" x="108" y="132" font-size="12.5" fill="#1e40af" text-anchor="middle">|∇u(w)| / |w−x|<tspan dy="-4" font-size="9">n−1</tspan></text>
+    <line x1="126" y1="140" x2="170" y2="205" stroke="#1e40af" stroke-width="1.1" stroke-dasharray="3,2"/>
+  </g>
+
+  <!-- ==================== PANEL (b): Holder Envelope Cusp ==================== -->
+  <g id="panel-4b">
+    <rect x="515" y="55" width="390" height="310" fill="#fafafa" stroke="#cbd5e1" stroke-width="1"/>
+
+    <g clip-path="url(#clip-4b)">
+      <!-- Forbidden zones -->
+      <path d="M 515.0,55.0 L 515.0,82.9 L 519.8,84.6 L 524.6,86.3 L 529.4,88.1 L 534.2,89.9 L 539.0,91.7 L 543.8,93.6 L 548.6,95.4 L 553.4,97.3 L 558.1,99.2 L 562.9,101.1 L 567.7,103.1 L 572.5,105.1 L 577.3,107.1 L 582.1,109.2 L 586.9,111.3 L 591.7,113.4 L 596.5,115.6 L 601.3,117.8 L 606.1,120.1 L 610.9,122.4 L 615.7,124.7 L 620.5,127.1 L 625.3,129.6 L 630.1,132.1 L 634.8,134.7 L 639.6,137.4 L 644.4,140.2 L 649.2,143.0 L 654.0,146.0 L 658.8,149.1 L 663.6,152.3 L 668.4,155.6 L 673.2,159.2 L 678.0,162.9 L 682.8,167.0 L 687.6,171.3 L 692.4,176.1 L 697.2,181.5 L 702.0,188.0 L 706.8,196.6 L 709.2,203.8 L 710.0,210.0 L 710.8,203.8 L 713.3,196.6 L 718.0,188.0 L 722.8,181.5 L 727.6,176.1 L 732.4,171.3 L 737.2,167.0 L 742.0,162.9 L 746.8,159.2 L 751.6,155.6 L 756.4,152.3 L 761.2,149.1 L 766.0,146.0 L 770.8,143.0 L 775.6,140.2 L 780.4,137.4 L 785.2,134.7 L 790.0,132.1 L 794.7,129.6 L 799.5,127.1 L 804.3,124.7 L 809.1,122.4 L 813.9,120.1 L 818.7,117.8 L 823.5,115.6 L 828.3,113.4 L 833.1,111.3 L 837.9,109.2 L 842.7,107.1 L 847.5,105.1 L 852.3,103.1 L 857.1,101.1 L 861.9,99.2 L 866.6,97.3 L 871.4,95.4 L 876.2,93.6 L 881.0,91.7 L 885.8,89.9 L 890.6,88.1 L 895.4,86.3 L 900.2,84.6 L 905.0,82.9 L 905.0,55.0 Z" fill="rgba(214,39,40,0.12)"/>
+      <path d="M 515.0,365.0 L 515.0,337.1 L 519.8,335.4 L 524.6,333.7 L 529.4,331.9 L 534.2,330.1 L 539.0,328.3 L 543.8,326.4 L 548.6,324.6 L 553.4,322.7 L 558.1,320.8 L 562.9,318.9 L 567.7,316.9 L 572.5,314.9 L 577.3,312.9 L 582.1,310.8 L 586.9,308.7 L 591.7,306.6 L 596.5,304.4 L 601.3,302.2 L 606.1,299.9 L 610.9,297.6 L 615.7,295.3 L 620.5,292.9 L 625.3,290.4 L 630.1,287.9 L 634.8,285.3 L 639.6,282.6 L 644.4,279.8 L 649.2,277.0 L 654.0,274.0 L 658.8,270.9 L 663.6,267.7 L 668.4,264.4 L 673.2,260.8 L 678.0,257.1 L 682.8,253.0 L 687.6,248.7 L 692.4,243.9 L 697.2,238.5 L 702.0,232.0 L 706.8,223.4 L 709.2,216.2 L 710.0,210.0 L 710.8,216.2 L 713.3,223.4 L 718.0,232.0 L 722.8,238.5 L 727.6,243.9 L 732.4,248.7 L 737.2,253.0 L 742.0,257.1 L 746.8,260.8 L 751.6,264.4 L 756.4,267.7 L 761.2,270.9 L 766.0,274.0 L 770.8,277.0 L 775.6,279.8 L 780.4,282.6 L 785.2,285.3 L 790.0,287.9 L 794.7,290.4 L 799.5,292.9 L 804.3,295.3 L 809.1,297.6 L 813.9,299.9 L 818.7,302.2 L 823.5,304.4 L 828.3,306.6 L 833.1,308.7 L 837.9,310.8 L 842.7,312.9 L 847.5,314.9 L 852.3,316.9 L 857.1,318.9 L 861.9,320.8 L 866.6,322.7 L 871.4,324.6 L 876.2,326.4 L 881.0,328.3 L 885.8,330.1 L 890.6,331.9 L 895.4,333.7 L 900.2,335.4 L 905.0,337.1 L 905.0,365.0 Z" fill="rgba(214,39,40,0.12)"/>
+
+      <!-- Reference axes -->
+      <line x1="515" y1="210" x2="905" y2="210" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4,4"/>
+      <line x1="710" y1="55" x2="710" y2="365" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4,4"/>
+
+      <!-- Upper & lower Holder envelope curves -->
+      <path d="M 515.0,82.9 L 519.8,84.6 L 524.6,86.3 L 529.4,88.1 L 534.2,89.9 L 539.0,91.7 L 543.8,93.6 L 548.6,95.4 L 553.4,97.3 L 558.1,99.2 L 562.9,101.1 L 567.7,103.1 L 572.5,105.1 L 577.3,107.1 L 582.1,109.2 L 586.9,111.3 L 591.7,113.4 L 596.5,115.6 L 601.3,117.8 L 606.1,120.1 L 610.9,122.4 L 615.7,124.7 L 620.5,127.1 L 625.3,129.6 L 630.1,132.1 L 634.8,134.7 L 639.6,137.4 L 644.4,140.2 L 649.2,143.0 L 654.0,146.0 L 658.8,149.1 L 663.6,152.3 L 668.4,155.6 L 673.2,159.2 L 678.0,162.9 L 682.8,167.0 L 687.6,171.3 L 692.4,176.1 L 697.2,181.5 L 702.0,188.0 L 706.8,196.6 L 709.2,203.8 L 710.0,210.0 L 710.8,203.8 L 713.3,196.6 L 718.0,188.0 L 722.8,181.5 L 727.6,176.1 L 732.4,171.3 L 737.2,167.0 L 742.0,162.9 L 746.8,159.2 L 751.6,155.6 L 756.4,152.3 L 761.2,149.1 L 766.0,146.0 L 770.8,143.0 L 775.6,140.2 L 780.4,137.4 L 785.2,134.7 L 790.0,132.1 L 794.7,129.6 L 799.5,127.1 L 804.3,124.7 L 809.1,122.4 L 813.9,120.1 L 818.7,117.8 L 823.5,115.6 L 828.3,113.4 L 833.1,111.3 L 837.9,109.2 L 842.7,107.1 L 847.5,105.1 L 852.3,103.1 L 857.1,101.1 L 861.9,99.2 L 866.6,97.3 L 871.4,95.4 L 876.2,93.6 L 881.0,91.7 L 885.8,89.9 L 890.6,88.1 L 895.4,86.3 L 900.2,84.6 L 905.0,82.9" fill="none" stroke="#d62728" stroke-width="2.1"/>
+      <path d="M 515.0,337.1 L 519.8,335.4 L 524.6,333.7 L 529.4,331.9 L 534.2,330.1 L 539.0,328.3 L 543.8,326.4 L 548.6,324.6 L 553.4,322.7 L 558.1,320.8 L 562.9,318.9 L 567.7,316.9 L 572.5,314.9 L 577.3,312.9 L 582.1,310.8 L 586.9,308.7 L 591.7,306.6 L 596.5,304.4 L 601.3,302.2 L 606.1,299.9 L 610.9,297.6 L 615.7,295.3 L 620.5,292.9 L 625.3,290.4 L 630.1,287.9 L 634.8,285.3 L 639.6,282.6 L 644.4,279.8 L 649.2,277.0 L 654.0,274.0 L 658.8,270.9 L 663.6,267.7 L 668.4,264.4 L 673.2,260.8 L 678.0,257.1 L 682.8,253.0 L 687.6,248.7 L 692.4,243.9 L 697.2,238.5 L 702.0,232.0 L 706.8,223.4 L 709.2,216.2 L 710.0,210.0 L 710.8,216.2 L 713.3,223.4 L 718.0,232.0 L 722.8,238.5 L 727.6,243.9 L 732.4,248.7 L 737.2,253.0 L 742.0,257.1 L 746.8,260.8 L 751.6,264.4 L 756.4,267.7 L 761.2,270.9 L 766.0,274.0 L 770.8,277.0 L 775.6,279.8 L 780.4,282.6 L 785.2,285.3 L 790.0,287.9 L 794.7,290.4 L 799.5,292.9 L 804.3,295.3 L 809.1,297.6 L 813.9,299.9 L 818.7,302.2 L 823.5,304.4 L 828.3,306.6 L 833.1,308.7 L 837.9,310.8 L 842.7,312.9 L 847.5,314.9 L 852.3,316.9 L 857.1,318.9 L 861.9,320.8 L 866.6,322.7 L 871.4,324.6 L 876.2,326.4 L 881.0,328.3 L 885.8,330.1 L 890.6,331.9 L 895.4,333.7 L 900.2,335.4 L 905.0,337.1" fill="none" stroke="#d62728" stroke-width="2.1"/>
+
+      <!-- Rough W^{1,p} curve inside cusp -->
+      <path d="M 515.0,291.7 L 519.8,291.6 L 524.6,292.3 L 529.4,293.7 L 534.2,295.3 L 539.0,297.1 L 543.8,298.8 L 548.6,300.2 L 553.4,301.0 L 558.1,301.2 L 562.9,300.6 L 567.7,299.1 L 572.5,296.9 L 577.3,294.0 L 582.1,290.5 L 586.9,286.5 L 591.7,282.3 L 596.5,278.1 L 601.3,273.9 L 606.1,270.1 L 610.9,266.7 L 615.7,263.7 L 620.5,261.3 L 625.3,259.4 L 630.1,258.0 L 634.8,257.0 L 639.6,256.2 L 644.4,255.6 L 649.2,254.9 L 654.0,254.1 L 658.8,253.1 L 663.6,251.6 L 668.4,249.7 L 673.2,247.4 L 678.0,244.5 L 682.8,241.2 L 687.6,237.5 L 692.4,233.3 L 697.2,228.8 L 702.0,223.7 L 706.8,217.6 L 709.2,213.2 L 710.0,210.0 L 710.8,206.8 L 713.3,202.4 L 718.0,196.3 L 722.8,191.2 L 727.6,186.7 L 732.4,182.5 L 737.2,178.8 L 742.0,175.5 L 746.8,172.6 L 751.6,170.3 L 756.4,168.4 L 761.2,166.9 L 766.0,165.9 L 770.8,165.1 L 775.6,164.4 L 780.4,163.8 L 785.2,163.0 L 790.0,162.0 L 794.7,160.6 L 799.5,158.7 L 804.3,156.3 L 809.1,153.3 L 813.9,149.9 L 818.7,146.1 L 823.5,141.9 L 828.3,137.7 L 833.1,133.5 L 837.9,129.5 L 842.7,126.0 L 847.5,123.1 L 852.3,120.9 L 857.1,119.4 L 861.9,118.8 L 866.6,119.0 L 871.4,119.8 L 876.2,121.2 L 881.0,122.9 L 885.8,124.7 L 890.6,126.3 L 895.4,127.7 L 900.2,128.4 L 905.0,128.3" fill="none" stroke="#1d4ed8" stroke-width="2.4"/>
+    </g>
+
+    <!-- Frame axes -->
+    <line x1="515" y1="365" x2="914" y2="365" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arr-dark)"/>
+    <line x1="515" y1="365" x2="515" y2="46" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arr-dark)"/>
+
+    <!-- Vertex dot -->
+    <circle cx="710" cy="210" r="4.8" fill="#d62728" stroke="#ffffff" stroke-width="1.3"/>
+
+    <!-- Labels for (b) -->
+    <text class="txt" x="710" y="76" font-size="13" font-weight="600" fill="#b91c1c" text-anchor="middle">能量禁区 (‖∇u‖<tspan dy="3" font-size="9">p</tspan><tspan dy="-3"> 严禁穿越)</tspan></text>
+    <text class="txt" x="710" y="348" font-size="13" font-weight="600" fill="#b91c1c" text-anchor="middle">能量禁区</text>
+    <text class="math" x="784" y="99" font-size="12.5" fill="#d62728" text-anchor="middle">u(x) + C‖∇u‖<tspan dy="3" font-size="9">p</tspan><tspan dy="-3">|z−x|</tspan><tspan dy="-4" font-size="9">γ</tspan></text>
+    <text class="math" x="784" y="324" font-size="12.5" fill="#d62728" text-anchor="middle">u(x) − C‖∇u‖<tspan dy="3" font-size="9">p</tspan><tspan dy="-3">|z−x|</tspan><tspan dy="-4" font-size="9">γ</tspan></text>
+    <text class="math halo" x="625" y="238" font-size="14" fill="#1d4ed8" text-anchor="end">u(z) ∈ W<tspan dy="-4" font-size="10">1,p</tspan><tspan dy="4"> ⊂ C</tspan><tspan dy="-4" font-size="10">0,γ</tspan></text>
+    <text class="math halo" x="720" y="228" font-size="13" fill="#b91c1c" text-anchor="start">(x, u(x))</text>
+    <text class="math halo" x="822" y="182" font-size="13" fill="#475569" text-anchor="start">γ = 1 − n/p = 0.55</text>
+
+    <text class="math" x="498" y="214" font-size="14" fill="#1e293b" text-anchor="end">u(x)</text>
+    <text class="math" x="498" y="62" font-size="14" fill="#1e293b" text-anchor="end">u(z)</text>
+    <text class="math" x="710" y="388" font-size="14" fill="#1e293b" text-anchor="middle">z − x = 0</text>
+    <text class="math" x="912" y="388" font-size="14" fill="#1e293b" text-anchor="end">z − x</text>
+  </g>
+</svg>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  svg {
+    display: block;
+    margin: auto;
+  }
+  .math {
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-style: italic;
+  }
+  .math-up {
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-style: normal;
+  }
+  .txt {
+    font-family: "PingFang SC", "Microsoft YaHei", "SimSun", sans-serif;
+  }
+  .halo {
+    paint-order: stroke;
+    stroke: #ffffff;
+    stroke-width: 2.5px;
+    stroke-linejoin: round;
+  }
+</style>
+</head>
+<body>
+<svg width="920" height="440" viewBox="0 0 920 440" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Cone shading gradient -->
+    <linearGradient id="coneGrad" x1="15%" y1="30%" x2="85%" y2="70%">
+      <stop offset="0%"   stop-color="#fde68a" stop-opacity="0.72"/>
+      <stop offset="45%"  stop-color="#f59e0b" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#b45309" stop-opacity="0.62"/>
+    </linearGradient>
+    <linearGradient id="coneLowerGrad" x1="15%" y1="30%" x2="85%" y2="70%">
+      <stop offset="0%"   stop-color="#fef3c7" stop-opacity="0.45"/>
+      <stop offset="50%"  stop-color="#f59e0b" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#b45309" stop-opacity="0.42"/>
+    </linearGradient>
+    <marker id="arr-axis" markerWidth="7" markerHeight="7" refX="5.5" refY="2.5" orient="auto">
+      <path d="M0,0 L6.5,2.5 L0,5 L1.5,2.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-red" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+      <path d="M0,0 L8,3.5 L0,7 L2,3.5 z" fill="#d62728"/>
+    </marker>
+    <marker id="arr-blue" markerWidth="7" markerHeight="7" refX="5.5" refY="2.5" orient="auto">
+      <path d="M0,0 L6.5,2.5 L0,5 L1.5,2.5 z" fill="#1d4ed8"/>
+    </marker>
+  </defs>
+
+  <!-- ==================== PANEL (a): Quasilinear Book-Pages Sharing Axis V ==================== -->
+  <text x="235" y="30" text-anchor="middle" font-size="16" font-weight="600" fill="#0f172a" class="txt">
+    (a) 拟线性方程：切平面共轴旋转（退化为单线）
+  </text>
+
+  <!-- Subtle 3D axes behind -->
+  <line x1="159.4" y1="201.3" x2="320.0" y2="273.0" stroke="#94a3b8" stroke-width="1.3" marker-end="url(#arr-axis)"/>
+  <line x1="144.9" y1="263.3" x2="336.3" y2="203.1" stroke="#94a3b8" stroke-width="1.3" marker-end="url(#arr-axis)"/>
+  <line x1="235.0" y1="344.0" x2="235.0" y2="103.2" stroke="#94a3b8" stroke-width="1.3" marker-end="url(#arr-axis)"/>
+
+  <!-- Back halves of 5 book pages (depth-sorted) -->
+  <path d="M 203.2,251.5 L 325.8,143.6 L 302.8,175.3 L 180.1,283.3 Z" fill="rgba(56,189,248,0.16)" stroke="#0284c7" stroke-width="1.1"/>
+  <path d="M 225.7,280.5 L 348.4,172.5 L 302.8,175.3 L 180.1,283.3 Z" fill="rgba(56,189,248,0.16)" stroke="#0284c7" stroke-width="1.1"/>
+  <path d="M 177.1,230.1 L 299.7,122.1 L 302.8,175.3 L 180.1,283.3 Z" fill="rgba(56,189,248,0.16)" stroke="#0284c7" stroke-width="1.1"/>
+  <path d="M 236.3,302.2 L 358.9,194.3 L 302.8,175.3 L 180.1,283.3 Z" fill="rgba(56,189,248,0.16)" stroke="#0284c7" stroke-width="1.1"/>
+  <path d="M 239.7,314.8 L 362.4,206.9 L 302.8,175.3 L 180.1,283.3 Z" fill="rgba(56,189,248,0.16)" stroke="#0284c7" stroke-width="1.1"/>
+
+  <!-- Shared spine axis V (bold red) -->
+  <line x1="167.2" y1="294.7" x2="320.2" y2="160.0" stroke="#d62728" stroke-width="2.8" marker-end="url(#arr-red)"/>
+  <circle cx="235.0" cy="235.0" r="3.6" fill="#0f172a"/>
+
+  <!-- Front halves of 5 book pages (depth-sorted) -->
+  <path d="M 180.1,283.3 L 302.8,175.3 L 243.2,143.8 L 120.5,251.7 Z" fill="rgba(56,189,248,0.18)" stroke="#0284c7" stroke-width="1.1"/>
+  <path d="M 180.1,283.3 L 302.8,175.3 L 246.6,156.4 L 124.0,264.4 Z" fill="rgba(56,189,248,0.18)" stroke="#0284c7" stroke-width="1.1"/>
+  <path d="M 180.1,283.3 L 302.8,175.3 L 305.8,228.5 L 183.2,336.5 Z" fill="rgba(56,189,248,0.18)" stroke="#0284c7" stroke-width="1.1"/>
+  <path d="M 180.1,283.3 L 302.8,175.3 L 257.2,178.2 L 134.5,286.1 Z" fill="rgba(56,189,248,0.18)" stroke="#0284c7" stroke-width="1.1"/>
+  <path d="M 180.1,283.3 L 302.8,175.3 L 279.7,207.1 L 157.1,315.1 Z" fill="rgba(37,99,235,0.22)" stroke="#1d4ed8" stroke-width="1.4"/>
+
+  <!-- Re-stroke visible front portion of spine V for crispness -->
+  <line x1="167.2" y1="294.7" x2="320.2" y2="160.0" stroke="#d62728" stroke-width="2.6" stroke-opacity="0.88" marker-end="url(#arr-red)"/>
+
+  <!-- Axis & math labels for (a) -->
+  <text x="330" y="282" text-anchor="start" font-size="16" fill="#475569" class="math">Δx<tspan dy="4" font-size="11" class="math-up">1</tspan></text>
+  <text x="348" y="198" text-anchor="start" font-size="16" fill="#475569" class="math">Δx<tspan dy="4" font-size="11" class="math-up">2</tspan></text>
+  <text x="235" y="92"  text-anchor="middle" font-size="16" fill="#475569" class="math">Δu</text>
+
+  <text x="328" y="152" text-anchor="start" font-size="16" fill="#d62728" class="math halo">
+    <tspan font-style="normal" font-weight="bold">V</tspan> = (<tspan font-style="normal" font-weight="bold">a</tspan>, c)
+  </text>
+  <text x="155" y="356" text-anchor="middle" font-size="15" fill="#0369a1" class="math-up halo">
+    Π(<tspan class="math">p</tspan>) : Δ<tspan class="math">u</tspan> = <tspan class="math">p · Δx</tspan>
+  </text>
+  <text x="235" y="405" text-anchor="middle" font-size="14" fill="#d62728" class="txt halo">
+    Monge 锥退化为单根特征直线
+  </text>
+
+  <!-- Subtle vertical divider -->
+  <line x1="468" y1="54" x2="468" y2="412" stroke="#e2e8f0" stroke-width="1.2" stroke-dasharray="5,5"/>
+
+  <!-- ==================== PANEL (b): Eikonal Monge Cone & Envelope Tangent Planes ==================== -->
+  <text x="688" y="30" text-anchor="middle" font-size="16" font-weight="600" fill="#0f172a" class="txt">
+    (b) 完全非线性程函方程：切平面族包络 Monge 特征锥
+  </text>
+
+  <!-- Subtle 3D axes behind -->
+  <line x1="601.3" y1="204.8" x2="765.0" y2="278.0" stroke="#94a3b8" stroke-width="1.3" marker-end="url(#arr-axis)"/>
+  <line x1="586.2" y1="269.5" x2="781.3" y2="208.1" stroke="#94a3b8" stroke-width="1.3" marker-end="url(#arr-axis)"/>
+  <line x1="680.0" y1="335.4" x2="680.0" y2="74.0"  stroke="#94a3b8" stroke-width="1.3" marker-end="url(#arr-axis)"/>
+
+  <!-- 1. Back-facing tangent planes (k=3, 4, 5) -->
+  <path d="M 715.4,239.8 L 781.5,119.0 L 724.8,93.7 L 658.7,214.5 Z" fill="rgba(37,99,235,0.12)" stroke="#3b82f6" stroke-width="1.0"/>
+  <path d="M 721.8,223.1 L 706.8,91.2 L 620.0,96.9 L 635.0,228.8 Z" fill="rgba(37,99,235,0.12)" stroke="#3b82f6" stroke-width="1.0"/>
+  <path d="M 686.5,212.7 L 605.3,101.6 L 575.2,132.6 L 656.3,243.7 Z" fill="rgba(37,99,235,0.12)" stroke="#3b82f6" stroke-width="1.0"/>
+
+  <!-- 2. Lower nappe of Monge cone -->
+  <path d="M 680.0,240.0 L 628.1,297.0 L 626.6,298.8 L 625.7,300.8 L 625.2,302.7 L 625.2,304.6 L 625.7,306.6 L 626.7,308.5 L 628.2,310.4 L 630.1,312.2 L 632.5,313.9 L 635.4,315.6 L 638.6,317.1 L 642.2,318.5 L 646.1,319.8 L 650.4,320.9 L 654.9,321.9 L 659.6,322.7 L 664.6,323.3 L 669.6,323.8 L 674.8,324.1 L 680.0,324.2 L 685.2,324.1 L 690.4,323.8 L 695.4,323.3 L 700.4,322.7 L 705.1,321.9 L 709.6,320.9 L 713.9,319.8 L 717.8,318.5 L 721.4,317.1 L 724.6,315.6 L 727.5,313.9 L 729.9,312.2 L 731.8,310.4 L 733.3,308.5 L 734.3,306.6 L 734.8,304.6 L 734.8,302.7 L 734.3,300.8 L 733.4,298.8 L 731.9,297.0 L 680.0,240.0 Z"
+        fill="url(#coneLowerGrad)" stroke="#d97706" stroke-width="1.2"/>
+  <path d="M 731.9,297.0 L 730.7,295.8 L 729.3,294.6 L 727.8,293.5 L 726.0,292.4 L 724.0,291.3 L 721.9,290.3 L 719.6,289.4 L 717.2,288.5 L 714.6,287.7 L 711.9,286.9 L 709.1,286.2 L 706.2,285.5 L 703.1,285.0 L 700.0,284.5 L 696.8,284.0 L 693.5,283.7 L 690.2,283.4 L 686.8,283.2 L 683.4,283.1 L 680.0,283.0 L 676.6,283.1 L 673.2,283.2 L 669.8,283.4 L 666.5,283.7 L 663.2,284.0 L 660.0,284.5 L 656.9,285.0 L 653.8,285.5 L 650.9,286.2 L 648.1,286.9 L 645.4,287.7 L 642.8,288.5 L 640.4,289.4 L 638.1,290.3 L 636.0,291.3 L 634.0,292.4 L 632.2,293.5 L 630.7,294.6 L 629.3,295.8 L 628.1,297.0"
+        fill="none" stroke="#d97706" stroke-width="1.0" stroke-dasharray="3,3"/>
+
+  <!-- 3. Upper nappe of Monge cone (amber gold translucent) -->
+  <!-- Back interior cap -->
+  <path d="M 772.7,138.3 L 775.3,134.9 L 777.1,131.5 L 777.9,128.0 L 777.9,124.6 L 777.0,121.1 L 775.2,117.7 L 772.5,114.3 L 769.0,111.1 L 764.8,108.0 L 759.7,105.1 L 753.9,102.3 L 747.5,99.8 L 740.5,97.5 L 732.9,95.5 L 724.8,93.8 L 716.3,92.3 L 707.6,91.2 L 698.5,90.4 L 689.3,89.9 L 680.0,89.7 L 670.7,89.9 L 661.5,90.4 L 652.4,91.2 L 643.7,92.3 L 635.2,93.8 L 627.1,95.5 L 619.5,97.5 L 612.5,99.8 L 606.1,102.3 L 600.3,105.1 L 595.2,108.0 L 591.0,111.1 L 587.5,114.3 L 584.8,117.7 L 583.0,121.1 L 582.1,124.6 L 582.1,128.0 L 582.9,131.5 L 584.7,134.9 L 587.3,138.3 Z"
+        fill="rgba(253,230,138,0.35)" stroke="#d97706" stroke-width="1.2"/>
+  <!-- Outer upper cone surface -->
+  <path d="M 680.0,240.0 L 587.3,138.3 L 589.4,140.4 L 591.9,142.5 L 594.7,144.5 L 597.9,146.5 L 601.4,148.3 L 605.1,150.1 L 609.2,151.8 L 613.6,153.4 L 618.2,154.9 L 623.0,156.3 L 628.0,157.5 L 633.3,158.7 L 638.7,159.7 L 644.3,160.6 L 650.1,161.4 L 655.9,162.0 L 661.9,162.5 L 667.9,162.8 L 673.9,163.1 L 680.0,163.1 L 686.1,163.1 L 692.1,162.8 L 698.1,162.5 L 704.1,162.0 L 709.9,161.4 L 715.7,160.6 L 721.3,159.7 L 726.7,158.7 L 732.0,157.5 L 737.0,156.3 L 741.8,154.9 L 746.4,153.4 L 750.8,151.8 L 754.9,150.1 L 758.6,148.3 L 762.1,146.5 L 765.3,144.5 L 768.1,142.5 L 770.6,140.4 L 772.7,138.3 L 680.0,240.0 Z"
+        fill="url(#coneGrad)" stroke="#b45309" stroke-width="1.5"/>
+  <!-- Mid latitude ring -->
+  <path d="M 633.6,189.1 L 635.1,190.6 L 636.9,191.9 L 638.9,193.2 L 641.3,194.5 L 643.9,195.6 L 646.8,196.7 L 649.9,197.7 L 653.2,198.6 L 656.7,199.3 L 660.3,200.0 L 664.1,200.6 L 668.0,201.0 L 671.9,201.3 L 675.9,201.5 L 680.0,201.6 L 684.1,201.5 L 688.1,201.3 L 692.0,201.0 L 695.9,200.6 L 699.7,200.0 L 703.3,199.3 L 706.8,198.6 L 710.1,197.7 L 713.2,196.7 L 716.1,195.6 L 718.7,194.5 L 721.1,193.2 L 723.1,191.9 L 724.9,190.6 L 726.4,189.1"
+        fill="none" stroke="#b45309" stroke-width="0.9" stroke-opacity="0.5"/>
+
+  <!-- 4. Front-facing tangent planes (k=2, 6, and highlighted k=1) -->
+  <path d="M 673.5,246.1 L 754.7,157.1 L 784.8,126.0 L 703.7,215.0 Z" fill="rgba(37,99,235,0.16)" stroke="#2563eb" stroke-width="1.1"/>
+  <path d="M 644.6,218.9 L 578.5,139.7 L 635.2,165.0 L 701.3,244.2 Z" fill="rgba(37,99,235,0.16)" stroke="#2563eb" stroke-width="1.1"/>
+  <!-- Highlighted tangent plane Pi(p0) at phi=-30 deg -->
+  <path d="M 638.2,235.6 L 653.2,167.4 L 740.0,161.7 L 725.0,229.9 Z" fill="rgba(37,99,235,0.26)" stroke="#1d4ed8" stroke-width="2.2"/>
+
+  <!-- Tangency generator line v_Monge(p0) in bright red -->
+  <line x1="680.0" y1="240.0" x2="696.6" y2="164.5" stroke="#d62728" stroke-width="2.8" marker-end="url(#arr-red)"/>
+  <circle cx="680.0" cy="240.0" r="3.8" fill="#0f172a"/>
+
+  <!-- Upper-right Cotangent Slope Circle Inset S_{(x0,u0)} = {|p| = n(x0)} (absolute coords) -->
+  <circle cx="845" cy="118" r="44" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1"/>
+  <line x1="809" y1="118" x2="881" y2="118" stroke="#94a3b8" stroke-width="0.9"/>
+  <line x1="845" y1="154" x2="845" y2="82"  stroke="#94a3b8" stroke-width="0.9"/>
+  <circle cx="845" cy="118" r="28" fill="rgba(37,99,235,0.08)" stroke="#2563eb" stroke-width="1.7"/>
+  <line x1="845" y1="118" x2="867.5" y2="131.0" stroke="#d62728" stroke-width="1.8" marker-end="url(#arr-red)"/>
+  <circle cx="869.2" cy="132.0" r="2.8" fill="#d62728"/>
+  <text x="872" y="143" text-anchor="start" font-size="13" fill="#d62728" class="math">p<tspan dy="3" font-size="10" class="math-up">0</tspan></text>
+  <text x="845" y="64"  text-anchor="middle" font-size="13" fill="#1e3a8a" class="math">S<tspan dy="3" font-size="10" class="math-up">(x<tspan dy="2" font-size="8">0</tspan><tspan dy="-2">,u</tspan><tspan dy="2" font-size="8">0</tspan><tspan dy="-2">)</tspan></tspan></text>
+  <text x="845" y="180" text-anchor="middle" font-size="13" fill="#2563eb" class="math-up">|p| = n(x<tspan dy="3" font-size="10">0</tspan><tspan dy="-3">)</tspan></text>
+
+  <!-- Axis & math labels for (b) -->
+  <text x="774" y="286" text-anchor="start" font-size="16" fill="#475569" class="math">Δx<tspan dy="4" font-size="11" class="math-up">1</tspan></text>
+  <text x="790" y="210" text-anchor="start" font-size="16" fill="#475569" class="math">Δx<tspan dy="4" font-size="11" class="math-up">2</tspan></text>
+  <text x="680" y="63"  text-anchor="middle" font-size="16" fill="#475569" class="math">Δu</text>
+
+  <text x="662" y="259" text-anchor="end" font-size="14" fill="#0f172a" class="math-up halo">(x<tspan dy="3" font-size="10">0</tspan><tspan dy="-3">, u</tspan><tspan dy="3" font-size="10">0</tspan><tspan dy="-3">)</tspan></text>
+  <text x="568" y="196" text-anchor="end" font-size="16" fill="#b45309" class="math halo">
+    K<tspan dy="4" font-size="11" class="math-up">(x<tspan dy="2" font-size="9">0</tspan><tspan dy="-2">,u</tspan><tspan dy="2" font-size="9">0</tspan><tspan dy="-2">)</tspan></tspan>
+  </text>
+  <text x="746" y="182" text-anchor="start" font-size="15" fill="#1d4ed8" class="math-up halo">Π(<tspan class="math">p</tspan><tspan dy="3" font-size="11">0</tspan><tspan dy="-3">)</tspan></text>
+  <text x="702" y="376" text-anchor="middle" font-size="15" fill="#d62728" class="math">
+    <tspan font-style="normal" font-weight="bold">v</tspan><tspan dy="4" font-size="11" class="math-up">Monge</tspan><tspan dy="-4">(p</tspan><tspan dy="3" font-size="11" class="math-up">0</tspan><tspan dy="-3">) = (∇</tspan><tspan dy="3" font-size="11">p</tspan><tspan dy="-3">F, p</tspan><tspan dy="3" font-size="11" class="math-up">0</tspan><tspan dy="-3">·∇</tspan><tspan dy="3" font-size="11">p</tspan><tspan dy="-3">F)</tspan>
+  </text>
+  <path d="M 702,358 Q 710,300 693,204" fill="none" stroke="#d62728" stroke-width="1.1" stroke-dasharray="3,3" marker-end="url(#arr-red)"/>
+</svg>
+</body>
+</html>

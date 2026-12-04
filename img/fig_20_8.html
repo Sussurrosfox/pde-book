@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  svg {
+    display: block;
+    margin: auto;
+  }
+  .math {
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-style: italic;
+  }
+  .math-up {
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-style: normal;
+  }
+  .txt {
+    font-family: "PingFang SC", "Microsoft YaHei", "SimSun", sans-serif;
+  }
+  .halo {
+    paint-order: stroke;
+    stroke: #ffffff;
+    stroke-width: 4px;
+    stroke-linejoin: round;
+  }
+  .halo-sm {
+    paint-order: stroke;
+    stroke: #ffffff;
+    stroke-width: 3px;
+    stroke-linejoin: round;
+  }
+</style>
+</head>
+<body>
+<svg width="940" height="475" viewBox="0 0 940 475" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="planeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563eb" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#2563eb" stop-opacity="0.16"/>
+    </linearGradient>
+    <marker id="arr-blue" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 L1.8,3 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-green" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 L1.8,3 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-red" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 L1.8,3 z" fill="#d62728"/>
+    </marker>
+    <marker id="arr-amber" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 L1.8,3 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-gray" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 L1.8,3 z" fill="#64748b"/>
+    </marker>
+    <marker id="arr-red-start" markerWidth="7" markerHeight="7" refX="1.5" refY="3" orient="auto">
+      <path d="M7,0 L0,3 L7,6 L5.2,3 z" fill="#d62728"/>
+    </marker>
+  </defs>
+
+  <!-- Panel titles -->
+  <text class="txt" x="230" y="28" font-size="15.5" font-weight="600" fill="#1e293b" text-anchor="middle">(a) 同位棋盘格病灶 vs MAC 交错网格拓扑</text>
+  <text class="txt" x="695" y="28" font-size="15.5" font-weight="600" fill="#1e293b" text-anchor="middle">(b) Chorin–Temam 算子分裂正交投影几何</text>
+
+  <!-- Divider -->
+  <line x1="452" y1="18" x2="452" y2="458" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="5,4"/>
+
+  <!-- ==================== PANEL (a) TOP: Collocated Checkerboard ==================== -->
+  <rect x="22" y="42" width="416" height="158" rx="8" fill="#fafbfc" stroke="#e2e8f0" stroke-width="1.3"/>
+  <text class="txt" x="36" y="61" font-size="13" font-weight="600" fill="#475569">同位网格（Collocated）伪压力病灶</text>
+
+  <!-- 4x4 grid lines: x = 64, 104, 144, 184; y = 78, 110, 142, 174 -->
+  <g stroke="#cbd5e1" stroke-width="1.2">
+    <line x1="64" y1="78" x2="184" y2="78"/>
+    <line x1="64" y1="110" x2="184" y2="110"/>
+    <line x1="64" y1="142" x2="184" y2="142"/>
+    <line x1="64" y1="174" x2="184" y2="174"/>
+    <line x1="64" y1="78" x2="64" y2="174"/>
+    <line x1="104" y1="78" x2="104" y2="174"/>
+    <line x1="144" y1="78" x2="144" y2="174"/>
+    <line x1="184" y1="78" x2="184" y2="174"/>
+  </g>
+
+  <!-- Checkerboard nodes: +1 red (#d62728), -1 blue (#2563eb) -->
+  <!-- Row 0 (y=78) -->
+  <circle cx="64"  cy="78" r="5.2" fill="#d62728"/>
+  <circle cx="104" cy="78" r="5.2" fill="#2563eb"/>
+  <circle cx="144" cy="78" r="5.2" fill="#d62728"/>
+  <circle cx="184" cy="78" r="5.2" fill="#2563eb"/>
+  <!-- Row 1 (y=110) -->
+  <circle cx="64"  cy="110" r="5.2" fill="#2563eb"/>
+  <circle cx="104" cy="110" r="5.2" fill="#d62728"/>
+  <circle cx="144" cy="110" r="5.2" fill="#2563eb"/>
+  <circle cx="184" cy="110" r="5.2" fill="#d62728"/>
+  <!-- Row 2 (y=142) -->
+  <circle cx="64"  cy="142" r="5.2" fill="#d62728"/>
+  <circle cx="104" cy="142" r="5.2" fill="#2563eb"/>
+  <circle cx="144" cy="142" r="5.2" fill="#d62728"/>
+  <circle cx="184" cy="142" r="5.2" fill="#2563eb"/>
+  <!-- Row 3 (y=174) -->
+  <circle cx="64"  cy="174" r="5.2" fill="#2563eb"/>
+  <circle cx="104" cy="174" r="5.2" fill="#d62728"/>
+  <circle cx="144" cy="174" r="5.2" fill="#2563eb"/>
+  <circle cx="184" cy="174" r="5.2" fill="#d62728"/>
+
+  <!-- Highlight rings on (i-1, j) = (64, 142) and (i+1, j) = (144, 142) -->
+  <circle cx="64"  cy="142" r="8.5" fill="none" stroke="#d62728" stroke-width="1.6"/>
+  <circle cx="144" cy="142" r="8.5" fill="none" stroke="#d62728" stroke-width="1.6"/>
+  <!-- Dashed central-difference skip arc -->
+  <path d="M 67,133 Q 104,113 141,133" fill="none" stroke="#d62728" stroke-width="1.7" stroke-dasharray="4,3" marker-end="url(#arr-red)"/>
+  <text class="math" x="64"  y="191" font-size="12.5" fill="#475569" text-anchor="middle">i−1</text>
+  <text class="math" x="104" y="191" font-size="12.5" fill="#475569" text-anchor="middle">i</text>
+  <text class="math" x="144" y="191" font-size="12.5" fill="#475569" text-anchor="middle">i+1</text>
+
+  <!-- Right annotations for collocated failure -->
+  <text class="math" x="214" y="88" font-size="15.5" fill="#1e293b">p<tspan class="math" dy="4" font-size="11.5">i,j</tspan><tspan dy="-4"> = (−1)</tspan><tspan dy="-6" font-size="11.5">i+j</tspan><tspan dy="6"> ∈ </tspan><tspan class="math-up">ker(</tspan>G<tspan dy="4" font-size="11.5">c</tspan><tspan class="math-up" dy="-4">)</tspan></text>
+  <text class="math" x="214" y="124" font-size="15" fill="#d62728">(p<tspan dy="4" font-size="11">i+1,j</tspan><tspan dy="-4"> − p</tspan><tspan dy="4" font-size="11">i−1,j</tspan><tspan dy="-4">) / (2h) ≡ 0</tspan></text>
+  <text class="txt" x="214" y="156" font-size="13" font-weight="600" fill="#d62728">奇偶脱钩幽灵零模</text>
+  <text class="txt" x="214" y="177" font-size="12" fill="#64748b">（中心差分跨格漏检高频棋盘格）</text>
+
+  <!-- ==================== PANEL (a) BOTTOM: MAC Staggered Grid ==================== -->
+  <rect x="22" y="212" width="416" height="248" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text class="txt" x="36" y="232" font-size="13" font-weight="600" fill="#003324">Harlow–Welch MAC 交错网格控制体</text>
+
+  <!-- 2x2 MAC cells: x = 98, 184, 270; y = 250, 328, 406 (cell 86x78) -->
+  <!-- Highlight primary cell (i,j): x in [98, 184], y in [328, 406] -->
+  <rect x="98" y="328" width="86" height="78" fill="rgba(217,119,6,0.08)" stroke="none"/>
+  <!-- Neighbor cells outline -->
+  <g stroke="#94a3b8" stroke-width="1.4" fill="none">
+    <rect x="98"  y="250" width="86" height="78"/>
+    <rect x="184" y="250" width="86" height="78"/>
+    <rect x="184" y="328" width="86" height="78"/>
+  </g>
+  <!-- Primary cell bold border -->
+  <rect x="98" y="328" width="86" height="78" fill="none" stroke="#003324" stroke-width="2.1"/>
+
+  <!-- Coupling arc between p_{i,j} (141, 367) and p_{i+1,j} (227, 367) -->
+  <path d="M 146,374 Q 184,399 222,374" fill="none" stroke="#d62728" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+  <!-- Pressure nodes (cell centers): (141, 367), (227, 367), (141, 289), (227, 289) -->
+  <g fill="#d97706" stroke="#78350f" stroke-width="1.3">
+    <circle cx="141" cy="367" r="5.2"/>
+    <circle cx="227" cy="367" r="5.2"/>
+    <circle cx="141" cy="289" r="4.5"/>
+    <circle cx="227" cy="289" r="4.5"/>
+  </g>
+
+  <!-- Horizontal u velocity arrows (vertical edge midpoints) -->
+  <g stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-blue)">
+    <line x1="82"  y1="367" x2="112" y2="367"/>
+    <line x1="168" y1="367" x2="198" y2="367"/>
+    <line x1="254" y1="367" x2="282" y2="367"/>
+    <line x1="168" y1="289" x2="198" y2="289"/>
+  </g>
+
+  <!-- Vertical v velocity arrows (horizontal edge midpoints) -->
+  <g stroke="#059669" stroke-width="2.2" marker-end="url(#arr-green)">
+    <line x1="141" y1="421" x2="141" y2="391"/>
+    <line x1="141" y1="343" x2="141" y2="313"/>
+    <line x1="141" y1="265" x2="141" y2="235"/>
+    <line x1="227" y1="343" x2="227" y2="313"/>
+  </g>
+
+  <!-- MAC mathematical labels -->
+  <text class="math halo-sm" x="141" y="386" font-size="14" fill="#92400e" text-anchor="middle">p<tspan dy="4" font-size="10">i,j</tspan></text>
+  <text class="math halo-sm" x="232" y="386" font-size="14" fill="#92400e" text-anchor="middle">p<tspan dy="4" font-size="10">i+1,j</tspan></text>
+  <text class="math halo-sm" x="141" y="276" font-size="13.5" fill="#92400e" text-anchor="middle">p<tspan dy="4" font-size="9.5">i,j+1</tspan></text>
+
+  <text class="math halo-sm" x="78"  y="371" font-size="13.5" fill="#2563eb" text-anchor="end">u<tspan dy="4" font-size="9.5">i−1/2,j</tspan></text>
+  <text class="math halo-sm" x="184" y="352" font-size="13.5" fill="#2563eb" text-anchor="middle">u<tspan dy="4" font-size="9.5">i+1/2,j</tspan></text>
+  <text class="math halo-sm" x="141" y="438" font-size="13.5" fill="#059669" text-anchor="middle">v<tspan dy="4" font-size="9.5">i,j−1/2</tspan></text>
+  <text class="math halo-sm" x="150" y="319" font-size="13.5" fill="#059669" text-anchor="start">v<tspan dy="4" font-size="9.5">i,j+1/2</tspan></text>
+
+  <!-- Right-side topology equations & legend -->
+  <text class="math-up" x="294" y="275" font-size="14.5" fill="#003324" font-weight="600">div<tspan dy="4" font-size="10.5">h</tspan><tspan dy="-4"> = −(grad</tspan><tspan dy="4" font-size="10.5">h</tspan><tspan dy="-4">)</tspan><tspan dy="-6" font-size="10.5">T</tspan></text>
+  <text class="math" x="294" y="305" font-size="13.5" fill="#1e293b">⟨∇<tspan dy="3" font-size="10">h</tspan><tspan dy="-3">p, </tspan><tspan font-weight="bold">u</tspan><tspan dy="3" font-size="10">h</tspan><tspan dy="-3">⟩</tspan><tspan dy="3" font-size="10">h</tspan></text>
+  <text class="math" x="300" y="328" font-size="13.5" fill="#1e293b">= −⟨p, ∇<tspan dy="3" font-size="10">h</tspan><tspan dy="-3">·</tspan><tspan font-weight="bold">u</tspan><tspan dy="3" font-size="10">h</tspan><tspan dy="-3">⟩</tspan><tspan dy="3" font-size="10">h</tspan><tspan dy="-3"> = 0</tspan></text>
+
+  <!-- Compact Legend -->
+  <g transform="translate(296, 355)">
+    <circle cx="8" cy="6" r="4.5" fill="#d97706" stroke="#78350f" stroke-width="1.2"/>
+    <text class="txt" x="24" y="10" font-size="12" fill="#475569">压力 <tspan class="math" fill="#92400e">p</tspan>（体心）</text>
+    <line x1="0" y1="28" x2="15" y2="28" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-blue)"/>
+    <text class="txt" x="24" y="32" font-size="12" fill="#475569">通量 <tspan class="math" fill="#2563eb">u</tspan>（竖边）</text>
+    <line x1="8" y1="58" x2="8" y2="43" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
+    <text class="txt" x="24" y="54" font-size="12" fill="#475569">通量 <tspan class="math" fill="#059669">v</tspan>（横边）</text>
+  </g>
+
+  <!-- ==================== PANEL (b): Chorin-Temam Hodge Projection ==================== -->
+  <!-- Direct sum formula badge -->
+  <text class="math" x="515" y="76" font-size="16" fill="#1e293b">L<tspan dy="-6" font-size="11">2</tspan><tspan dy="6">(Ω) = H</tspan><tspan dy="4" font-size="11">h</tspan><tspan dy="-4"> ⊕ G</tspan><tspan dy="4" font-size="11">h</tspan></text>
+
+  <!-- Orthogonal complement G_h axis (below plane part) -->
+  <line x1="769.8" y1="310.1" x2="769.8" y2="261.8" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+  <!-- Discrete divergence-free subspace H_h plane -->
+  <polygon points="584.0,413.8 914.0,321.4 806.0,206.2 476.0,298.6" fill="url(#planeGrad)" stroke="#2563eb" stroke-width="1.9"/>
+
+  <!-- Grid lines on H_h plane (exact Mathematica coordinates) -->
+  <g stroke="#93c5fd" stroke-width="0.9" opacity="0.75">
+    <line x1="639.0" y1="398.4" x2="531.0" y2="283.2"/>
+    <line x1="694.0" y1="383.0" x2="586.0" y2="267.8"/>
+    <line x1="749.0" y1="367.6" x2="641.0" y2="252.4"/>
+    <line x1="804.0" y1="352.2" x2="696.0" y2="237.0"/>
+    <line x1="859.0" y1="336.8" x2="751.0" y2="221.6"/>
+    <line x1="566.0" y1="394.6" x2="896.0" y2="302.2"/>
+    <line x1="548.0" y1="375.4" x2="878.0" y2="283.0"/>
+    <line x1="530.0" y1="356.2" x2="860.0" y2="263.8"/>
+    <line x1="512.0" y1="337.0" x2="842.0" y2="244.6"/>
+    <line x1="494.0" y1="317.8" x2="824.0" y2="225.4"/>
+  </g>
+
+  <!-- G_h normal axis above H_h -->
+  <line x1="769.8" y1="261.8" x2="769.8" y2="86.0" stroke="#64748b" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#arr-gray)"/>
+
+  <!-- Line connecting u^m and u^{m+1} inside H_h -->
+  <line x1="600.25" y1="363.8" x2="769.75" y2="261.8" stroke="#003324" stroke-width="1.6" stroke-dasharray="4,3" opacity="0.7"/>
+
+  <!-- Exact 3D projected right-angle symbol at u^{m+1} -->
+  <polyline points="751.2,273.0 751.2,244.2 769.8,233.1" fill="none" stroke="#d62728" stroke-width="1.7"/>
+
+  <!-- Prediction step curved path u^m -> u^* -->
+  <path d="M 600.25,363.8 L 604.67,345.74 L 609.20,327.84 L 613.92,310.24 L 618.93,293.10 L 624.31,276.54 L 630.15,260.70 L 636.50,245.66 L 643.42,231.51 L 650.94,218.31 L 659.10,206.10 L 667.89,194.88 L 677.32,184.66 L 687.35,175.38 L 697.95,167.00 L 709.06,159.42 L 720.63,152.55 L 732.57,146.26 L 744.80,140.44 L 757.22,134.91 L 765.50,131.35"
+        fill="none" stroke="#d97706" stroke-width="2.4" stroke-dasharray="6,3" marker-end="url(#arr-amber)"/>
+
+  <!-- Projection step vertical orthogonal arrow u^* -> u^{m+1} -->
+  <line x1="769.75" y1="134.5" x2="769.75" y2="255.0" stroke="#d62728" stroke-width="2.5" marker-end="url(#arr-red)"/>
+
+  <!-- Key points -->
+  <circle cx="600.25" cy="363.8" r="5.0" fill="#003324" stroke="#ffffff" stroke-width="1.3"/>
+  <circle cx="769.75" cy="129.55" r="5.2" fill="#d97706" stroke="#ffffff" stroke-width="1.3"/>
+  <circle cx="769.75" cy="261.8" r="5.0" fill="#003324" stroke="#ffffff" stroke-width="1.3"/>
+
+  <!-- Labels for Panel (b) -->
+  <text class="math halo" x="588" y="385" font-size="17" font-weight="bold" fill="#003324" text-anchor="middle">u<tspan dy="-6" font-size="11.5" font-weight="normal">m</tspan></text>
+
+  <text class="math halo" x="769.8" y="114" font-size="17" font-weight="bold" fill="#b45309" text-anchor="middle">u<tspan dy="-6" font-size="13">*</tspan></text>
+  <text class="txt halo" x="625" y="190" font-size="13" font-weight="600" fill="#b45309" text-anchor="end">预测步 (20.35a)</text>
+  <text class="math halo" x="625" y="210" font-size="13.5" fill="#b45309" text-anchor="end">∇<tspan dy="3" font-size="10">h</tspan><tspan dy="-3">·</tspan><tspan font-weight="bold">u</tspan><tspan dy="-5" font-size="10">*</tspan><tspan dy="5"> ≠ 0</tspan></text>
+
+  <text class="txt halo" x="783" y="150" font-size="13" font-weight="600" fill="#d62728">投影步 (20.35b)</text>
+  <text class="math halo" x="783" y="172" font-size="14.5" fill="#d62728">−Δt ∇<tspan dy="3" font-size="10">h</tspan><tspan dy="-3"> p</tspan><tspan dy="-6" font-size="10">m+1</tspan></text>
+  <text class="math halo" x="783" y="194" font-size="12.5" fill="#64748b">Δ<tspan dy="3" font-size="9.5">h</tspan><tspan dy="-3"> p</tspan><tspan dy="-5" font-size="9.5">m+1</tspan><tspan dy="5"> = (1/Δt) ∇</tspan><tspan dy="3" font-size="9.5">h</tspan><tspan dy="-3">·</tspan><tspan font-weight="bold">u</tspan><tspan dy="-5" font-size="9.5">*</tspan></text>
+
+  <text class="math halo" x="786" y="280" font-size="15.5" font-weight="bold" fill="#003324">u<tspan dy="-6" font-size="11" font-weight="normal">m+1</tspan><tspan dy="6" font-weight="normal"> = ℙ</tspan><tspan dy="3" font-size="10.5" font-weight="normal">h</tspan><tspan dy="-3" font-weight="bold">u</tspan><tspan dy="-5" font-size="10.5" font-weight="normal">*</tspan></text>
+
+  <text class="math halo" x="769.8" y="74" font-size="14.5" fill="#475569" text-anchor="middle">G<tspan dy="3" font-size="10.5">h</tspan><tspan dy="-3"> = ∇</tspan><tspan dy="3" font-size="10.5">h</tspan><tspan dy="-3"> H</tspan><tspan dy="-5" font-size="10.5">1</tspan></text>
+
+  <text class="txt halo" x="695" y="440" font-size="13.5" fill="#1e293b" text-anchor="middle">无散子空间 <tspan class="math" fill="#2563eb">H<tspan dy="3" font-size="10">h</tspan><tspan dy="-3"> = L</tspan><tspan dy="-6" font-size="10">2</tspan><tspan dx="-5" dy="10" font-size="10">σ</tspan><tspan dy="-4"> (∇</tspan><tspan dy="3" font-size="10">h</tspan><tspan dy="-3">·</tspan><tspan font-weight="bold">u</tspan><tspan dy="3" font-size="10">h</tspan><tspan dy="-3"> = 0)</tspan></tspan></text>
+</svg>
+</body>
+</html>

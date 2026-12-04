@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  svg {
+    display: block;
+    margin: auto;
+  }
+  .math {
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-style: italic;
+  }
+  .math-up {
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-style: normal;
+  }
+  .txt {
+    font-family: "PingFang SC", "Microsoft YaHei", "SimSun", sans-serif;
+  }
+  .halo {
+    paint-order: stroke;
+    stroke: #ffffff;
+    stroke-width: 2.2px;
+    stroke-linejoin: round;
+  }
+</style>
+</head>
+<body>
+<svg width="940" height="480" viewBox="0 0 940 480" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arr-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 L2,3 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-red" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 L2,3 z" fill="#d62728"/>
+    </marker>
+    <marker id="arr-emerald" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 L2,3 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-slate" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 L2,3 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arr-slate-rev" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto">
+      <path d="M7,0 L0,3 L7,6 L5,3 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arr-red-rev" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto">
+      <path d="M7,0 L0,3 L7,6 L5,3 z" fill="#d62728"/>
+    </marker>
+  </defs>
+
+  <!-- Panel (a) -->
+  <text class="txt" x="22" y="32" font-size="16" font-weight="bold" fill="#1e293b">(a)</text>
+  <text class="math-up" x="470" y="34" font-size="17" fill="#1e293b" text-anchor="middle">∇<tspan font-weight="bold">u</tspan> = <tspan class="math">e</tspan>(<tspan font-weight="bold">u</tspan>) + <tspan class="math">ω</tspan>(<tspan font-weight="bold">u</tspan>)</text>
+
+  <!-- Reference square -->
+  <polygon points="48.0,158.0 108.0,158.0 108.0,98.0 48.0,98.0" fill="rgba(37,99,235,0.06)" stroke="#2563eb" stroke-width="2.1"/>
+  <line x1="68.0" y1="158.0" x2="68.0" y2="98.0" stroke="#2563eb" stroke-width="1.1" opacity="0.65"/>
+  <line x1="88.0" y1="158.0" x2="88.0" y2="98.0" stroke="#2563eb" stroke-width="1.1" opacity="0.65"/>
+  <line x1="48.0" y1="138.0" x2="108.0" y2="138.0" stroke="#2563eb" stroke-width="1.1" opacity="0.65"/>
+  <line x1="48.0" y1="118.0" x2="108.0" y2="118.0" stroke="#2563eb" stroke-width="1.1" opacity="0.65"/>
+
+  <text class="math" x="78" y="84" font-size="15.5" fill="#2563eb" text-anchor="middle">δx</text>
+
+  <!-- Arrow Id + grad u -->
+  <line x1="120" y1="128" x2="165" y2="128" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <text class="math-up" x="142" y="117" font-size="13" fill="#1e293b" text-anchor="middle">Id + ∇<tspan font-weight="bold">u</tspan></text>
+
+  <!-- General deformed -->
+  <polygon points="179.6,156.7 255.4,164.6 284.4,99.3 208.6,91.4" fill="rgba(30,41,59,0.06)" stroke="#1e293b" stroke-width="2.1"/>
+  <line x1="204.8" y1="159.3" x2="233.9" y2="94.0" stroke="#64748b" stroke-width="1.1" opacity="0.65"/>
+  <line x1="230.1" y1="162.0" x2="259.2" y2="96.7" stroke="#64748b" stroke-width="1.1" opacity="0.65"/>
+  <line x1="189.2" y1="134.9" x2="265.1" y2="142.8" stroke="#64748b" stroke-width="1.1" opacity="0.65"/>
+  <line x1="198.9" y1="113.2" x2="274.8" y2="121.1" stroke="#64748b" stroke-width="1.1" opacity="0.65"/>
+
+  <text class="math-up" x="232" y="76" font-size="15" fill="#1e293b" text-anchor="middle">(Id + ∇<tspan font-weight="bold">u</tspan>)<tspan class="math">δx</tspan></text>
+
+  <text class="math-up" x="322" y="136" font-size="22" fill="#1e293b" text-anchor="middle">=</text>
+
+  <!-- Symmetric strain e(u) -->
+  <polygon points="368.8,165.9 444.6,155.4 455.2,90.1 379.4,100.6" fill="rgba(214,39,40,0.07)" stroke="#d62728" stroke-width="2.1"/>
+  <line x1="394.1" y1="162.4" x2="404.6" y2="97.1" stroke="#d62728" stroke-width="1.1" opacity="0.65"/>
+  <line x1="419.4" y1="158.9" x2="429.9" y2="93.6" stroke="#d62728" stroke-width="1.1" opacity="0.65"/>
+  <line x1="372.3" y1="144.2" x2="448.2" y2="133.6" stroke="#d62728" stroke-width="1.1" opacity="0.65"/>
+  <line x1="375.8" y1="122.4" x2="451.7" y2="111.8" stroke="#d62728" stroke-width="1.1" opacity="0.65"/>
+
+  <text class="math" x="412" y="76" font-size="16" fill="#d62728" text-anchor="middle">e(<tspan class="math-up" font-weight="bold">u</tspan>)</text>
+  <text class="txt" x="412" y="190" font-size="12.5" fill="#d62728" text-anchor="middle">对称应变 · 势能 &gt; 0</text>
+
+  <!-- Split arrows to iso + dev -->
+  <path d="M 468,118 Q 502,90 542,88" fill="none" stroke="#d97706" stroke-width="1.5" marker-end="url(#arr-slate)"/>
+  <path d="M 468,140 Q 502,172 542,174" fill="none" stroke="#d62728" stroke-width="1.5" marker-end="url(#arr-red)"/>
+
+  <!-- Isotropic + Deviatoric -->
+  <polygon points="558.5,109.5 605.5,109.5 605.5,62.5 558.5,62.5" fill="rgba(217,119,6,0.08)" stroke="#d97706" stroke-width="2.1"/>
+  <line x1="574.2" y1="109.5" x2="574.2" y2="62.5" stroke="#d97706" stroke-width="1.1" opacity="0.65"/>
+  <line x1="589.8" y1="109.5" x2="589.8" y2="62.5" stroke="#d97706" stroke-width="1.1" opacity="0.65"/>
+  <line x1="558.5" y1="93.8" x2="605.5" y2="93.8" stroke="#d97706" stroke-width="1.1" opacity="0.65"/>
+  <line x1="558.5" y1="78.2" x2="605.5" y2="78.2" stroke="#d97706" stroke-width="1.1" opacity="0.65"/>
+
+  <text class="math-up" x="615" y="90" font-size="14" fill="#d97706" text-anchor="start">(∇·<tspan font-weight="bold">u</tspan>/<tspan class="math">n</tspan>) <tspan class="math">I</tspan></text>
+  <text class="txt" x="615" y="106" font-size="11.5" fill="#d97706" text-anchor="start">各向同性膨胀</text>
+
+  <polygon points="556.7,195.8 600.2,188.7 607.3,152.2 563.8,159.3" fill="rgba(214,39,40,0.07)" stroke="#d62728" stroke-width="2.1"/>
+  <line x1="571.2" y1="193.4" x2="578.3" y2="156.9" stroke="#d62728" stroke-width="1.1" opacity="0.65"/>
+  <line x1="585.7" y1="191.1" x2="592.8" y2="154.6" stroke="#d62728" stroke-width="1.1" opacity="0.65"/>
+  <line x1="559.1" y1="183.6" x2="602.6" y2="176.6" stroke="#d62728" stroke-width="1.1" opacity="0.65"/>
+  <line x1="561.4" y1="171.4" x2="604.9" y2="164.4" stroke="#d62728" stroke-width="1.1" opacity="0.65"/>
+
+  <text class="math" x="615" y="176" font-size="14" fill="#d62728" text-anchor="start">e<tspan dy="-5" font-size="10">dev</tspan><tspan dy="5">(</tspan><tspan class="math-up" font-weight="bold">u</tspan>)</text>
+  <text class="txt" x="615" y="192" font-size="11.5" fill="#d62728" text-anchor="start">纯菱形剪切</text>
+
+  <text class="math-up" x="718" y="136" font-size="22" fill="#1e293b" text-anchor="middle">+</text>
+
+  <!-- Rigid rotation omega(u) -->
+  <polygon points="772.2,165.5 829.5,147.8 811.8,90.5 754.5,108.2" fill="rgba(100,116,139,0.08)" stroke="#475569" stroke-width="2.1"/>
+  <line x1="791.3" y1="159.6" x2="773.6" y2="102.3" stroke="#64748b" stroke-width="1.1" opacity="0.65"/>
+  <line x1="810.4" y1="153.7" x2="792.7" y2="96.4" stroke="#64748b" stroke-width="1.1" opacity="0.65"/>
+  <line x1="766.3" y1="146.4" x2="823.6" y2="128.7" stroke="#64748b" stroke-width="1.1" opacity="0.65"/>
+  <line x1="760.4" y1="127.3" x2="817.7" y2="109.6" stroke="#64748b" stroke-width="1.1" opacity="0.65"/>
+
+  <path d="M 838,140 A 44,44 0 0,0 822,94" fill="none" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <text class="math" x="844" y="114" font-size="14" fill="#2563eb">θ</text>
+  <text class="math" x="792" y="76" font-size="16" fill="#475569" text-anchor="middle">ω(<tspan class="math-up" font-weight="bold">u</tspan>)</text>
+  <text class="txt" x="792" y="190" font-size="12.5" fill="#475569" text-anchor="middle">刚体旋转 · 零应变能</text>
+
+  <!-- Divider -->
+  <line x1="28" y1="224" x2="912" y2="224" stroke="#e2e8f0" stroke-width="1.2"/>
+
+  <!-- Panel (b) -->
+  <text class="txt" x="22" y="252" font-size="16" font-weight="bold" fill="#1e293b">(b)</text>
+
+  <!-- Left: Incompatible 4x2 lattice -->
+  <text class="math-up" x="158" y="274" font-size="14.5" fill="#1e293b" text-anchor="middle">∂<tspan class="math" dy="3" font-size="10.5">k</tspan><tspan class="math" dy="-3">ω</tspan><tspan class="math" dy="3" font-size="10.5">ij</tspan><tspan dy="-3"> = ∂</tspan><tspan class="math" dy="3" font-size="10.5">j</tspan><tspan class="math" dy="-3">e</tspan><tspan class="math" dy="3" font-size="10.5">ik</tspan><tspan dy="-3"> − ∂</tspan><tspan class="math" dy="3" font-size="10.5">i</tspan><tspan class="math" dy="-3">e</tspan><tspan class="math" dy="3" font-size="10.5">jk</tspan></text>
+  <polygon points="77.2,388.6 108.7,397.0 117.2,365.5 85.6,357.0" fill="rgba(37,99,235,0.08)" stroke="#2563eb" stroke-width="1.6"/><polygon points="86.0,355.7 117.5,364.2 126.0,332.6 94.4,324.2" fill="rgba(37,99,235,0.08)" stroke="#2563eb" stroke-width="1.6"/><polygon points="110.0,397.4 141.6,405.8 150.0,374.3 118.5,365.8" fill="rgba(37,99,235,0.08)" stroke="#2563eb" stroke-width="1.6"/><polygon points="118.8,364.5 150.4,373.0 158.8,341.4 127.3,333.0" fill="rgba(37,99,235,0.08)" stroke="#2563eb" stroke-width="1.6"/>
+  <polygon points="172.4,405.8 204.0,397.4 195.5,365.8 164.0,374.3" fill="rgba(217,119,6,0.08)" stroke="#d97706" stroke-width="1.6"/><polygon points="163.6,373.0 195.2,364.5 186.7,333.0 155.2,341.4" fill="rgba(217,119,6,0.08)" stroke="#d97706" stroke-width="1.6"/><polygon points="205.3,397.0 236.8,388.6 228.4,357.0 196.8,365.5" fill="rgba(217,119,6,0.08)" stroke="#d97706" stroke-width="1.6"/><polygon points="196.5,364.2 228.0,355.7 219.6,324.2 188.0,332.6" fill="rgba(217,119,6,0.08)" stroke="#d97706" stroke-width="1.6"/>
+  <!-- Tearing jagged marker at interface -->
+  <polyline points="157,318 152,334 162,349 152,366 162,383 157,402" fill="none" stroke="#d62728" stroke-width="2.3"/>
+  <path d="M 134,316 A 26,26 0 0,0 100,316" fill="none" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+  <path d="M 180,316 A 26,26 0 0,1 214,316" fill="none" stroke="#d97706" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+  <text class="txt" x="157" y="424" font-size="12.5" fill="#d62728" text-anchor="middle">独立旋转必然撕裂或挤压</text>
+  <text class="txt" x="157" y="443" font-size="12" fill="#475569" text-anchor="middle">相容律禁止无应变差异旋转</text>
+
+  <!-- Right: 3D Boundary Clamping Cubes -->
+  <!-- Cube 1: Single point -->
+  <polygon points="411.3,389.9 464.6,408.5 464.6,355.8 411.3,337.2" fill="rgba(37,99,235,0.04)" stroke="#1e293b" stroke-width="1.6"/>
+  <polygon points="498.7,386.8 464.6,408.5 464.6,355.8 498.7,334.1" fill="rgba(37,99,235,0.09)" stroke="#1e293b" stroke-width="1.6"/>
+  <polygon points="445.4,315.5 498.7,334.1 464.6,355.8 411.3,337.2" fill="rgba(37,99,235,0.06)" stroke="#1e293b" stroke-width="1.6"/>
+
+  <circle cx="464.6" cy="355.8" r="4.8" fill="#d62728" stroke="#ffffff" stroke-width="1.2"/>
+  <path d="M 448.6,341.8 A 18,10 0 0,1 480.6,341.8" fill="none" stroke="#d62728" stroke-width="1.6" marker-end="url(#arr-red)"/>
+  <text class="txt" x="455" y="424" font-size="13" fill="#d62728" text-anchor="middle">单点 (<tspan class="math">ℋ</tspan><tspan dy="-5" font-size="9.5">2</tspan><tspan dy="5"> = 0)</tspan></text>
+  <text class="txt" x="455" y="443" font-size="12" fill="#475569" text-anchor="middle">剩 3 个旋转零模</text>
+
+  <!-- Cube 2: Hinge line -->
+  <polygon points="591.3,389.9 644.6,408.5 644.6,355.8 591.3,337.2" fill="rgba(37,99,235,0.04)" stroke="#1e293b" stroke-width="1.6"/>
+  <polygon points="678.7,386.8 644.6,408.5 644.6,355.8 678.7,334.1" fill="rgba(37,99,235,0.09)" stroke="#1e293b" stroke-width="1.6"/>
+  <polygon points="625.4,315.5 678.7,334.1 644.6,355.8 591.3,337.2" fill="rgba(37,99,235,0.06)" stroke="#1e293b" stroke-width="1.6"/>
+
+  <line x1="591.3" y1="337.2" x2="644.6" y2="355.8" stroke="#d97706" stroke-width="4.0" stroke-linecap="round"/>
+  <path d="M 688.7,324.1 A 16,22 0 0,1 688.7,380.8" fill="none" stroke="#d97706" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <text class="txt" x="635" y="424" font-size="13" fill="#d97706" text-anchor="middle">门轴线 (<tspan class="math">ℋ</tspan><tspan dy="-5" font-size="9.5">2</tspan><tspan dy="5"> = 0)</tspan></text>
+  <text class="txt" x="635" y="443" font-size="12" fill="#475569" text-anchor="middle">剩 1 绕轴零模 <tspan class="math">r</tspan></text>
+
+  <!-- Cube 3: Positive area patch Gamma_D -->
+  <polygon points="771.3,389.9 824.6,408.5 824.6,355.8 771.3,337.2" fill="rgba(37,99,235,0.04)" stroke="#1e293b" stroke-width="1.6"/>
+  <polygon points="858.7,386.8 824.6,408.5 824.6,355.8 858.7,334.1" fill="rgba(37,99,235,0.09)" stroke="#1e293b" stroke-width="1.6"/>
+  <polygon points="805.4,315.5 858.7,334.1 824.6,355.8 771.3,337.2" fill="rgba(5,150,105,0.22)" stroke="#059669" stroke-width="2.2"/>
+
+  <text class="math" x="815" y="346" font-size="15" fill="#059669" text-anchor="middle">Γ<tspan dy="3" font-size="10.5">D</tspan></text>
+  <text class="txt" x="815" y="424" font-size="13" fill="#059669" text-anchor="middle">面片 <tspan class="math">Γ</tspan><tspan class="math" dy="3" font-size="10">D</tspan><tspan dy="-3"> (</tspan><tspan class="math">ℋ</tspan><tspan dy="-5" font-size="9.5">2</tspan><tspan dy="5"> &gt; 0)</tspan></text>
+  <text class="txt" x="815" y="443" font-size="12" fill="#059669" text-anchor="middle">0 零模 · Korn 强制</text>
+</svg>
+</body>
+</html>

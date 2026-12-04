@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  svg {
+    display: block;
+    margin: auto;
+  }
+  .math {
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-style: italic;
+  }
+  .math-up {
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-style: normal;
+  }
+  .txt {
+    font-family: "PingFang SC", "Microsoft YaHei", "SimSun", sans-serif;
+  }
+  .halo {
+    paint-order: stroke;
+    stroke: #ffffff;
+    stroke-width: 4px;
+    stroke-linejoin: round;
+  }
+</style>
+</head>
+<body>
+<svg width="920" height="700" viewBox="0 0 920 700" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arr-dark" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 L1.8,3 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arr-red" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 L1.8,3 z" fill="#d62728"/>
+    </marker>
+    <marker id="arr-blue" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 L1.8,3 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-emerald" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 L1.8,3 z" fill="#059669"/>
+    </marker>
+    <linearGradient id="fan-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#d62728" stop-opacity="0.12"/>
+      <stop offset="50%" stop-color="#10b981" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#2563eb" stop-opacity="0.12"/>
+    </linearGradient>
+    <clipPath id="clip-b">
+      <rect x="75" y="345" width="360" height="290"/>
+    </clipPath>
+    <clipPath id="clip-c">
+      <rect x="505" y="345" width="360" height="290"/>
+    </clipPath>
+  </defs>
+
+  <!-- ==================== 顶部面板 (a): 交通流基本图 Q(rho) ==================== -->
+  <g id="panel-a">
+    <!-- 坐标轴网格辅助线 -->
+    <line x1="235" y1="70.7" x2="685" y2="70.7" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4,3"/>
+    <line x1="235" y1="166.3" x2="685" y2="166.3" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4,3"/>
+    <line x1="460" y1="262" x2="460" y2="70.7" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="5,4"/>
+    <line x1="572.5" y1="262" x2="572.5" y2="118.5" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="5,4"/>
+
+    <!-- 抛物线填充与主曲线 -->
+    <path d="M 235.0,262.0 L 244.0,247.0 L 253.0,232.6 L 262.0,218.8 L 271.0,205.7 L 280.0,193.1 L 289.0,181.2 L 298.0,169.9 L 307.0,159.2 L 316.0,149.1 L 325.0,139.6 L 334.0,130.7 L 343.0,122.4 L 352.0,114.8 L 361.0,107.7 L 370.0,101.3 L 379.0,95.5 L 388.0,90.3 L 397.0,85.7 L 406.0,81.7 L 415.0,78.3 L 424.0,75.6 L 433.0,73.5 L 442.0,71.9 L 451.0,71.0 L 460.0,70.7 L 469.0,71.0 L 478.0,71.9 L 487.0,73.5 L 496.0,75.6 L 505.0,78.3 L 514.0,81.7 L 523.0,85.7 L 532.0,90.3 L 541.0,95.5 L 550.0,101.3 L 559.0,107.7 L 568.0,114.8 L 577.0,122.4 L 586.0,130.7 L 595.0,139.6 L 604.0,149.1 L 613.0,159.2 L 622.0,169.9 L 631.0,181.2 L 640.0,193.1 L 649.0,205.7 L 658.0,218.8 L 667.0,232.6 L 676.0,247.0 L 685.0,262.0 Z"
+          fill="rgba(37, 99, 235, 0.06)" stroke="none"/>
+    <path d="M 235.0,262.0 L 244.0,247.0 L 253.0,232.6 L 262.0,218.8 L 271.0,205.7 L 280.0,193.1 L 289.0,181.2 L 298.0,169.9 L 307.0,159.2 L 316.0,149.1 L 325.0,139.6 L 334.0,130.7 L 343.0,122.4 L 352.0,114.8 L 361.0,107.7 L 370.0,101.3 L 379.0,95.5 L 388.0,90.3 L 397.0,85.7 L 406.0,81.7 L 415.0,78.3 L 424.0,75.6 L 433.0,73.5 L 442.0,71.9 L 451.0,71.0 L 460.0,70.7 L 469.0,71.0 L 478.0,71.9 L 487.0,73.5 L 496.0,75.6 L 505.0,78.3 L 514.0,81.7 L 523.0,85.7 L 532.0,90.3 L 541.0,95.5 L 550.0,101.3 L 559.0,107.7 L 568.0,114.8 L 577.0,122.4 L 586.0,130.7 L 595.0,139.6 L 604.0,149.1 L 613.0,159.2 L 622.0,169.9 L 631.0,181.2 L 640.0,193.1 L 649.0,205.7 L 658.0,218.8 L 667.0,232.6 L 676.0,247.0 L 685.0,262.0"
+          fill="none" stroke="#1e293b" stroke-width="2.4"/>
+
+    <!-- 割线 (绿色): 原点到 rho_1 -->
+    <line x1="235" y1="262" x2="572.5" y2="118.5" stroke="#059669" stroke-width="2.2"/>
+    <!-- 切线 (红色): rho_1 处切线 -->
+    <line x1="482.5" y1="42" x2="676" y2="206.5" stroke="#d62728" stroke-width="2.2"/>
+
+    <!-- 坐标轴 -->
+    <line x1="235" y1="262" x2="712" y2="262" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr-dark)"/>
+    <line x1="235" y1="262" x2="235" y2="34" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr-dark)"/>
+
+    <!-- 刻度与标签 -->
+    <line x1="460" y1="262" x2="460" y2="267" stroke="#1e293b" stroke-width="1.4"/>
+    <line x1="572.5" y1="262" x2="572.5" y2="267" stroke="#1e293b" stroke-width="1.4"/>
+    <line x1="685" y1="262" x2="685" y2="267" stroke="#1e293b" stroke-width="1.4"/>
+    <line x1="230" y1="166.3" x2="235" y2="166.3" stroke="#1e293b" stroke-width="1.4"/>
+    <line x1="230" y1="70.7" x2="235" y2="70.7" stroke="#1e293b" stroke-width="1.4"/>
+
+    <!-- 特征点 -->
+    <circle cx="460" cy="70.7" r="4" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+    <circle cx="572.5" cy="118.5" r="4.5" fill="#d62728" stroke="#ffffff" stroke-width="1.5"/>
+
+    <!-- 数学标注 -->
+    <text class="math-up" x="75" y="36" font-size="16" fill="#1e293b" font-weight="bold">(a) <tspan class="txt" font-size="14">交通流基本图</tspan></text>
+    <text class="math" x="246" y="44" font-size="16" fill="#1e293b" text-anchor="start">Q(ρ) / Q<tspan class="math-up" dy="3" font-size="11">max</tspan></text>
+    <text class="math" x="720" y="266" font-size="16" fill="#1e293b">ρ / ρ<tspan class="math-up" dy="3" font-size="11">max</tspan></text>
+
+    <text class="math-up" x="225" y="266" font-size="13" fill="#475569" text-anchor="end">0</text>
+    <text class="math-up" x="225" y="170" font-size="13" fill="#475569" text-anchor="end">0.5</text>
+    <text class="math-up" x="225" y="75" font-size="13" fill="#475569" text-anchor="end">1.0</text>
+
+    <text class="math" x="460" y="284" font-size="14" fill="#2563eb" text-anchor="middle">ρ<tspan dy="3" font-size="10">c</tspan><tspan class="math-up" dy="-3"> = 0.5</tspan></text>
+    <text class="math" x="572.5" y="284" font-size="14" fill="#d62728" text-anchor="middle">ρ<tspan class="math-up" dy="3" font-size="10">1</tspan><tspan class="math-up" dy="-3"> = 0.75</tspan></text>
+    <text class="math-up" x="685" y="284" font-size="14" fill="#475569" text-anchor="middle">1.0</text>
+
+    <text class="math" x="456" y="56" font-size="14" fill="#2563eb" text-anchor="end">(ρ<tspan dy="3" font-size="10">c</tspan><tspan dy="-3">, Q</tspan><tspan class="math-up" dy="3" font-size="10">max</tspan><tspan dy="-3">)</tspan></text>
+    <text class="txt" x="385" y="182" font-size="13" fill="#059669" text-anchor="middle" transform="rotate(-23, 385, 182)">
+      车速 <tspan class="math">V(ρ<tspan class="math-up" dy="2" font-size="10">1</tspan><tspan dy="-2">) = Q/ρ &gt; 0</tspan></tspan>（割线）
+    </text>
+    <text class="txt" x="632" y="128" font-size="13" fill="#d62728" text-anchor="start">
+      波速 <tspan class="math">c(ρ<tspan class="math-up" dy="2" font-size="10">1</tspan><tspan dy="-2">) = Q'(ρ<tspan class="math-up" dy="2" font-size="10">1</tspan><tspan dy="-2">) &lt; 0</tspan></tspan></tspan>（切线）
+    </text>
+  </g>
+
+  <!-- ==================== 左下子图 (b): 绿灯中心稀疏波扇 ==================== -->
+  <g id="panel-b">
+    <rect x="75" y="345" width="360" height="290" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+
+    <g clip-path="url(#clip-b)">
+      <!-- 稀疏扇底色 -->
+      <polygon points="255,635 75,393.3 75,345 435,345 435,393.3" fill="url(#fan-grad)"/>
+
+      <!-- 左侧静止排队红色特征线 (dx/dt = -20) -->
+      <line x1="103.8" y1="635" x2="75" y2="596.3" stroke="#d62728" stroke-width="1.3" stroke-opacity="0.7"/>
+      <line x1="129.0" y1="635" x2="75" y2="562.5" stroke="#d62728" stroke-width="1.3" stroke-opacity="0.7"/>
+      <line x1="154.2" y1="635" x2="75" y2="528.7" stroke="#d62728" stroke-width="1.3" stroke-opacity="0.7"/>
+      <line x1="179.4" y1="635" x2="75" y2="494.8" stroke="#d62728" stroke-width="1.3" stroke-opacity="0.7"/>
+      <line x1="204.6" y1="635" x2="75" y2="461.0" stroke="#d62728" stroke-width="1.3" stroke-opacity="0.7"/>
+      <line x1="229.8" y1="635" x2="75" y2="427.2" stroke="#d62728" stroke-width="1.3" stroke-opacity="0.7"/>
+
+      <!-- 右侧空路蓝色特征线 (dx/dt = +20) -->
+      <line x1="280.2" y1="635" x2="435" y2="427.2" stroke="#2563eb" stroke-width="1.3" stroke-opacity="0.7"/>
+      <line x1="305.4" y1="635" x2="435" y2="461.0" stroke="#2563eb" stroke-width="1.3" stroke-opacity="0.7"/>
+      <line x1="330.6" y1="635" x2="435" y2="494.8" stroke="#2563eb" stroke-width="1.3" stroke-opacity="0.7"/>
+      <line x1="355.8" y1="635" x2="435" y2="528.7" stroke="#2563eb" stroke-width="1.3" stroke-opacity="0.7"/>
+      <line x1="381.0" y1="635" x2="435" y2="562.5" stroke="#2563eb" stroke-width="1.3" stroke-opacity="0.7"/>
+      <line x1="406.2" y1="635" x2="435" y2="596.3" stroke="#2563eb" stroke-width="1.3" stroke-opacity="0.7"/>
+
+      <!-- 中央稀疏波扇射线束 x = xi * t -->
+      <line x1="255" y1="635" x2="82.2" y2="345" stroke="#e11d48" stroke-width="1.2" stroke-opacity="0.75"/>
+      <line x1="255" y1="635" x2="125.4" y2="345" stroke="#ea580c" stroke-width="1.2" stroke-opacity="0.75"/>
+      <line x1="255" y1="635" x2="168.6" y2="345" stroke="#d97706" stroke-width="1.2" stroke-opacity="0.75"/>
+      <line x1="255" y1="635" x2="211.8" y2="345" stroke="#10b981" stroke-width="1.2" stroke-opacity="0.75"/>
+      <line x1="255" y1="635" x2="255.0" y2="345" stroke="#059669" stroke-width="1.3" stroke-dasharray="4,3"/>
+      <line x1="255" y1="635" x2="298.2" y2="345" stroke="#0d9488" stroke-width="1.2" stroke-opacity="0.75"/>
+      <line x1="255" y1="635" x2="341.4" y2="345" stroke="#0284c7" stroke-width="1.2" stroke-opacity="0.75"/>
+      <line x1="255" y1="635" x2="384.6" y2="345" stroke="#2563eb" stroke-width="1.2" stroke-opacity="0.75"/>
+      <line x1="255" y1="635" x2="427.8" y2="345" stroke="#1d4ed8" stroke-width="1.2" stroke-opacity="0.75"/>
+
+      <!-- 起步解锁波边界 x = -vmax*t 与 头车前锋 x = +vmax*t -->
+      <line x1="255" y1="635" x2="75" y2="393.3" stroke="#d62728" stroke-width="2.2"/>
+      <line x1="255" y1="635" x2="435" y2="393.3" stroke="#2563eb" stroke-width="2.2"/>
+
+      <!-- 路口停止线 x = 0 -->
+      <line x1="255" y1="635" x2="255" y2="345" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2,3"/>
+
+      <!-- 两条真实单车轨迹 (黑色加粗实线) -->
+      <path d="M 197.4,635.0 L 197.4,557.7 L 197.4,553.8 L 197.6,548.0 L 197.9,542.2 L 198.4,536.4 L 198.9,530.6 L 199.6,524.8 L 200.3,519.0 L 201.1,513.2 L 202.1,507.4 L 203.1,501.6 L 204.1,495.8 L 205.3,490.0 L 206.5,484.2 L 207.7,478.4 L 209.0,472.6 L 210.4,466.8 L 211.8,461.0 L 213.3,455.2 L 214.8,449.4 L 216.3,443.6 L 217.9,437.8 L 219.6,432.0 L 221.2,426.2 L 222.9,420.4 L 224.7,414.6 L 226.5,408.8 L 228.3,403.0 L 230.1,397.2 L 232.0,391.4 L 233.9,385.6 L 235.8,379.8 L 237.8,374.0 L 239.7,368.2 L 241.8,362.4 L 243.8,356.6 L 245.8,350.8 L 247.9,345.0"
+            fill="none" stroke="#0f172a" stroke-width="2.5"/>
+      <path d="M 139.8,635.0 L 139.8,480.3 L 139.8,476.5 L 139.9,470.7 L 140.1,464.9 L 140.3,459.1 L 140.6,453.3 L 141.0,447.5 L 141.4,441.7 L 141.9,435.9 L 142.4,430.1 L 143.0,424.3 L 143.7,418.5 L 144.4,412.7 L 145.1,406.9 L 145.9,401.1 L 146.7,395.3 L 147.6,389.5 L 148.5,383.7 L 149.4,377.9 L 150.4,372.1 L 151.5,366.3 L 152.5,360.5 L 153.6,354.7 L 154.7,348.9"
+            fill="none" stroke="#0f172a" stroke-width="2.5"/>
+    </g>
+
+    <!-- 轨迹起动交点与 wait 标注 -->
+    <circle cx="197.4" cy="557.7" r="3.8" fill="#0f172a" stroke="#ffffff" stroke-width="1.3"/>
+    <circle cx="139.8" cy="480.3" r="3.8" fill="#0f172a" stroke="#ffffff" stroke-width="1.3"/>
+    <line x1="75" y1="557.7" x2="197.4" y2="557.7" stroke="#64748b" stroke-width="1" stroke-dasharray="3,3"/>
+
+    <!-- 坐标轴框线 -->
+    <line x1="75" y1="635" x2="445" y2="635" stroke="#1e293b" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+    <line x1="75" y1="635" x2="75" y2="330" stroke="#1e293b" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+
+    <!-- 刻度 -->
+    <text class="math-up" x="111" y="652" font-size="12" fill="#475569" text-anchor="middle">−200</text>
+    <text class="math-up" x="183" y="652" font-size="12" fill="#475569" text-anchor="middle">−100</text>
+    <text class="math-up" x="255" y="652" font-size="12" fill="#475569" text-anchor="middle">0</text>
+    <text class="math-up" x="327" y="652" font-size="12" fill="#475569" text-anchor="middle">100</text>
+    <text class="math-up" x="399" y="652" font-size="12" fill="#475569" text-anchor="middle">200</text>
+
+    <text class="math-up" x="67" y="639" font-size="12" fill="#475569" text-anchor="end">0</text>
+    <text class="math-up" x="67" y="542" font-size="12" fill="#475569" text-anchor="end">5</text>
+    <text class="math-up" x="67" y="446" font-size="12" fill="#475569" text-anchor="end">10</text>
+    <text class="math-up" x="67" y="349" font-size="12" fill="#475569" text-anchor="end">15</text>
+
+    <text class="txt" x="255" y="675" font-size="14" fill="#1e293b" text-anchor="middle">位置 <tspan class="math">x</tspan> <tspan class="math-up">(m)</tspan></text>
+    <text class="txt" x="30" y="490" font-size="14" fill="#1e293b" text-anchor="middle" transform="rotate(-90, 30, 490)">时间 <tspan class="math">t</tspan> <tspan class="math-up">(s)</tspan></text>
+
+    <!-- 面板 (b) 标签 -->
+    <text class="math-up halo" x="86" y="366" font-size="15" fill="#1e293b" font-weight="bold">(b)</text>
+    <text class="txt halo" x="112" y="366" font-size="13.5" fill="#1e293b" font-weight="bold">绿灯稀疏波扇</text>
+    <text class="txt halo" x="115" y="438" font-size="12" fill="#d62728" text-anchor="middle">起步解锁波</text>
+    <text class="math" x="115" y="454" font-size="12.5" fill="#d62728" text-anchor="middle" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round">x = −v<tspan class="math-up" dy="2" font-size="9">max</tspan><tspan dy="-2"> t</tspan></text>
+    <text class="math" x="115" y="454" font-size="12.5" fill="#d62728" text-anchor="middle">x = −v<tspan class="math-up" dy="2" font-size="9">max</tspan><tspan dy="-2"> t</tspan></text>
+    <text class="txt halo" x="378" y="458" font-size="12" fill="#2563eb" text-anchor="middle">头车前锋</text>
+    <text class="math" x="378" y="474" font-size="12.5" fill="#2563eb" text-anchor="middle" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round">x = v<tspan class="math-up" dy="2" font-size="9">max</tspan><tspan dy="-2"> t</tspan></text>
+    <text class="math" x="378" y="474" font-size="12.5" fill="#2563eb" text-anchor="middle">x = v<tspan class="math-up" dy="2" font-size="9">max</tspan><tspan dy="-2"> t</tspan></text>
+    <text class="math" x="218" y="592" font-size="12" fill="#0f172a" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round">t<tspan class="math-up" dy="2" font-size="9">wait</tspan><tspan dy="-2"> = L/v</tspan><tspan class="math-up" dy="2" font-size="9">max</tspan></text>
+    <text class="math" x="218" y="592" font-size="12" fill="#0f172a">t<tspan class="math-up" dy="2" font-size="9">wait</tspan><tspan dy="-2"> = L/v</tspan><tspan class="math-up" dy="2" font-size="9">max</tspan></text>
+    <text class="math" x="235" y="418" font-size="12.5" fill="#0f172a" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round">X<tspan class="math-up" dy="2" font-size="9">car</tspan><tspan dy="-2">(t)</tspan></text>
+    <text class="math" x="235" y="418" font-size="12.5" fill="#0f172a">X<tspan class="math-up" dy="2" font-size="9">car</tspan><tspan dy="-2">(t)</tspan></text>
+  </g>
+
+  <!-- ==================== 右下子图 (c): 前方急刹压缩汇聚 ==================== -->
+  <g id="panel-c">
+    <rect x="505" y="345" width="360" height="290" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+
+    <g clip-path="url(#clip-c)">
+      <!-- 惠特尼激波交叉楔区阴影 -->
+      <path d="M 757.3,347.3 L 752.4,359.8 L 747.8,371.7 L 743.4,383.0 L 739.3,393.7 L 735.4,403.9 L 731.7,413.6 L 728.2,422.9 L 725.0,431.6 L 721.9,440.0 L 719.0,447.9 L 716.3,455.4 L 713.7,462.6 L 711.3,469.4 L 709.1,475.9 L 707.0,482.0 L 705.0,487.8 L 703.2,493.4 L 701.4,498.6 L 699.8,503.6 L 698.3,508.3 L 696.9,512.8 L 695.6,517.1 L 694.4,521.1 L 693.2,525.0 L 692.2,528.6 L 691.2,532.0 L 690.3,535.3 L 689.5,538.4 L 688.8,541.3 L 688.1,544.0 L 687.4,546.6 L 686.9,549.1 L 686.3,551.4 L 685.9,553.6 L 685.4,555.6 L 685.1,557.6 L 684.7,559.4 L 684.4,561.1 L 684.1,562.6 L 683.9,564.1 L 683.7,565.5 L 683.5,566.7 L 683.3,567.9 L 683.2,569.0 L 683.1,570.0 L 683.0,570.9 L 682.9,571.7 L 682.9,572.5 L 682.8,573.1 L 682.8,573.7 L 682.8,574.2 L 682.8,574.6 L 682.8,574.9 L 682.8,575.2 L 682.8,575.4 L 682.8,575.5 L 682.8,575.5 L 682.8,575.5 L 682.8,575.4 L 682.8,575.2 L 682.7,574.9 L 682.7,574.6 L 682.7,574.2 L 682.6,573.7 L 682.5,573.1 L 682.4,572.5 L 682.3,571.7 L 682.2,570.9 L 682.1,570.0 L 681.9,569.0 L 681.7,567.9 L 681.4,566.7 L 681.1,565.5 L 680.8,564.1 L 680.5,562.6 L 680.1,561.1 L 679.7,559.4 L 679.2,557.6 L 678.7,555.6 L 678.1,553.6 L 677.4,551.4 L 676.7,549.1 L 676.0,546.6 L 675.1,544.0 L 674.2,541.3 L 673.3,538.4 L 672.2,535.3 L 671.1,532.0 L 669.9,528.6 L 668.6,525.0 L 667.1,521.1 L 665.6,517.1 L 664.0,512.8 L 662.3,508.3 L 660.4,503.6 L 658.4,498.6 L 656.3,493.4 L 654.0,487.8 L 651.6,482.0 L 649.1,475.9 L 646.3,469.4 L 643.4,462.6 L 640.3,455.4 L 637.1,447.9 L 633.6,440.0 L 629.9,431.6 L 626.0,422.9 L 621.8,413.6 L 617.4,403.9 L 612.8,393.7 L 607.8,383.0 L 602.6,371.7 L 597.1,359.8 L 591.3,347.3 Z"
+            fill="rgba(214, 39, 40, 0.10)" stroke="none"/>
+
+      <!-- 左侧进入特征线 & 上游快特征线 (蓝) -->
+      <line x1="505" y1="586.7" x2="613" y2="345" stroke="#2563eb" stroke-width="1.25" stroke-opacity="0.68"/>
+      <line x1="505" y1="506.1" x2="577" y2="345" stroke="#2563eb" stroke-width="1.25" stroke-opacity="0.68"/>
+      <line x1="519.4" y1="635" x2="649.0" y2="345" stroke="#2563eb" stroke-width="1.25" stroke-opacity="0.72"/>
+      <line x1="548.2" y1="635" x2="677.8" y2="345" stroke="#2563eb" stroke-width="1.25" stroke-opacity="0.72"/>
+      <line x1="577.0" y1="635" x2="706.4" y2="345" stroke="#2563eb" stroke-width="1.25" stroke-opacity="0.72"/>
+      <line x1="605.8" y1="635" x2="734.3" y2="345" stroke="#2563eb" stroke-width="1.25" stroke-opacity="0.72"/>
+      <line x1="627.4" y1="635" x2="751.9" y2="345" stroke="#0284c7" stroke-width="1.25" stroke-opacity="0.75"/>
+      <line x1="641.8" y1="635" x2="758.1" y2="345" stroke="#0d9488" stroke-width="1.25" stroke-opacity="0.75"/>
+      <line x1="656.2" y1="635" x2="752.3" y2="345" stroke="#059669" stroke-width="1.25" stroke-opacity="0.75"/>
+      <line x1="670.6" y1="635" x2="724.7" y2="345" stroke="#d97706" stroke-width="1.25" stroke-opacity="0.75"/>
+      <line x1="685.0" y1="635" x2="674.2" y2="345" stroke="#ea580c" stroke-width="1.25" stroke-opacity="0.75"/>
+
+      <!-- 下游慢/倒退特征线 (红) -->
+      <line x1="699.4" y1="635" x2="623.7" y2="345" stroke="#e11d48" stroke-width="1.25" stroke-opacity="0.75"/>
+      <line x1="713.8" y1="635" x2="596.1" y2="345" stroke="#d62728" stroke-width="1.25" stroke-opacity="0.75"/>
+      <line x1="728.2" y1="635" x2="590.3" y2="345" stroke="#d62728" stroke-width="1.25" stroke-opacity="0.72"/>
+      <line x1="742.6" y1="635" x2="596.5" y2="345" stroke="#d62728" stroke-width="1.25" stroke-opacity="0.72"/>
+      <line x1="764.2" y1="635" x2="614.1" y2="345" stroke="#d62728" stroke-width="1.25" stroke-opacity="0.72"/>
+      <line x1="793.0" y1="635" x2="642.0" y2="345" stroke="#d62728" stroke-width="1.25" stroke-opacity="0.72"/>
+      <line x1="821.8" y1="635" x2="670.6" y2="345" stroke="#d62728" stroke-width="1.25" stroke-opacity="0.72"/>
+      <line x1="850.6" y1="635" x2="699.4" y2="345" stroke="#d62728" stroke-width="1.25" stroke-opacity="0.72"/>
+      <line x1="865" y1="593.6" x2="735.4" y2="345" stroke="#d62728" stroke-width="1.25" stroke-opacity="0.68"/>
+      <line x1="865" y1="524.5" x2="771.4" y2="345" stroke="#d62728" stroke-width="1.25" stroke-opacity="0.68"/>
+      <line x1="865" y1="455.5" x2="807.4" y2="345" stroke="#d62728" stroke-width="1.25" stroke-opacity="0.68"/>
+
+      <!-- 焦散包络线 -->
+      <path d="M 757.3,347.3 L 752.4,359.8 L 747.8,371.7 L 743.4,383.0 L 739.3,393.7 L 735.4,403.9 L 731.7,413.6 L 728.2,422.9 L 725.0,431.6 L 721.9,440.0 L 719.0,447.9 L 716.3,455.4 L 713.7,462.6 L 711.3,469.4 L 709.1,475.9 L 707.0,482.0 L 705.0,487.8 L 703.2,493.4 L 701.4,498.6 L 699.8,503.6 L 698.3,508.3 L 696.9,512.8 L 695.6,517.1 L 694.4,521.1 L 693.2,525.0 L 692.2,528.6 L 691.2,532.0 L 690.3,535.3 L 689.5,538.4 L 688.8,541.3 L 688.1,544.0 L 687.4,546.6 L 686.9,549.1 L 686.3,551.4 L 685.9,553.6 L 685.4,555.6 L 685.1,557.6 L 684.7,559.4 L 684.4,561.1 L 684.1,562.6 L 683.9,564.1 L 683.7,565.5 L 683.5,566.7 L 683.3,567.9 L 683.2,569.0 L 683.1,570.0 L 683.0,570.9 L 682.9,571.7 L 682.9,572.5 L 682.8,573.1 L 682.8,573.7 L 682.8,574.2 L 682.8,574.6 L 682.8,574.9 L 682.8,575.2 L 682.8,575.4 L 682.8,575.5 L 682.8,575.5 L 682.8,575.5 L 682.8,575.4 L 682.8,575.2 L 682.7,574.9 L 682.7,574.6 L 682.7,574.2 L 682.6,573.7 L 682.5,573.1 L 682.4,572.5 L 682.3,571.7 L 682.2,570.9 L 682.1,570.0 L 681.9,569.0 L 681.7,567.9 L 681.4,566.7 L 681.1,565.5 L 680.8,564.1 L 680.5,562.6 L 680.1,561.1 L 679.7,559.4 L 679.2,557.6 L 678.7,555.6 L 678.1,553.6 L 677.4,551.4 L 676.7,549.1 L 676.0,546.6 L 675.1,544.0 L 674.2,541.3 L 673.3,538.4 L 672.2,535.3 L 671.1,532.0 L 669.9,528.6 L 668.6,525.0 L 667.1,521.1 L 665.6,517.1 L 664.0,512.8 L 662.3,508.3 L 660.4,503.6 L 658.4,498.6 L 656.3,493.4 L 654.0,487.8 L 651.6,482.0 L 649.1,475.9 L 646.3,469.4 L 643.4,462.6 L 640.3,455.4 L 637.1,447.9 L 633.6,440.0 L 629.9,431.6 L 626.0,422.9 L 621.8,413.6 L 617.4,403.9 L 612.8,393.7 L 607.8,383.0 L 602.6,371.7 L 597.1,359.8 L 591.3,347.3"
+            fill="none" stroke="#b91c1c" stroke-width="2.0" stroke-dasharray="4,2"/>
+    </g>
+
+    <!-- 激波诞生尖点 -->
+    <circle cx="682.8" cy="575.5" r="4.5" fill="#d62728" stroke="#ffffff" stroke-width="1.5"/>
+
+    <!-- 右下小插图：密度剖面陡化过程 -->
+    <g id="inset-c">
+      <rect x="734" y="527" width="128" height="104" rx="4" fill="rgba(255,255,255,0.95)" stroke="#94a3b8" stroke-width="1"/>
+      <line x1="740" y1="625" x2="858" y2="625" stroke="#64748b" stroke-width="1"/>
+      <line x1="740" y1="625" x2="740" y2="540" stroke="#64748b" stroke-width="1"/>
+      <!-- t=0 灰虚线 -->
+      <path d="M 740.0,619.4 L 743.0,619.3 L 745.9,619.2 L 748.8,619.1 L 751.8,619.0 L 754.8,618.8 L 757.7,618.5 L 760.6,618.1 L 763.6,617.6 L 766.5,617.0 L 769.5,616.2 L 772.4,615.1 L 775.4,613.6 L 778.4,611.8 L 781.3,609.5 L 784.2,606.6 L 787.2,603.1 L 790.1,599.0 L 793.1,594.4 L 796.0,589.3 L 799.0,584.0 L 802.0,578.7 L 804.9,573.6 L 807.8,569.0 L 810.8,564.9 L 813.8,561.4 L 816.7,558.5 L 819.6,556.2 L 822.6,554.4 L 825.5,552.9 L 828.5,551.8 L 831.4,551.0 L 834.4,550.4 L 837.4,549.9 L 840.3,549.5 L 843.2,549.2 L 846.2,549.0 L 849.2,548.9 L 852.1,548.8 L 855.0,548.7 L 858.0,548.6"
+            fill="none" stroke="#64748b" stroke-width="1.3" stroke-dasharray="3,2"/>
+      <!-- t=T* 蓝实线 -->
+      <path d="M 740.4,619.5 L 748.3,619.5 L 757.1,619.4 L 764.8,619.2 L 772.5,618.8 L 779.8,617.8 L 785.8,616.2 L 790.3,613.6 L 793.9,609.5 L 796.2,603.1 L 797.2,596.0 L 797.5,589.3 L 797.5,582.2 L 797.7,573.6 L 798.7,564.9 L 801.1,558.5 L 804.7,554.4 L 809.2,551.8 L 816.0,550.0 L 825.3,549.0 L 840.8,548.6 L 856.5,548.5"
+            fill="none" stroke="#2563eb" stroke-width="1.5"/>
+      <!-- t=1.7T* 红实线 (翻折) -->
+      <path d="M 751.2,619.5 L 761.0,619.5 L 771.7,619.3 L 781.2,619.0 L 789.3,618.3 L 795.8,616.7 L 799.7,614.6 L 802.2,611.1 L 802.9,606.6 L 802.3,601.8 L 800.8,596.0 L 798.5,589.3 L 795.7,582.2 L 793.2,575.3 L 791.2,569.0 L 790.0,562.5 L 790.2,558.5 L 791.7,554.9 L 795.0,552.2 L 800.2,550.4 L 808.0,549.2 L 820.2,548.7 L 841.7,548.5"
+            fill="none" stroke="#d62728" stroke-width="1.6"/>
+      <text class="math" x="744" y="542" font-size="11" fill="#1e293b">ρ(x,t)</text>
+      <text class="math" x="854" y="570" font-size="10" fill="#64748b" text-anchor="end">t=0</text>
+      <text class="math" x="854" y="584" font-size="10" fill="#2563eb" text-anchor="end">t=T<tspan dy="2" font-size="8">*</tspan></text>
+      <text class="math" x="854" y="598" font-size="10" fill="#d62728" text-anchor="end">t&gt;T<tspan dy="2" font-size="8">*</tspan></text>
+    </g>
+
+    <!-- 坐标轴框线 -->
+    <line x1="505" y1="635" x2="875" y2="635" stroke="#1e293b" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+    <line x1="505" y1="635" x2="505" y2="330" stroke="#1e293b" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+
+    <!-- 刻度 -->
+    <text class="math-up" x="541" y="652" font-size="12" fill="#475569" text-anchor="middle">−200</text>
+    <text class="math-up" x="613" y="652" font-size="12" fill="#475569" text-anchor="middle">−100</text>
+    <text class="math-up" x="685" y="652" font-size="12" fill="#475569" text-anchor="middle">0</text>
+    <text class="math-up" x="757" y="652" font-size="12" fill="#475569" text-anchor="middle">100</text>
+    <text class="math-up" x="829" y="652" font-size="12" fill="#475569" text-anchor="middle">200</text>
+
+    <text class="math-up" x="497" y="639" font-size="12" fill="#475569" text-anchor="end">0</text>
+    <text class="math-up" x="497" y="542" font-size="12" fill="#475569" text-anchor="end">5</text>
+    <text class="math-up" x="497" y="446" font-size="12" fill="#475569" text-anchor="end">10</text>
+    <text class="math-up" x="497" y="349" font-size="12" fill="#475569" text-anchor="end">15</text>
+
+    <text class="txt" x="685" y="675" font-size="14" fill="#1e293b" text-anchor="middle">位置 <tspan class="math">x</tspan> <tspan class="math-up">(m)</tspan></text>
+    <text class="txt" x="462" y="490" font-size="14" fill="#1e293b" text-anchor="middle" transform="rotate(-90, 462, 490)">时间 <tspan class="math">t</tspan> <tspan class="math-up">(s)</tspan></text>
+
+    <!-- 面板 (c) 标签 -->
+    <text class="math-up halo" x="516" y="366" font-size="15" fill="#1e293b" font-weight="bold">(c)</text>
+    <text class="txt halo" x="542" y="366" font-size="13.5" fill="#1e293b" font-weight="bold">急刹压缩追尾</text>
+    <text class="txt halo" x="556" y="535" font-size="12" fill="#2563eb" text-anchor="middle">快特征线</text>
+    <text class="math" x="556" y="551" font-size="12" fill="#2563eb" text-anchor="middle" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round">c(ρ<tspan dy="2" font-size="9">−</tspan><tspan dy="-2">) &gt; 0</tspan></text>
+    <text class="math" x="556" y="551" font-size="12" fill="#2563eb" text-anchor="middle">c(ρ<tspan dy="2" font-size="9">−</tspan><tspan dy="-2">) &gt; 0</tspan></text>
+    <text class="txt halo" x="805" y="468" font-size="12" fill="#d62728" text-anchor="middle">反向拥堵线</text>
+    <text class="math" x="805" y="484" font-size="12" fill="#d62728" text-anchor="middle" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round">c(ρ<tspan dy="2" font-size="9">+</tspan><tspan dy="-2">) &lt; 0</tspan></text>
+    <text class="math" x="805" y="484" font-size="12" fill="#d62728" text-anchor="middle">c(ρ<tspan dy="2" font-size="9">+</tspan><tspan dy="-2">) &lt; 0</tspan></text>
+    <text class="txt halo" x="676" y="405" font-size="12.5" fill="#b91c1c" text-anchor="middle" font-weight="bold">特征交叉区</text>
+    <text class="txt halo" x="676" y="422" font-size="11.5" fill="#b91c1c" text-anchor="middle">（激波诞生）</text>
+    <text class="math" x="670" y="594" font-size="12.5" fill="#d62728" text-anchor="end" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round">T<tspan dy="2" font-size="9">*</tspan><tspan class="math-up" dy="-2"> ≈ 3.08 s</tspan></text>
+    <text class="math" x="670" y="594" font-size="12.5" fill="#d62728" text-anchor="end">T<tspan dy="2" font-size="9">*</tspan><tspan class="math-up" dy="-2"> ≈ 3.08 s</tspan></text>
+  </g>
+</svg>
+</body>
+</html>

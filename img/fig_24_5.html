@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  svg {
+    display: block;
+    margin: auto;
+  }
+  .math {
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-style: italic;
+  }
+  .math-up {
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-style: normal;
+  }
+  .txt {
+    font-family: "PingFang SC", "Microsoft YaHei", "SimSun", sans-serif;
+  }
+  .halo {
+    paint-order: stroke;
+  }
+</style>
+</head>
+<body>
+<svg width="960" height="455" viewBox="0 0 960 455" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arr-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 L2,3 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-red" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 L2,3 z" fill="#d62728"/>
+    </marker>
+    <marker id="arr-amber" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 L2,3 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-green" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 L2,3 z" fill="#003324"/>
+    </marker>
+    <marker id="arr-slate" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 L1.5,3 z" fill="#475569"/>
+    </marker>
+    <linearGradient id="coneGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563eb" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#1e40af" stop-opacity="0.05"/>
+    </linearGradient>
+    <radialGradient id="diskGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#d97706" stop-opacity="0.16"/>
+    </radialGradient>
+    <linearGradient id="bowlGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2563eb" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#1d4ed8" stop-opacity="0.16"/>
+    </linearGradient>
+  </defs>
+<line x1="482" y1="24" x2="482" y2="432" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4,4"/>
+  <text class="math-up" x="26" y="34" font-size="18" font-weight="bold" fill="#0f172a">(a)</text>
+  <text class="txt" x="52" y="34" font-size="14" font-weight="600" fill="#1e293b">圆锥次微分斜率推前 ∂u</text>
+  <text class="math-up" x="502" y="34" font-size="18" font-weight="bold" fill="#0f172a">(b)</text>
+  <text class="txt" x="528" y="34" font-size="14" font-weight="600" fill="#1e293b">Alexandrov 倒置棱锥与平行下推</text>
+  <polygon points="116.6,398.4 43.2,244.6 147.4,171.6 220.8,325.4" fill="rgba(217,119,6,0.16)" stroke="#d97706" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <polygon points="116.6,329.5 43.2,353.3 147.4,240.5 220.8,216.7" fill="rgba(217,119,6,0.12)" stroke="#d97706" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <polygon points="116.6,259.4 43.2,245.5 147.4,310.6 220.8,324.5" fill="rgba(217,119,6,0.14)" stroke="#d97706" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <path d="M 52.3,172.1 L 132.0,285.0 L 211.7,172.7 Z" fill="url(#coneGrad)" stroke="none"/>
+  <path d="M 86.1,139.8 L 92.0,137.9 L 98.1,136.4 L 104.5,135.1 L 111.2,134.0 L 117.9,133.3 L 124.8,132.9 L 131.8,132.8 L 138.7,133.0 L 145.6,133.4 L 152.4,134.2 L 159.0,135.3 L 165.5,136.6 L 171.6,138.3 L 177.5,140.1 L 183.0,142.3 L 188.2,144.6 L 192.9,147.2 L 197.1,150.0 L 200.9,152.9 L 204.1,156.0 L 206.8,159.2 L 208.9,162.5 L 210.4,165.8 L 211.3,169.3 L 211.7,172.7 L 211.4,176.2 L 210.5,179.6 L 209.0,183.0 L 206.9,186.3 L 204.3,189.4 L 201.1,192.5 L 197.4,195.4 L 193.2,198.1 L 188.5,200.6 L 183.4,203.0 L 177.9,205.0 L 172.0,206.9 L 165.9,208.4 L 159.5,209.7 L 152.8,210.7 L 146.1,211.5 L 139.2,211.9 L 132.2,212.0 L 125.3,211.8 L 118.4,211.3 L 111.6,210.6 L 105.0,209.5 L 98.5,208.1 L 92.4,206.5 L 86.5,204.6 L 81.0,202.5 L 75.8,200.2 L 71.1,197.6 L 66.9,194.8 L 63.1,191.9 L 59.9,188.8 L 57.2,185.6 L 55.1,182.3 L 53.6,178.9 L 52.7,175.5 L 52.3,172.1 L 52.6,168.6 L 53.5,165.2 L 55.0,161.8 L 57.1,158.5 L 59.7,155.3 L 62.9,152.3 L 66.6,149.4 L 70.8,146.7 L 75.5,144.1 L 80.6,141.8 L 86.1,139.8 Z" fill="rgba(37,99,235,0.10)" stroke="#1e40af" stroke-width="2.0"/>
+  <line x1="52.3" y1="172.1" x2="132.0" y2="285.0" stroke="#1e40af" stroke-width="2.0"/>
+  <line x1="211.7" y1="172.7" x2="132.0" y2="285.0" stroke="#1e40af" stroke-width="2.0"/>
+  <polygon points="116.7,133.4 210.2,165.2 147.3,211.3 53.8,179.6" fill="none" stroke="#059669" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <line x1="132.0" y1="285.0" x2="116.7" y2="133.4" stroke="#059669" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <line x1="132.0" y1="285.0" x2="210.2" y2="165.2" stroke="#059669" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <line x1="132.0" y1="285.0" x2="147.3" y2="211.3" stroke="#059669" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <line x1="132.0" y1="285.0" x2="53.8" y2="179.6" stroke="#059669" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <circle cx="132.0" cy="285.0" r="4.2" fill="#d97706" stroke="#ffffff" stroke-width="1.2"/>
+  <text class="math" x="132" y="102" font-size="16" fill="#1e40af" text-anchor="middle">z = k|x|</text>
+  <rect x="44" y="330" width="114" height="21" rx="3" fill="#ffffff" fill-opacity="0.88"/>
+  <text class="math" x="50" y="346" font-size="14" fill="#b45309">z = p·x (|p| ≤ k)</text>
+  <rect x="92" y="264" width="38" height="17" rx="3" fill="#ffffff" fill-opacity="0.88"/>
+  <text class="math" x="111" y="277" font-size="14" fill="#b45309" text-anchor="middle">x = 0</text>
+  <line x1="270.0" y1="235.0" x2="458.0" y2="235.0" stroke="#94a3b8" stroke-width="1.1" marker-end="url(#arr-slate)"/>
+  <line x1="362.0" y1="327.0" x2="362.0" y2="139.0" stroke="#94a3b8" stroke-width="1.1" marker-end="url(#arr-slate)"/>
+  <text class="math" x="458.0" y="251.0" font-size="15" fill="#475569">p<tspan dy="4" font-size="11">1</tspan></text>
+  <text class="math" x="372.0" y="145.0" font-size="15" fill="#475569">p<tspan dy="4" font-size="11">2</tspan></text>
+  <text class="math" x="426.0" y="153.0" font-size="15" fill="#0f172a">ℝ<tspan dy="-6" font-size="11">2</tspan><tspan dy="9" font-size="11">p</tspan></text>
+  <circle cx="362.0" cy="235.0" r="64.8" fill="url(#diskGrad)" stroke="#2563eb" stroke-width="2.4"/>
+  <polygon points="416.0,235.0 362.0,181.0 308.0,235.0 362.0,289.0" fill="none" stroke="#059669" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <circle cx="416.0" cy="235.0" r="3.0" fill="#059669"/>
+  <circle cx="362.0" cy="181.0" r="3.0" fill="#059669"/>
+  <circle cx="308.0" cy="235.0" r="3.0" fill="#059669"/>
+  <circle cx="362.0" cy="289.0" r="3.0" fill="#059669"/>
+  <circle cx="398.5" cy="221.70000000000002" r="2.8" fill="#d97706"/>
+  <circle cx="334.70000000000005" cy="207.3" r="2.8" fill="#d97706"/>
+  <circle cx="348.20000000000005" cy="271.40000000000003" r="2.8" fill="#d97706"/>
+  <path d="M 196,178 Q 252,132 308,176" fill="none" stroke="#2563eb" stroke-width="1.7" marker-end="url(#arr-blue)"/>
+  <text class="math halo" x="252" y="144" font-size="15" fill="#2563eb" text-anchor="middle">∂u(B<tspan dy="3" font-size="11">1</tspan><tspan dy="-3">\{0})</tspan></text>
+  <path d="M 140,290 Q 230,336 322,268" fill="none" stroke="#d97706" stroke-width="1.8" marker-end="url(#arr-amber)"/>
+  <rect x="192" y="310" width="102" height="20" rx="3" fill="#ffffff" fill-opacity="0.90"/>
+  <text class="math" x="242" y="325" font-size="15" fill="#b45309" text-anchor="middle">∂u(0) = B̄<tspan dy="3" font-size="11">k</tspan><tspan dy="-3">(0)</tspan></text>
+  <text class="math" x="362.0" y="323.8" font-size="14" fill="#1e40af" text-anchor="middle">∂B<tspan dy="3" font-size="11">k</tspan><tspan dy="-3">(0) (面积=0)</tspan></text>
+  <text class="math" x="362.0" y="345.8" font-size="14" fill="#b45309" text-anchor="middle">μ<tspan dy="3" font-size="11">k|x|</tspan><tspan dy="-3"> = πk</tspan><tspan dy="-5" font-size="11">2</tspan><tspan dy="5">δ</tspan><tspan dy="3" font-size="11">0</tspan></text>
+  <text class="txt" x="362.0" y="215.0" font-size="11.5" fill="#047857" text-anchor="middle">四棱锥菱形</text>
+  <text class="math" x="362.0" y="229.0" font-size="11" fill="#047857" text-anchor="middle">|p<tspan dy="2" font-size="8.5">1</tspan><tspan dy="-2">|+|p</tspan><tspan dy="2" font-size="8.5">2</tspan><tspan dy="-2">|≤1</tspan></text>
+  <text class="txt" x="362.0" y="251.0" font-size="10.5" fill="#047857" text-anchor="middle">(面积 = 2)</text>
+  <path d="M 854.3,117.0 L 849.8,113.8 L 844.3,110.8 L 837.8,108.2 L 830.4,106.0 L 822.1,104.1 L 813.0,102.6 L 803.1,101.5 L 792.6,100.8 L 781.4,100.5 L 769.8,100.7 L 757.8,101.2 L 745.4,102.2 L 732.8,103.5 L 720.0,105.3 L 707.2,107.4 L 694.5,109.9 L 682.0,112.7 L 669.6,115.9 L 657.7,119.4 L 646.1,123.1 L 635.1,127.1 L 624.7,131.2 L 615.0,135.6 L 606.1,140.1 L 597.9,144.7 L 590.7,149.4 L 584.4,154.2 L 579.1,158.9 L 574.9,163.7 L 571.7,168.3 L 569.6,172.9 L 568.6,177.3 L 568.7,181.5 L 569.9,185.6 L 572.3,189.4 L 575.7,192.9 L 580.2,196.2 L 585.7,199.2 L 592.2,201.8 L 599.6,204.0 L 607.9,205.9 L 617.0,207.4 L 626.9,208.5 L 637.4,209.2 L 648.6,209.5 L 660.2,209.3 L 672.2,208.8 L 684.6,207.8 L 697.2,206.5 L 710.0,204.7 L 722.8,202.6 L 735.5,200.1 L 748.0,197.3 L 760.4,194.1 L 772.3,190.6 L 783.9,186.9 L 794.9,182.9 L 805.3,178.8 L 815.0,174.4 L 823.9,169.9 L 832.1,165.3 L 839.3,160.6 L 845.6,155.8 L 850.9,151.1 L 855.1,146.3 L 858.3,141.7 L 860.4,137.1 L 861.4,132.7 L 861.3,128.5 L 860.1,124.4 L 857.7,120.6 L 854.3,117.0 Z" fill="rgba(226,232,240,0.35)" stroke="#1e293b" stroke-width="2.0"/>
+  <path d="M 656.9,209.4 L 664.5,216.2 L 672.2,222.6 L 679.9,228.7 L 687.6,234.4 L 695.3,239.6 L 702.9,244.3 L 710.6,248.4 L 718.3,251.9 L 726.0,254.7 L 733.7,256.8 L 741.3,258.0 L 749.0,258.4 L 756.7,257.8 L 764.4,256.1 L 772.1,253.2 L 779.7,249.1 L 787.4,243.7 L 795.1,236.9 L 802.8,228.5 L 810.5,218.4 L 818.1,206.6 L 825.8,192.9 L 833.5,177.1 L 841.2,159.2" fill="none" stroke="#2563eb" stroke-width="1.3" opacity="0.72"/>
+  <path d="M 603.4,205.0 L 614.1,217.4 L 624.8,229.7 L 635.6,241.6 L 646.3,253.1 L 657.1,264.1 L 667.8,274.4 L 678.5,284.0 L 689.3,292.6 L 700.0,300.2 L 710.8,306.5 L 721.5,311.4 L 732.2,314.7 L 743.0,316.2 L 753.7,315.6 L 764.5,312.8 L 775.2,307.4 L 785.9,299.2 L 796.7,287.9 L 807.4,273.2 L 818.1,254.6 L 828.9,231.9 L 839.6,204.7 L 850.4,172.4 L 861.1,134.8" fill="none" stroke="#2563eb" stroke-width="1.3" opacity="0.72"/>
+  <path d="M 575.7,192.9 L 587.3,207.2 L 598.9,221.3 L 610.5,235.1 L 622.1,248.6 L 633.7,261.5 L 645.3,273.8 L 657.0,285.3 L 668.6,295.9 L 680.2,305.2 L 691.8,313.2 L 703.4,319.7 L 715.0,324.3 L 726.6,326.8 L 738.2,327.0 L 749.8,324.4 L 761.4,318.9 L 773.0,310.1 L 784.7,297.4 L 796.3,280.6 L 807.9,259.2 L 819.5,232.7 L 831.1,200.5 L 842.7,162.2 L 854.3,117.0" fill="none" stroke="#2563eb" stroke-width="1.3" opacity="0.72"/>
+  <path d="M 568.9,175.2 L 579.6,187.7 L 590.4,200.0 L 601.1,211.9 L 611.9,223.4 L 622.6,234.4 L 633.3,244.7 L 644.1,254.2 L 654.8,262.9 L 665.5,270.4 L 676.3,276.8 L 687.0,281.7 L 697.8,285.0 L 708.5,286.5 L 719.2,285.9 L 730.0,283.1 L 740.7,277.7 L 751.5,269.5 L 762.2,258.2 L 772.9,243.5 L 783.7,224.9 L 794.4,202.2 L 805.2,175.0 L 815.9,142.7 L 826.6,105.0" fill="none" stroke="#2563eb" stroke-width="1.3" opacity="0.72"/>
+  <path d="M 588.8,150.8 L 596.5,157.5 L 604.2,164.0 L 611.9,170.0 L 619.5,175.7 L 627.2,180.9 L 634.9,185.6 L 642.6,189.8 L 650.3,193.3 L 657.9,196.1 L 665.6,198.2 L 673.3,199.4 L 681.0,199.7 L 688.7,199.1 L 696.3,197.4 L 704.0,194.6 L 711.7,190.5 L 719.4,185.1 L 727.1,178.2 L 734.7,169.8 L 742.4,159.8 L 750.1,148.0 L 757.8,134.2 L 765.5,118.5 L 773.1,100.6" fill="none" stroke="#2563eb" stroke-width="1.3" opacity="0.72"/>
+  <path d="M 643.7,209.4 L 640.6,217.2 L 637.5,223.9 L 634.4,229.5 L 631.3,234.0 L 628.3,237.4 L 625.2,239.7 L 622.1,240.9 L 619.0,241.0 L 615.9,240.0 L 612.8,237.9 L 609.7,234.6 L 606.7,230.3 L 603.6,224.9 L 600.5,218.4 L 597.4,210.8 L 594.3,202.1 L 591.2,192.3 L 588.2,181.4 L 585.1,169.4 L 582.0,156.2" fill="none" stroke="#2563eb" stroke-width="1.3" opacity="0.72"/>
+  <path d="M 706.1,205.3 L 701.9,225.0 L 697.7,242.3 L 693.5,257.0 L 689.2,269.4 L 685.0,279.3 L 680.8,286.7 L 676.6,291.6 L 672.4,294.2 L 668.1,294.2 L 663.9,291.8 L 659.7,286.9 L 655.5,279.6 L 651.3,269.8 L 647.0,257.6 L 642.8,242.9 L 638.6,225.7 L 634.4,206.1 L 630.2,184.0 L 625.9,159.5 L 621.7,132.5" fill="none" stroke="#2563eb" stroke-width="1.3" opacity="0.72"/>
+  <path d="M 760.4,194.1 L 755.8,222.4 L 751.3,247.2 L 746.8,268.7 L 742.2,286.8 L 737.7,301.5 L 733.1,312.8 L 728.6,320.8 L 724.1,325.3 L 719.5,326.5 L 715.0,324.3 L 710.5,318.7 L 705.9,309.7 L 701.4,297.3 L 696.9,281.6 L 692.3,262.4 L 687.8,239.9 L 683.2,214.0 L 678.7,184.7 L 674.2,152.0 L 669.6,115.9" fill="none" stroke="#2563eb" stroke-width="1.3" opacity="0.72"/>
+  <path d="M 808.3,177.5 L 804.1,207.0 L 799.8,233.1 L 795.6,255.7 L 791.4,274.7 L 787.2,290.3 L 783.0,302.4 L 778.7,311.0 L 774.5,316.1 L 770.3,317.7 L 766.1,315.8 L 761.9,310.4 L 757.6,301.5 L 753.4,289.2 L 749.2,273.3 L 745.0,253.9 L 740.8,231.1 L 736.5,204.7 L 732.3,174.9 L 728.1,141.5 L 723.9,104.7" fill="none" stroke="#2563eb" stroke-width="1.3" opacity="0.72"/>
+  <path d="M 844.9,156.4 L 841.7,176.5 L 838.4,194.3 L 835.2,209.6 L 832.0,222.5 L 828.7,233.0 L 825.5,241.1 L 822.2,246.7 L 819.0,250.0 L 815.8,250.8 L 812.5,249.2 L 809.3,245.2 L 806.0,238.8 L 802.8,230.0 L 799.6,218.7 L 796.3,205.1 L 793.1,189.0 L 789.8,170.5 L 786.6,149.6 L 783.4,126.3 L 780.1,100.5" fill="none" stroke="#2563eb" stroke-width="1.3" opacity="0.72"/>
+  <line x1="812.5" y1="249.2" x2="854.3" y2="117.0" stroke="#059669" stroke-width="1.25" stroke-dasharray="5,4" opacity="0.82"/>
+  <line x1="812.5" y1="249.2" x2="813.0" y2="102.6" stroke="#059669" stroke-width="1.25" stroke-dasharray="5,4" opacity="0.82"/>
+  <line x1="812.5" y1="249.2" x2="745.4" y2="102.2" stroke="#059669" stroke-width="1.25" stroke-dasharray="5,4" opacity="0.82"/>
+  <line x1="812.5" y1="249.2" x2="669.6" y2="115.9" stroke="#059669" stroke-width="1.25" stroke-dasharray="5,4" opacity="0.82"/>
+  <line x1="812.5" y1="249.2" x2="606.1" y2="140.1" stroke="#059669" stroke-width="1.25" stroke-dasharray="5,4" opacity="0.82"/>
+  <line x1="812.5" y1="249.2" x2="571.7" y2="168.3" stroke="#059669" stroke-width="1.25" stroke-dasharray="5,4" opacity="0.82"/>
+  <line x1="812.5" y1="249.2" x2="575.7" y2="192.9" stroke="#059669" stroke-width="1.25" stroke-dasharray="5,4" opacity="0.82"/>
+  <line x1="812.5" y1="249.2" x2="617.0" y2="207.4" stroke="#059669" stroke-width="1.25" stroke-dasharray="5,4" opacity="0.82"/>
+  <line x1="812.5" y1="249.2" x2="684.6" y2="207.8" stroke="#059669" stroke-width="1.25" stroke-dasharray="5,4" opacity="0.82"/>
+  <line x1="812.5" y1="249.2" x2="760.4" y2="194.1" stroke="#059669" stroke-width="1.25" stroke-dasharray="5,4" opacity="0.82"/>
+  <line x1="812.5" y1="249.2" x2="823.9" y2="169.9" stroke="#059669" stroke-width="1.25" stroke-dasharray="5,4" opacity="0.82"/>
+  <line x1="812.5" y1="249.2" x2="858.3" y2="141.7" stroke="#059669" stroke-width="1.25" stroke-dasharray="5,4" opacity="0.82"/>
+  <line x1="575.7" y1="192.9" x2="854.3" y2="117.0" stroke="#64748b" stroke-width="1.3" stroke-dasharray="3,3"/>
+  <rect x="673" y="162" width="76" height="18" rx="3" fill="#ffffff" fill-opacity="0.88"/>
+  <text class="math" x="676" y="176" font-size="14" fill="#475569">D = diam Ω</text>
+  <line x1="812.5" y1="128.4" x2="854.3" y2="117.0" stroke="#d62728" stroke-width="2.0"/>
+  <line x1="812.5" y1="128.4" x2="812.5" y2="249.2" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <line x1="854.3" y1="117.0" x2="890.3" y2="107.0" stroke="#003324" stroke-width="2.0" marker-end="url(#arr-green)"/>
+  <text class="math" x="894.3" y="105.0" font-size="16" font-weight="bold" fill="#003324">ν</text>
+  <circle cx="854.3" cy="117.0" r="3.4" fill="#003324"/>
+  <text class="math" x="864.3" y="133.0" font-size="14" fill="#003324">z<tspan dy="3" font-size="10">*</tspan></text>
+  <polygon points="733.8,394.8 865.7,258.0 809.5,188.5 677.6,325.4" fill="rgba(214,39,40,0.09)" stroke="#d62728" stroke-width="1.4" stroke-dasharray="5,3"/>
+  <polygon points="733.8,415.3 865.7,278.4 809.5,208.9 677.6,345.8" fill="rgba(214,39,40,0.16)" stroke="#d62728" stroke-width="1.9"/>
+  <line x1="812.5" y1="249.2" x2="812.5" y2="283.7" stroke="#d62728" stroke-width="1.8" marker-end="url(#arr-red)"/>
+  <circle cx="812.5" cy="128.4" r="3.2" fill="#0f172a"/>
+  <circle cx="812.5" cy="249.2" r="4.0" fill="#059669" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="775.3" cy="304.1" r="4.8" fill="#d62728" stroke="#ffffff" stroke-width="1.4"/>
+  <text class="math" x="572" y="128" font-size="16" fill="#1e293b">∂Ω × {0}</text>
+  <text class="math" x="804.5" y="118.4" font-size="14" fill="#0f172a" text-anchor="end">x<tspan dy="3" font-size="10">0</tspan></text>
+  <rect x="826.4" y="102.7" width="14" height="14" rx="2" fill="#ffffff" fill-opacity="0.85"/>
+  <text class="math" x="833.4" y="114.7" font-size="14" fill="#d62728" text-anchor="middle">d</text>
+  <rect x="618" y="279" width="58" height="20" rx="3" fill="#ffffff" fill-opacity="0.88"/>
+  <text class="math" x="622" y="294" font-size="15" fill="#1d4ed8">z = u(x)</text>
+  <rect x="687" y="203" width="18" height="17" rx="3" fill="#ffffff" fill-opacity="0.88"/>
+  <text class="math" x="690" y="217" font-size="15" fill="#059669">K</text>
+  <rect x="826.5" y="229.2" width="64" height="18" rx="3" fill="#ffffff" fill-opacity="0.90"/>
+  <text class="math" x="830.5" y="243.2" font-size="14" fill="#047857">(x<tspan dy="3" font-size="10">0</tspan><tspan dy="-3">, −M)</tspan></text>
+  <rect x="655.3" y="312.1" width="112" height="20" rx="3" fill="#ffffff" fill-opacity="0.86"/>
+  <text class="math" x="763.3" y="327.1" font-size="14" fill="#d62728" text-anchor="end">x̄ ∈ Ω (切触点)</text>
+  <text class="math" x="854" y="346" font-size="14" fill="#d62728" text-anchor="end">ℓ<tspan dy="3" font-size="10">p</tspan><tspan dy="-3">(x)</tspan></text>
+  <text class="math" x="875" y="388" font-size="13" fill="#b91c1c" text-anchor="end">p ∈ ∂u(x̄) ⊂ ∂u(Ω)</text>
+  <text class="math" x="716" y="432" font-size="15" fill="#0f172a" text-anchor="middle">|u(x<tspan dy="3" font-size="11">0</tspan><tspan dy="-3">)|</tspan><tspan dy="-5" font-size="11">n</tspan><tspan dy="5"> ≤ C</tspan><tspan dy="3" font-size="11">n</tspan><tspan dy="-3"> D</tspan><tspan dy="-5" font-size="11">n−1</tspan><tspan dy="5"> d μ</tspan><tspan dy="3" font-size="11">u</tspan><tspan dy="-3">(Ω)</tspan></text>
+</svg>
+</body>
+</html>

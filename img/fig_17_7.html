@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  svg {
+    display: block;
+    margin: auto;
+  }
+  .math {
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-style: italic;
+  }
+  .math-up {
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-style: normal;
+  }
+  .txt {
+    font-family: "PingFang SC", "Microsoft YaHei", "SimSun", sans-serif;
+  }
+  .halo {
+    paint-order: stroke;
+    stroke: #ffffff;
+    stroke-width: 2.8px;
+    stroke-linejoin: round;
+  }
+</style>
+</head>
+<body>
+<svg width="960" height="420" viewBox="0 0 960 420" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arr-gray" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 L2,3 z" fill="#64748b"/>
+    </marker>
+    <marker id="arr-orange" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 L2,3 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-teal" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 L2,3 z" fill="#059669"/>
+    </marker>
+    <clipPath id="clip7a">
+      <rect x="42" y="56" width="400" height="304"/>
+    </clipPath>
+  </defs>
+
+  <!-- Panel (a) -->
+  <text class="txt" x="242" y="30" font-size="15.5" font-weight="600" fill="#1e293b" text-anchor="middle">(a) 中心 Morawetz 与双粒子交互乘子几何</text>
+  <g clip-path="url(#clip7a)">
+    <circle cx="62.0" cy="343.1" r="100.0" fill="none" stroke="#cbd5e1" stroke-width="1.0" stroke-dasharray="4,4"/><circle cx="62.0" cy="343.1" r="200.0" fill="none" stroke="#cbd5e1" stroke-width="1.0" stroke-dasharray="4,4"/><circle cx="62.0" cy="343.1" r="300.0" fill="none" stroke="#cbd5e1" stroke-width="1.0" stroke-dasharray="4,4"/>
+    <circle cx="162.0" cy="174.2" r="90.0" fill="none" stroke="#f59e0b" stroke-width="1.1" stroke-dasharray="4,3" opacity="0.75"/><circle cx="162.0" cy="174.2" r="157.0" fill="none" stroke="#f59e0b" stroke-width="1.1" stroke-dasharray="4,3" opacity="0.75"/>
+    <path d="M 275.90 280.68 L 273.11 280.09 L 269.12 278.82 L 265.73 277.28 L 262.34 275.25 L 259.05 272.62 L 256.53 269.97 L 254.52 267.33 L 252.71 264.26 L 251.52 261.52 L 250.50 258.04 L 250.04 254.09 L 250.21 250.32 L 250.98 247.07 L 252.17 244.23 L 253.59 241.96 L 256.44 238.88 L 260.00 236.38 L 263.21 234.87 L 266.76 233.71 L 271.26 232.90 L 275.54 232.62 L 279.29 232.78 L 282.34 233.17 L 286.07 233.96 L 289.46 235.03 L 292.85 236.47 L 296.24 238.32 L 299.71 240.85 L 302.68 243.76 L 305.17 247.11 L 306.41 249.41 L 307.75 253.03 L 308.26 255.54 L 308.41 259.38 L 307.81 263.13 L 306.84 266.00 L 306.08 267.58 L 303.02 271.95 L 299.63 275.13 L 296.24 277.32 L 292.85 278.91 L 288.94 280.16 L 285.80 280.77 L 279.92 281.06 L 275.90 280.68" fill="rgba(37,99,235,0.08)" stroke="#3b82f6" stroke-width="1.2" opacity="0.75"/><path d="M 267.63 297.62 L 275.96 299.05 L 285.98 299.17 L 292.85 298.23 L 299.67 296.42 L 308.30 292.63 L 315.55 287.71 L 320.85 282.52 L 325.15 276.51 L 328.16 269.97 L 329.61 264.27 L 330.06 256.73 L 328.98 249.70 L 326.78 243.50 L 323.67 237.95 L 319.73 232.90 L 313.64 227.25 L 306.41 222.43 L 298.23 218.57 L 292.85 216.69 L 283.32 214.37 L 275.90 213.28 L 267.85 212.71 L 258.95 212.76 L 249.76 213.61 L 242.00 215.11 L 233.54 218.35 L 228.53 222.38 L 225.05 228.75 L 223.87 234.63 L 223.76 241.85 L 224.53 248.79 L 225.77 254.65 L 227.99 261.68 L 230.43 267.33 L 233.53 272.92 L 237.64 278.67 L 241.87 283.32 L 248.41 288.80 L 255.56 293.13 L 262.71 296.16" fill="rgba(37,99,235,0.08)" stroke="#3b82f6" stroke-width="1.2" opacity="0.75"/><path d="M 166.47 185.99 L 167.42 186.50 L 168.49 187.06 L 170.70 187.89 L 170.78 187.92 L 170.81 187.93 L 170.89 187.95 L 173.68 188.30 L 174.20 188.32 L 174.78 188.34 L 175.90 188.23 L 177.28 187.89 L 177.51 187.82 L 177.59 187.79 L 178.25 187.38 L 179.40 186.66 L 179.68 186.26 L 180.39 185.24 L 180.53 184.89 L 180.79 182.74 L 180.79 182.60 L 180.79 182.44 L 180.21 180.55 L 180.01 179.95 L 179.29 178.65 L 179.28 178.63 L 179.25 178.59 L 178.14 177.30 L 177.92 177.04 L 177.59 176.75 L 176.32 175.65 L 174.76 174.65 L 174.46 174.45 L 174.20 174.34 L 173.26 173.91 L 172.23 173.54 L 170.81 173.28 L 169.48 173.04 L 168.71 173.01 L 167.42 173.20 L 165.88 173.44 L 165.09 173.83 L 164.03 174.40 L 163.85 174.51 L 163.71 174.65 L 162.77 175.64 L 162.42 176.04 L 162.02 177.30 L 161.73 178.15 L 161.72 179.10 L 161.89 179.95 L 162.09 181.08 L 162.21 181.37 L 162.98 182.60 L 163.32 183.15 L 164.03 183.93 L 164.74 184.69 L 165.49 185.24 L 166.47 185.99" fill="rgba(37,99,235,0.08)" stroke="#3b82f6" stroke-width="1.2" opacity="0.75"/><path d="M 255.56 312.81 L 242.00 306.74 L 228.12 296.70 L 218.18 285.93 L 210.93 275.27 L 203.98 262.61 L 197.96 251.41 L 189.53 239.47 L 176.30 228.62 L 164.03 221.87 L 150.19 214.37 L 135.85 203.78 L 127.11 192.90 L 122.56 179.95 L 123.58 166.71 L 130.14 154.91 L 143.69 144.79 L 160.64 140.48 L 178.54 142.14 L 193.58 148.17 L 208.10 158.40 L 219.23 168.61 L 232.35 179.55 L 246.77 186.81 L 261.81 190.95 L 277.93 194.25 L 295.97 198.69 L 309.83 203.75 L 325.56 212.65 L 336.92 222.82 L 345.63 235.55 L 350.16 248.55 L 351.10 261.54 L 348.77 273.96 L 342.74 286.61 L 332.67 298.43 L 319.97 307.50 L 305.33 313.66 L 289.46 316.76 L 270.91 316.39 L 255.56 312.81" fill="rgba(37,99,235,0.08)" stroke="#3b82f6" stroke-width="1.2" opacity="0.75"/><path d="M 261.54 334.14 L 282.55 336.07 L 302.21 334.15 L 319.97 329.11 L 337.16 320.47 L 352.50 308.11 L 362.68 295.39 L 369.55 281.56 L 373.31 265.38 L 372.92 248.79 L 368.45 232.90 L 360.64 218.82 L 347.08 203.90 L 332.90 193.68 L 316.33 185.44 L 298.62 179.16 L 279.29 173.39 L 260.96 166.71 L 242.28 155.90 L 226.81 144.15 L 211.49 133.46 L 194.54 125.02 L 174.20 119.83 L 152.85 119.84 L 133.53 125.01 L 116.58 135.21 L 103.75 150.25 L 97.94 165.38 L 97.44 181.65 L 101.95 196.67 L 109.80 209.18 L 123.17 222.46 L 139.16 233.80 L 155.77 244.65 L 170.41 257.05 L 180.94 270.01 L 191.15 285.03 L 201.60 298.88 L 214.88 312.16 L 231.29 323.35 L 248.76 330.86" fill="rgba(37,99,235,0.08)" stroke="#3b82f6" stroke-width="1.2" opacity="0.75"/><path d="M 309.88 360.00 L 330.80 354.19 L 351.25 344.72 L 369.12 332.22 L 383.84 317.22 L 395.25 299.65 L 402.26 281.29 L 405.15 262.03 L 403.75 242.74 L 398.41 224.58 L 388.57 206.43 L 375.21 190.54 L 356.32 175.38 L 336.43 164.44 L 315.68 156.12 L 292.91 148.12 L 272.51 139.26 L 252.17 126.99 L 232.01 113.75 L 211.11 102.86 L 190.18 95.97 L 167.03 92.87 L 140.31 95.00 L 118.27 101.83 L 97.73 113.75 L 82.62 128.31 L 73.02 143.27 L 66.91 161.41 L 65.89 179.95 L 70.12 199.26 L 79.23 217.02 L 92.66 233.05 L 111.26 248.79 L 131.28 263.78 L 147.08 278.21 L 160.64 294.68 L 174.20 312.06 L 187.76 326.47 L 207.67 341.80 L 228.15 352.28 L 247.30 358.50" fill="rgba(37,99,235,0.08)" stroke="#3b82f6" stroke-width="1.2" opacity="0.75"/>
+    <!-- Radial vectors from 0 -->
+    <line x1="62.0" y1="343.1" x2="292.0" y2="250.2" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4,3"/>
+    <line x1="292.0" y1="250.2" x2="368.7" y2="219.3" stroke="#64748b" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arr-gray)"/>
+    <line x1="62.0" y1="343.1" x2="162.0" y2="174.2" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>
+    <line x1="162.0" y1="174.2" x2="195.5" y2="117.6" stroke="#64748b" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arr-gray)"/>
+
+    <!-- Interaction pair y -> x -> repulsion -->
+    <line x1="162.0" y1="174.2" x2="292.0" y2="250.2" stroke="#d97706" stroke-width="1.7" stroke-dasharray="5,3"/>
+    <line x1="292.0" y1="250.2" x2="370.1" y2="295.9" stroke="#d97706" stroke-width="2.6" marker-end="url(#arr-orange)"/>
+    <line x1="292.0" y1="250.2" x2="251.0" y2="300.2" stroke="#059669" stroke-width="2.1" marker-end="url(#arr-teal)"/>
+  </g>
+  <rect x="42" y="56" width="400" height="304" fill="none" stroke="#334155" stroke-width="1.4"/>
+
+  <!-- Points & Labels (a) -->
+  <circle cx="62.0" cy="343.1" r="4.0" fill="#1e293b"/>
+  <text class="math-up halo" x="54.0" y="359.1" font-size="13" fill="#1e293b">0</text>
+  <circle cx="162.0" cy="174.2" r="4.5" fill="#d97706" stroke="#ffffff" stroke-width="1.2"/>
+  <text class="math halo" x="150.0" y="166.2" font-size="15" font-weight="700" fill="#b45309">y</text>
+  <circle cx="292.0" cy="250.2" r="4.5" fill="#d62728" stroke="#ffffff" stroke-width="1.2"/>
+  <text class="math halo" x="278.0" y="265.2" font-size="15" font-weight="700" fill="#b91c1c">x</text>
+
+  <text class="math halo" x="374.7" y="223.3" font-size="13.5" fill="#475569">x/|x|</text>
+  <text class="math halo" x="201.5" y="113.6" font-size="13" fill="#475569">y/|y|</text>
+  <text class="math halo" x="360.1" y="313.9" font-size="13.5" fill="#b45309" text-anchor="middle">(x − y)/|x − y|</text>
+  <text class="math halo" x="241.0" y="316.2" font-size="13.5" fill="#059669" text-anchor="middle">∇<tspan class="math-up" dy="3" font-size="9.5">S<tspan dy="2" font-size="8">x−y</tspan></tspan><tspan class="math" dy="-5">u</tspan></text>
+
+  <text class="txt" x="155" y="78" font-size="12.5" fill="#2563eb">物质波密度 |<tspan class="math">u</tspan><tspan class="math-up">(</tspan><tspan class="math">x,t</tspan><tspan class="math-up">)|</tspan><tspan class="math-up" dy="-4" font-size="9">2</tspan></text>
+  <text class="math" x="242" y="392" font-size="14" fill="#1e293b" text-anchor="middle">x<tspan class="math-up" dy="3" font-size="10">1</tspan></text>
+  <text class="math" x="20" y="208" font-size="14" fill="#1e293b" text-anchor="middle" transform="rotate(-90 20 208)">x<tspan class="math-up" dy="3" font-size="10">2</tspan></text>
+
+  <!-- Panel (b) -->
+  <text class="txt" x="725" y="30" font-size="15.5" font-weight="600" fill="#1e293b" text-anchor="middle">(b) 相互作用绘景轮廓 |<tspan class="math">e</tspan><tspan class="math-up" dy="-4" font-size="10.5">−i</tspan><tspan class="math" font-size="10.5">tΔ</tspan><tspan class="math" dy="4">u</tspan><tspan class="math-up">(</tspan><tspan class="math">t</tspan><tspan class="math-up">)| 的渐近冻结</tspan></text>
+  <line x1="525.0" y1="360" x2="525.0" y2="56" stroke="#f1f5f9" stroke-width="1"/><line x1="525.0" y1="360" x2="525.0" y2="365" stroke="#334155" stroke-width="1.3"/><text class="math-up" x="525.0" y="379" font-size="12" fill="#334155" text-anchor="middle">0</text><line x1="605.0" y1="360" x2="605.0" y2="56" stroke="#f1f5f9" stroke-width="1"/><line x1="605.0" y1="360" x2="605.0" y2="365" stroke="#334155" stroke-width="1.3"/><text class="math-up" x="605.0" y="379" font-size="12" fill="#334155" text-anchor="middle">1</text><line x1="685.0" y1="360" x2="685.0" y2="56" stroke="#f1f5f9" stroke-width="1"/><line x1="685.0" y1="360" x2="685.0" y2="365" stroke="#334155" stroke-width="1.3"/><text class="math-up" x="685.0" y="379" font-size="12" fill="#334155" text-anchor="middle">2</text><line x1="765.0" y1="360" x2="765.0" y2="56" stroke="#f1f5f9" stroke-width="1"/><line x1="765.0" y1="360" x2="765.0" y2="365" stroke="#334155" stroke-width="1.3"/><text class="math-up" x="765.0" y="379" font-size="12" fill="#334155" text-anchor="middle">3</text><line x1="845.0" y1="360" x2="845.0" y2="56" stroke="#f1f5f9" stroke-width="1"/><line x1="845.0" y1="360" x2="845.0" y2="365" stroke="#334155" stroke-width="1.3"/><text class="math-up" x="845.0" y="379" font-size="12" fill="#334155" text-anchor="middle">4</text><line x1="925.0" y1="360" x2="925.0" y2="56" stroke="#f1f5f9" stroke-width="1"/><line x1="925.0" y1="360" x2="925.0" y2="365" stroke="#334155" stroke-width="1.3"/><text class="math-up" x="925.0" y="379" font-size="12" fill="#334155" text-anchor="middle">5</text><line x1="525" y1="360.0" x2="925" y2="360.0" stroke="#f1f5f9" stroke-width="1"/><line x1="520" y1="360.0" x2="525" y2="360.0" stroke="#334155" stroke-width="1.3"/><text class="math-up" x="516" y="364.0" font-size="12" fill="#334155" text-anchor="end">0</text><line x1="525" y1="311.0" x2="925" y2="311.0" stroke="#f1f5f9" stroke-width="1"/><line x1="520" y1="311.0" x2="525" y2="311.0" stroke="#334155" stroke-width="1.3"/><text class="math-up" x="516" y="315.0" font-size="12" fill="#334155" text-anchor="end">1</text><line x1="525" y1="261.9" x2="925" y2="261.9" stroke="#f1f5f9" stroke-width="1"/><line x1="520" y1="261.9" x2="525" y2="261.9" stroke="#334155" stroke-width="1.3"/><text class="math-up" x="516" y="265.9" font-size="12" fill="#334155" text-anchor="end">2</text><line x1="525" y1="212.9" x2="925" y2="212.9" stroke="#f1f5f9" stroke-width="1"/><line x1="520" y1="212.9" x2="525" y2="212.9" stroke="#334155" stroke-width="1.3"/><text class="math-up" x="516" y="216.9" font-size="12" fill="#334155" text-anchor="end">3</text><line x1="525" y1="163.9" x2="925" y2="163.9" stroke="#f1f5f9" stroke-width="1"/><line x1="520" y1="163.9" x2="525" y2="163.9" stroke="#334155" stroke-width="1.3"/><text class="math-up" x="516" y="167.9" font-size="12" fill="#334155" text-anchor="end">4</text><line x1="525" y1="114.8" x2="925" y2="114.8" stroke="#f1f5f9" stroke-width="1"/><line x1="520" y1="114.8" x2="525" y2="114.8" stroke="#334155" stroke-width="1.3"/><text class="math-up" x="516" y="118.8" font-size="12" fill="#334155" text-anchor="end">5</text><line x1="525" y1="65.8" x2="925" y2="65.8" stroke="#f1f5f9" stroke-width="1"/><line x1="520" y1="65.8" x2="525" y2="65.8" stroke="#334155" stroke-width="1.3"/><text class="math-up" x="516" y="69.8" font-size="12" fill="#334155" text-anchor="end">6</text>
+  <rect x="525" y="56" width="400" height="304" fill="none" stroke="#334155" stroke-width="1.4"/>
+  <path d="M 525.00 212.90 L 534.38 213.91 L 543.75 216.89 L 553.13 221.72 L 562.50 228.21 L 571.87 236.11 L 581.25 245.12 L 590.62 254.93 L 600.00 265.21 L 609.38 275.65 L 618.75 285.97 L 628.13 295.91 L 637.50 305.28 L 646.87 313.90 L 656.25 321.71 L 665.62 328.62 L 675.00 334.64 L 684.38 339.78 L 693.75 344.10 L 703.13 347.67 L 712.50 350.57 L 721.87 352.88 L 731.25 354.70 L 740.62 356.11 L 750.00 357.18 L 759.38 357.98 L 768.75 358.58 L 778.13 359.01 L 787.50 359.32 L 796.87 359.54 L 806.25 359.70 L 815.62 359.80 L 825.00 359.87 L 834.38 359.92 L 843.75 359.95 L 853.13 359.97 L 862.50 359.98 L 871.87 359.99 L 881.25 360.00 L 890.62 360.00 L 900.00 360.00 L 909.38 360.00 L 918.75 360.00 L 928.13 360.00" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5,4"/><path d="M 525.00 112.58 L 534.38 117.13 L 543.75 130.14 L 553.13 149.84 L 562.50 173.80 L 571.87 199.40 L 581.25 224.38 L 590.62 247.12 L 600.00 266.79 L 609.38 283.24 L 618.75 296.78 L 628.13 307.91 L 637.50 317.13 L 646.87 324.84 L 656.25 331.34 L 665.62 336.80 L 675.00 341.36 L 684.38 345.14 L 693.75 348.24 L 703.13 350.75 L 712.50 352.77 L 721.87 354.39 L 731.25 355.68 L 740.62 356.70 L 750.00 357.50 L 759.38 358.13 L 768.75 358.62 L 778.13 358.99 L 787.50 359.26 L 796.87 359.48 L 806.25 359.63 L 815.62 359.74 L 825.00 359.82 L 834.38 359.88 L 843.75 359.92 L 853.13 359.95 L 862.50 359.97 L 871.87 359.98 L 881.25 359.99 L 890.62 360.00 L 900.00 360.00 L 909.38 360.00 L 918.75 360.00 L 928.13 360.00" fill="none" stroke="#d97706" stroke-width="2.0"/><path d="M 525.00 93.18 L 534.38 98.08 L 543.75 112.14 L 553.13 133.56 L 562.50 159.81 L 571.87 188.19 L 581.25 216.25 L 590.62 242.19 L 600.00 264.93 L 609.38 284.08 L 618.75 299.75 L 628.13 312.33 L 637.50 322.33 L 646.87 330.26 L 656.25 336.57 L 665.62 341.59 L 675.00 345.59 L 684.38 348.79 L 693.75 351.32 L 703.13 353.32 L 712.50 354.89 L 721.87 356.12 L 731.25 357.07 L 740.62 357.80 L 750.00 358.36 L 759.38 358.78 L 768.75 359.10 L 778.13 359.34 L 787.50 359.51 L 796.87 359.65 L 806.25 359.75 L 815.62 359.81 L 825.00 359.87 L 834.38 359.91 L 843.75 359.93 L 853.13 359.95 L 862.50 359.97 L 871.87 359.98 L 881.25 359.99 L 890.62 359.99 L 900.00 359.99 L 909.38 360.00 L 918.75 360.00 L 928.13 360.00" fill="none" stroke="#059669" stroke-width="2.4"/><path d="M 525.00 90.88 L 534.38 95.81 L 543.75 109.97 L 553.13 131.54 L 562.50 158.01 L 571.87 186.65 L 581.25 215.03 L 590.62 241.31 L 600.00 264.42 L 609.38 283.94 L 618.75 299.93 L 628.13 312.80 L 637.50 323.02 L 646.87 331.12 L 656.25 337.53 L 665.62 342.59 L 675.00 346.58 L 684.38 349.73 L 693.75 352.19 L 703.13 354.10 L 712.50 355.58 L 721.87 356.71 L 731.25 357.56 L 740.62 358.21 L 750.00 358.69 L 759.38 359.04 L 768.75 359.30 L 778.13 359.49 L 787.50 359.63 L 796.87 359.73 L 806.25 359.80 L 815.62 359.86 L 825.00 359.90 L 834.38 359.93 L 843.75 359.95 L 853.13 359.96 L 862.50 359.97 L 871.87 359.98 L 881.25 359.99 L 890.62 359.99 L 900.00 360.00 L 909.38 360.00 L 918.75 360.00 L 928.13 360.00" fill="none" stroke="#2563eb" stroke-width="4.2"/><path d="M 525.00 90.65 L 534.38 95.58 L 543.75 109.74 L 553.13 131.33 L 562.50 157.82 L 571.87 186.48 L 581.25 214.89 L 590.62 241.21 L 600.00 264.36 L 609.38 283.91 L 618.75 299.95 L 628.13 312.84 L 637.50 323.10 L 646.87 331.22 L 656.25 337.63 L 665.62 342.70 L 675.00 346.70 L 684.38 349.84 L 693.75 352.30 L 703.13 354.21 L 712.50 355.68 L 721.87 356.80 L 731.25 357.64 L 740.62 358.28 L 750.00 358.74 L 759.38 359.09 L 768.75 359.34 L 778.13 359.52 L 787.50 359.66 L 796.87 359.75 L 806.25 359.82 L 815.62 359.87 L 825.00 359.91 L 834.38 359.93 L 843.75 359.95 L 853.13 359.97 L 862.50 359.98 L 871.87 359.98 L 881.25 359.99 L 890.62 359.99 L 900.00 360.00 L 909.38 360.00 L 918.75 360.00 L 928.13 360.00" fill="none" stroke="#003324" stroke-width="1.8"/>
+
+  <!-- Legend (b) -->
+  <rect x="742" y="180" width="170" height="106" rx="4" fill="rgba(255,255,255,0.92)" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="752" y1="198" x2="778" y2="198" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5,4"/>
+  <text class="math" x="786" y="202" font-size="12" fill="#475569">t <tspan class="math-up">= 0.0</tspan></text>
+  <line x1="752" y1="218" x2="778" y2="218" stroke="#d97706" stroke-width="1.9"/>
+  <text class="math" x="786" y="222" font-size="12" fill="#b45309">t <tspan class="math-up">= 0.4</tspan></text>
+  <line x1="752" y1="238" x2="778" y2="238" stroke="#059669" stroke-width="2.0"/>
+  <text class="math" x="786" y="242" font-size="12" fill="#059669">t <tspan class="math-up">= 1.2</tspan></text>
+  <line x1="752" y1="258" x2="778" y2="258" stroke="#2563eb" stroke-width="2.3"/>
+  <text class="math" x="786" y="262" font-size="12" fill="#2563eb">t <tspan class="math-up">= 3.5</tspan></text>
+  <line x1="752" y1="278" x2="778" y2="278" stroke="#003324" stroke-width="2.8"/>
+  <text class="math" x="786" y="282" font-size="12" fill="#003324">t <tspan class="math-up">= 10.0 (≈ |</tspan>u<tspan class="math-up" dy="3" font-size="9">₊</tspan><tspan class="math-up" dy="-3">|)</tspan></text>
+
+  <!-- Convergence Inset (b) -->
+  <rect x="720" y="70" width="192" height="95" rx="3" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+  <text class="math" x="816.0" y="85" font-size="11" fill="#1e293b" text-anchor="middle">‖e<tspan class="math-up" dy="-3" font-size="8.5">−itΔ</tspan><tspan dy="3">u(t) − u</tspan><tspan class="math-up" dy="3" font-size="8.5">₊</tspan><tspan class="math-up" dy="-3">‖</tspan><tspan class="math-up" dy="3" font-size="8.5">H¹</tspan></text>
+  <line x1="748" y1="92" x2="748" y2="149" stroke="#64748b" stroke-width="1"/>
+  <line x1="748" y1="149" x2="904" y2="149" stroke="#64748b" stroke-width="1"/>
+  <path d="M 748.00 95.84 L 750.60 127.14 L 753.20 138.56 L 755.80 143.09 L 758.40 145.26 L 761.00 146.44 L 763.60 147.14 L 766.20 147.59 L 768.80 147.90 L 771.40 148.12 L 774.00 148.28 L 776.60 148.40 L 779.20 148.50 L 781.80 148.57 L 784.40 148.63 L 787.00 148.68 L 789.60 148.72 L 792.20 148.75 L 794.80 148.78 L 797.40 148.80 L 800.00 148.82 L 802.60 148.84 L 805.20 148.86 L 807.80 148.87 L 810.40 148.88 L 813.00 148.89 L 815.60 148.90 L 818.20 148.91 L 820.80 148.92 L 823.40 148.93 L 826.00 148.93 L 828.60 148.94 L 831.20 148.94 L 833.80 148.95 L 836.40 148.95 L 839.00 148.95 L 841.60 148.96 L 844.20 148.96 L 846.80 148.96 L 849.40 148.97 L 852.00 148.97 L 854.60 148.97 L 857.20 148.97 L 859.80 148.98 L 862.40 148.98 L 865.00 148.98 L 867.60 148.98 L 870.20 148.98 L 872.80 148.98 L 875.40 148.99 L 878.00 148.99 L 880.60 148.99 L 883.20 148.99 L 885.80 148.99 L 888.40 148.99 L 891.00 148.99 L 893.60 148.99 L 896.20 149.00 L 898.80 149.00 L 901.40 149.00 L 904.00 149.00" fill="none" stroke="#d62728" stroke-width="1.9"/>
+  <text class="math-up" x="744" y="152" font-size="9.5" fill="#64748b" text-anchor="end">0</text>
+  <text class="math-up" x="902" y="161" font-size="9.5" fill="#64748b" text-anchor="end">t = 12</text>
+
+  <text class="math" x="725" y="392" font-size="14" fill="#1e293b" text-anchor="middle">r = |x|</text>
+  <text class="math" x="484" y="208" font-size="14" fill="#1e293b" text-anchor="middle" transform="rotate(-90 484 208)">|(e<tspan class="math-up" dy="-4" font-size="10">−itΔ</tspan><tspan dy="4">u(t))(r)|</tspan></text>
+</svg>
+</body>
+</html>

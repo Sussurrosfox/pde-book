@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  svg {
+    display: block;
+    margin: auto;
+  }
+  .math {
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-style: italic;
+  }
+  .math-up {
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-style: normal;
+  }
+  .txt {
+    font-family: "PingFang SC", "Microsoft YaHei", "SimSun", sans-serif;
+  }
+  .halo {
+    paint-order: stroke;
+    stroke: #ffffff;
+    stroke-width: 1.6px;
+    stroke-linejoin: round;
+  }
+</style>
+</head>
+<body>
+<svg width="960" height="450" viewBox="0 0 960 450" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="clip-plot-a">
+      <rect x="95" y="75" width="350" height="305"/>
+    </clipPath>
+    <clipPath id="clip-plot-b">
+      <rect x="560" y="75" width="355" height="305"/>
+    </clipPath>
+  </defs>
+
+  <!-- 子图标题 -->
+  <text class="txt" x="270" y="34" font-size="15" font-weight="600" fill="#1e293b" text-anchor="middle">
+    (a) 二维 Trudinger–Moser 临界相变 (<tspan class="math">μ</tspan><tspan class="math-up" dy="3" font-size="11">2</tspan><tspan class="math-up" dy="-6" font-size="11" dx="-5">*</tspan><tspan dy="3" dx="2"> = 4π)</tspan>
+  </text>
+  <text class="txt" x="737.5" y="34" font-size="15" font-weight="600" fill="#1e293b" text-anchor="middle">
+    (b) 三维截断气泡多范数双对数标度律
+  </text>
+
+  <!-- ==================== 子图 (a) ==================== -->
+  <!-- 网格线 -->
+  <g stroke="#e2e8f0" stroke-width="1.0">
+    <line x1="179" y1="75" x2="179" y2="380"/>
+    <line x1="263" y1="75" x2="263" y2="380"/>
+    <line x1="347" y1="75" x2="347" y2="380"/>
+    <line x1="431" y1="75" x2="431" y2="380"/>
+    <line x1="95" y1="359.99" x2="445" y2="359.99"/>
+    <line x1="95" y1="300.93" x2="445" y2="300.93"/>
+    <line x1="95" y1="247.03" x2="445" y2="247.03"/>
+    <line x1="95" y1="187.96" x2="445" y2="187.96"/>
+    <line x1="95" y1="134.07" x2="445" y2="134.07"/>
+  </g>
+  <rect x="95" y="75" width="350" height="305" fill="none" stroke="#334155" stroke-width="1.4"/>
+
+  <!-- 曲线数据 -->
+  <g clip-path="url(#clip-plot-a)">
+    <!-- μ = 3π (次临界) -->
+    <path d="M 109.00,335.88 L 123.00,327.78 L 137.00,324.98 L 151.00,324.82 L 165.00,326.11 L 179.00,328.17 L 193.00,330.63 L 207.00,333.23 L 221.00,335.80 L 235.00,338.25 L 249.00,340.52 L 263.00,342.56 L 277.00,344.38 L 291.00,345.97 L 305.00,347.35 L 319.00,348.54 L 333.00,349.55 L 347.00,350.42 L 361.00,351.15 L 375.00,351.78 L 389.00,352.31 L 403.00,352.76 L 417.00,353.15 L 431.00,353.48"
+          fill="none" stroke="#059669" stroke-width="2.2"/>
+    <!-- μ = 4π (精确临界) -->
+    <path d="M 109.00,327.58 L 123.00,313.78 L 137.00,306.05 L 151.00,301.40 L 165.00,298.56 L 179.00,296.86 L 193.00,295.90 L 207.00,295.44 L 221.00,295.31 L 235.00,295.40 L 249.00,295.63 L 263.00,295.95 L 277.00,296.33 L 291.00,296.73 L 305.00,297.14 L 319.00,297.54 L 333.00,297.92 L 347.00,298.29 L 361.00,298.63 L 375.00,298.95 L 389.00,299.24 L 403.00,299.51 L 417.00,299.76 L 431.00,299.99"
+          fill="none" stroke="#2563eb" stroke-width="2.4"/>
+    <!-- μ = 4.8π (超临界指数爆破) -->
+    <path d="M 109.00,320.60 L 123.00,301.13 L 137.00,287.63 L 151.00,276.85 L 165.00,267.42 L 179.00,258.67 L 193.00,250.21 L 207.00,241.82 L 221.00,233.39 L 235.00,224.84 L 249.00,216.16 L 263.00,207.33 L 277.00,198.36 L 291.00,189.27 L 305.00,180.06 L 319.00,170.76 L 333.00,161.38 L 347.00,151.92 L 361.00,142.41 L 375.00,132.85 L 389.00,123.25 L 403.00,113.62 L 417.00,103.96 L 431.00,94.28"
+          fill="none" stroke="#d62728" stroke-width="2.4"/>
+
+    <!-- 采样离散节点标记 (每2步标一次保持清爽) -->
+    <g fill="#059669">
+      <circle cx="109" cy="335.88" r="2.7"/><circle cx="137" cy="324.98" r="2.7"/><circle cx="165" cy="326.11" r="2.7"/>
+      <circle cx="193" cy="330.63" r="2.7"/><circle cx="221" cy="335.80" r="2.7"/><circle cx="249" cy="340.52" r="2.7"/>
+      <circle cx="277" cy="344.38" r="2.7"/><circle cx="305" cy="347.35" r="2.7"/><circle cx="333" cy="349.55" r="2.7"/>
+      <circle cx="361" cy="351.15" r="2.7"/><circle cx="389" cy="352.31" r="2.7"/><circle cx="417" cy="353.15" r="2.7"/>
+    </g>
+    <g fill="#2563eb">
+      <rect x="106.5" y="325.08" width="5" height="5"/><rect x="134.5" y="303.55" width="5" height="5"/><rect x="162.5" y="296.06" width="5" height="5"/>
+      <rect x="190.5" y="293.40" width="5" height="5"/><rect x="218.5" y="292.81" width="5" height="5"/><rect x="246.5" y="293.13" width="5" height="5"/>
+      <rect x="274.5" y="293.83" width="5" height="5"/><rect x="302.5" y="294.64" width="5" height="5"/><rect x="330.5" y="295.42" width="5" height="5"/>
+      <rect x="358.5" y="296.13" width="5" height="5"/><rect x="386.5" y="296.74" width="5" height="5"/><rect x="414.5" y="297.26" width="5" height="5"/>
+    </g>
+    <g fill="#d62728">
+      <polygon points="109,317 112.2,323 105.8,323"/><polygon points="137,284 140.2,290 133.8,290"/><polygon points="165,263.8 168.2,269.8 161.8,269.8"/>
+      <polygon points="193,246.6 196.2,252.6 189.8,252.6"/><polygon points="221,229.8 224.2,235.8 217.8,235.8"/><polygon points="249,212.6 252.2,218.6 245.8,218.6"/>
+      <polygon points="277,194.8 280.2,200.8 273.8,200.8"/><polygon points="305,176.5 308.2,182.5 301.8,182.5"/><polygon points="333,157.8 336.2,163.8 329.8,163.8"/>
+      <polygon points="361,138.8 364.2,144.8 357.8,144.8"/><polygon points="389,119.7 392.2,125.7 385.8,125.7"/><polygon points="417,100.4 420.2,106.4 413.8,106.4"/>
+    </g>
+  </g>
+
+  <!-- 左上角内嵌子窗：二维双对数尖刺能量 -->
+  <rect x="108" y="86" width="144" height="114" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.1"/>
+  <line x1="126" y1="186" x2="245" y2="186" stroke="#475569" stroke-width="1.1"/>
+  <line x1="128" y1="188" x2="128" y2="96" stroke="#475569" stroke-width="1.1"/>
+  <!-- 临界渐近线 θ_c = 0.5 -->
+  <line x1="238.58" y1="96" x2="238.58" y2="186" stroke="#d62728" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <path d="M 139.06,185.96 L 145.69,185.89 L 152.33,185.79 L 158.96,185.64 L 165.60,185.43 L 172.23,185.15 L 178.87,184.77 L 185.50,184.28 L 192.13,183.60 L 198.77,182.67 L 205.40,181.32 L 212.04,179.25 L 218.67,175.75 L 223.10,171.72 L 227.52,164.43 L 230.84,153.45 L 233.05,138.80 L 234.60,118.84"
+        fill="none" stroke="#0d9488" stroke-width="2.0"/>
+  <text class="math" x="134" y="108" font-size="11.5" fill="#0f766e" text-anchor="start"><tspan class="math-up">‖</tspan>∇w<tspan dy="2.5" font-size="8.5">θ</tspan><tspan class="math-up" dy="-2.5">‖</tspan><tspan class="math-up" dy="-4" font-size="8">2</tspan></text>
+  <text class="math" x="184" y="196" font-size="11.5" fill="#475569" text-anchor="middle">θ</text>
+  <text class="math" x="234" y="109" font-size="11" fill="#d62728" text-anchor="end">θ<tspan class="math-up" dy="2.5" font-size="8">c</tspan><tspan dy="-2.5">=½</tspan></text>
+
+  <!-- 子图 (a) 坐标刻度与曲线标注 -->
+  <g class="math-up" font-size="12" fill="#475569">
+    <text x="95"  y="397" text-anchor="middle">0</text>
+    <text x="179" y="397" text-anchor="middle">3</text>
+    <text x="263" y="397" text-anchor="middle">6</text>
+    <text x="347" y="397" text-anchor="middle">9</text>
+    <text x="431" y="397" text-anchor="middle">12</text>
+    <text x="88" y="364" text-anchor="end">3</text>
+    <text x="88" y="305" text-anchor="end">10</text>
+    <text x="88" y="251" text-anchor="end">30</text>
+    <text x="88" y="192" text-anchor="end">10²</text>
+    <text x="88" y="138" text-anchor="end">300</text>
+    <text x="88" y="79"  text-anchor="end">10³</text>
+  </g>
+  <text class="txt" x="270" y="422" font-size="13.5" fill="#1e293b" text-anchor="middle">集中度参数 <tspan class="math">L</tspan></text>
+  <text class="math" x="48" y="228" font-size="13.5" fill="#1e293b" text-anchor="middle" transform="rotate(-90 48 228)">∫<tspan class="math-up" dy="3" font-size="9.5">B₁</tspan><tspan dy="-3"> exp(μm</tspan><tspan class="math-up" dy="3" font-size="9.5">L</tspan><tspan dy="-3">²) dx</tspan></text>
+
+  <text class="math halo" x="348" y="114" font-size="13" fill="#d62728" text-anchor="end">μ = 4.8π &gt; μ<tspan class="math-up" dy="3" font-size="9.5">2</tspan><tspan class="math-up" dy="-5" font-size="9.5" dx="-4">*</tspan></text>
+  <text class="math halo" x="380" y="286" font-size="13" fill="#1d4ed8" text-anchor="middle">μ = 4π = μ<tspan class="math-up" dy="3" font-size="9.5">2</tspan><tspan class="math-up" dy="-5" font-size="9.5" dx="-4">*</tspan></text>
+  <text class="math halo" x="380" y="368" font-size="13" fill="#059669" text-anchor="middle">μ = 3π &lt; μ<tspan class="math-up" dy="3" font-size="9.5">2</tspan><tspan class="math-up" dy="-5" font-size="9.5" dx="-4">*</tspan></text>
+
+  <!-- ==================== 子图 (b) ==================== -->
+  <!-- 网格线 -->
+  <g stroke="#e2e8f0" stroke-width="1.0">
+    <line x1="678.33" y1="75" x2="678.33" y2="380"/>
+    <line x1="796.67" y1="75" x2="796.67" y2="380"/>
+    <line x1="560" y1="347.89" x2="915" y2="347.89"/>
+    <line x1="560" y1="299.57" x2="915" y2="299.57"/>
+    <line x1="560" y1="235.69" x2="915" y2="235.69"/>
+    <line x1="560" y1="187.37" x2="915" y2="187.37"/>
+    <line x1="560" y1="139.05" x2="915" y2="139.05"/>
+    <line x1="560" y1="90.72"  x2="915" y2="90.72"/>
+  </g>
+  <rect x="560" y="75" width="355" height="305" fill="none" stroke="#334155" stroke-width="1.4"/>
+
+  <g clip-path="url(#clip-plot-b)">
+    <!-- 水平理论平台线 E_0^{1/2} 和 M_0^{1/6} -->
+    <line x1="650" y1="117.59" x2="915" y2="117.59" stroke="#1e293b" stroke-width="1.2" stroke-dasharray="5,4"/>
+    <line x1="650" y1="176.87" x2="915" y2="176.87" stroke="#1e293b" stroke-width="1.2" stroke-dasharray="5,4"/>
+
+    <!-- ||∇ũ_λ||_L² (紫) -->
+    <path d="M 560.00,93.00 L 577.75,88.68 L 595.50,87.61 L 613.25,89.39 L 631.00,93.00 L 648.75,97.33 L 666.50,101.57 L 684.25,105.31 L 702.00,108.38 L 719.75,110.79 L 737.50,112.63 L 755.25,114.00 L 773.00,115.01 L 790.75,115.74 L 808.50,116.27 L 826.25,116.65 L 844.00,116.92 L 861.75,117.12 L 879.50,117.26 L 897.25,117.35 L 915.00,117.42"
+          fill="none" stroke="#6d28d9" stroke-width="2.3"/>
+    <!-- ||ũ_λ||_L⁶ (红) -->
+    <path d="M 560.00,193.71 L 577.75,186.81 L 595.50,182.08 L 613.25,179.30 L 631.00,177.90 L 648.75,177.28 L 666.50,177.03 L 684.25,176.93 L 702.00,176.89 L 719.75,176.88 L 737.50,176.88 L 755.25,176.88 L 773.00,176.87 L 790.75,176.87 L 808.50,176.87 L 826.25,176.87 L 844.00,176.87 L 861.75,176.87 L 879.50,176.87 L 897.25,176.87 L 915.00,176.87"
+          fill="none" stroke="#d62728" stroke-width="2.3"/>
+    <!-- ||ũ_λ||_L⁴ (蓝) -->
+    <path d="M 560.00,192.13 L 577.75,185.79 L 595.50,182.06 L 613.25,180.92 L 631.00,181.97 L 648.75,184.63 L 666.50,188.41 L 684.25,192.92 L 702.00,197.92 L 719.75,203.24 L 737.50,208.78 L 755.25,214.47 L 773.00,220.26 L 790.75,226.11 L 808.50,232.02 L 826.25,237.96 L 844.00,243.92 L 861.75,249.90 L 879.50,255.89 L 897.25,261.89 L 915.00,267.89"
+          fill="none" stroke="#2563eb" stroke-width="2.2"/>
+    <!-- ||ũ_λ||_L² (绿) -->
+    <path d="M 560.00,183.15 L 577.75,177.76 L 595.50,175.47 L 613.25,176.40 L 631.00,180.19 L 648.75,186.29 L 666.50,194.11 L 684.25,203.17 L 702.00,213.12 L 719.75,223.68 L 737.50,234.68 L 755.25,245.98 L 773.00,257.51 L 790.75,269.18 L 808.50,280.96 L 826.25,292.82 L 844.00,304.73 L 861.75,316.67 L 879.50,328.65 L 897.25,340.64 L 915.00,352.65"
+          fill="none" stroke="#059669" stroke-width="2.2"/>
+
+    <!-- 离散点标记 (隔点绘制) -->
+    <g fill="#6d28d9">
+      <circle cx="560" cy="93.00" r="2.8"/><circle cx="595.5" cy="87.61" r="2.8"/><circle cx="631" cy="93.00" r="2.8"/>
+      <circle cx="666.5" cy="101.57" r="2.8"/><circle cx="702" cy="108.38" r="2.8"/><circle cx="737.5" cy="112.63" r="2.8"/>
+      <circle cx="773" cy="115.01" r="2.8"/><circle cx="808.5" cy="116.27" r="2.8"/><circle cx="844" cy="116.92" r="2.8"/>
+      <circle cx="879.5" cy="117.26" r="2.8"/><circle cx="915" cy="117.42" r="2.8"/>
+    </g>
+    <g fill="#d62728">
+      <circle cx="560" cy="193.71" r="2.6"/><circle cx="595.5" cy="182.08" r="2.6"/><circle cx="631" cy="177.90" r="2.6"/>
+      <circle cx="666.5" cy="177.03" r="2.6"/><circle cx="702" cy="176.89" r="2.6"/><circle cx="737.5" cy="176.88" r="2.6"/>
+      <circle cx="773" cy="176.87" r="2.6"/><circle cx="808.5" cy="176.87" r="2.6"/><circle cx="844" cy="176.87" r="2.6"/>
+      <circle cx="879.5" cy="176.87" r="2.6"/><circle cx="915" cy="176.87" r="2.6"/>
+    </g>
+    <g fill="#2563eb">
+      <rect x="592.7" y="179.26" width="5.5" height="5.5" transform="rotate(45 595.5 182.06)"/>
+      <rect x="663.7" y="185.61" width="5.5" height="5.5" transform="rotate(45 666.5 188.41)"/>
+      <rect x="734.7" y="205.98" width="5.5" height="5.5" transform="rotate(45 737.5 208.78)"/>
+      <rect x="805.7" y="229.22" width="5.5" height="5.5" transform="rotate(45 808.5 232.02)"/>
+      <rect x="876.7" y="253.09" width="5.5" height="5.5" transform="rotate(45 879.5 255.89)"/>
+    </g>
+    <g fill="#059669">
+      <polygon points="595.5,171.8 598.7,177.8 592.3,177.8"/>
+      <polygon points="666.5,190.5 669.7,196.5 663.3,196.5"/>
+      <polygon points="737.5,231.1 740.7,237.1 734.3,237.1"/>
+      <polygon points="808.5,277.3 811.7,283.3 805.3,283.3"/>
+      <polygon points="879.5,325.0 882.7,331.0 876.3,331.0"/>
+    </g>
+
+    <!-- 精确斜率直角三角 -->
+    <!-- k = -1/4: dx=60, dy=20.35 -->
+    <polygon points="784,210 844,210 844,230.35" fill="none" stroke="#2563eb" stroke-width="1.3"/>
+    <!-- k = -1/2: dx=55, dy=37.31 -->
+    <polygon points="773,274 773,311.31 828,311.31" fill="none" stroke="#059669" stroke-width="1.3"/>
+  </g>
+
+  <!-- 子图 (b) 坐标刻度与标注 -->
+  <g class="math-up" font-size="12" fill="#475569">
+    <text x="560"    y="397" text-anchor="middle">10⁰</text>
+    <text x="678.33" y="397" text-anchor="middle">10¹</text>
+    <text x="796.67" y="397" text-anchor="middle">10²</text>
+    <text x="915"    y="397" text-anchor="middle">10³</text>
+    <text x="553" y="352" text-anchor="end">0.1</text>
+    <text x="553" y="304" text-anchor="end">0.2</text>
+    <text x="553" y="240" text-anchor="end">0.5</text>
+    <text x="553" y="191" text-anchor="end">1</text>
+    <text x="553" y="143" text-anchor="end">2</text>
+    <text x="553" y="95"  text-anchor="end">4</text>
+  </g>
+  <text class="txt" x="737.5" y="422" font-size="13.5" fill="#1e293b" text-anchor="middle">气泡集中倍率 <tspan class="math">λ</tspan></text>
+  <text class="txt" x="512" y="228" font-size="13.5" fill="#1e293b" text-anchor="middle" transform="rotate(-90 512 228)">球内范数 <tspan class="math-up">‖·‖</tspan><tspan class="math" dy="3" font-size="9.5">B<tspan class="math-up" dy="2" font-size="7.5">1</tspan></tspan></text>
+
+  <!-- 曲线标签与斜率三角标注 -->
+  <text class="math halo" x="805" y="103" font-size="12.5" fill="#6d28d9" text-anchor="middle"><tspan class="math-up">‖</tspan>∇ũ<tspan dy="3" font-size="9">λ</tspan><tspan class="math-up" dy="-3">‖</tspan><tspan dy="3" font-size="9">L<tspan class="math-up" dy="-2.5" font-size="7.5">2</tspan></tspan><tspan dy="-0.5" dx="2"> → (√3/2)π ≈ 2.721</tspan></text>
+  <text class="math halo" x="805" y="164" font-size="12.5" fill="#d62728" text-anchor="middle"><tspan class="math-up">‖</tspan>ũ<tspan dy="3" font-size="9">λ</tspan><tspan class="math-up" dy="-3">‖</tspan><tspan dy="3" font-size="9">L<tspan class="math-up" dy="-2.5" font-size="7.5">6</tspan></tspan><tspan dy="-0.5" dx="2"> → (π²/4)</tspan><tspan class="math-up" dy="-5" font-size="9">1/6</tspan><tspan dy="5"> ≈ 1.162</tspan></text>
+  <text class="math halo" x="845" y="200" font-size="12.5" fill="#2563eb" text-anchor="middle"><tspan class="math-up">‖</tspan>ũ<tspan dy="3" font-size="9">λ</tspan><tspan class="math-up" dy="-3">‖</tspan><tspan dy="3" font-size="9">L<tspan class="math-up" dy="-2.5" font-size="7.5">4</tspan></tspan><tspan dy="-0.5" dx="2"> ∝ λ⁻¹/⁴</tspan></text>
+  <text class="math halo" x="850" y="226" font-size="11.5" fill="#2563eb" text-anchor="start">k = −¼</text>
+  <text class="math halo" x="765" y="330" font-size="12.5" fill="#059669" text-anchor="middle"><tspan class="math-up">‖</tspan>ũ<tspan dy="3" font-size="9">λ</tspan><tspan class="math-up" dy="-3">‖</tspan><tspan dy="3" font-size="9">L<tspan class="math-up" dy="-2.5" font-size="7.5">2</tspan></tspan><tspan dy="-0.5" dx="2"> ∝ λ⁻¹/²</tspan></text>
+  <text class="math halo" x="769" y="297" font-size="11.5" fill="#059669" text-anchor="end">k = −½</text>
+</svg>
+</body>
+</html>

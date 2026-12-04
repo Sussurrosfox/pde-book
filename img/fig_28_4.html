@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  svg {
+    display: block;
+    margin: auto;
+  }
+  .math {
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-style: italic;
+  }
+  .math-up {
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-style: normal;
+  }
+  .txt {
+    font-family: "PingFang SC", "Microsoft YaHei", "SimSun", sans-serif;
+  }
+  .halo {
+    paint-order: stroke;
+    stroke: #ffffff;
+    stroke-width: 3.5px;
+    stroke-linejoin: round;
+  }
+</style>
+</head>
+<body>
+<svg width="960" height="435" viewBox="0 0 960 435" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arr-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0.5 L7,3 L0,5.5 L1.8,3 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-red" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0.5 L7,3 L0,5.5 L1.8,3 z" fill="#d62728"/>
+    </marker>
+    <marker id="arr-slate" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto">
+      <path d="M0,0.5 L6.5,3 L0,5.5 L1.5,3 z" fill="#475569"/>
+    </marker>
+    <radialGradient id="ball-1" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#e0f2fe"/>
+      <stop offset="65%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#1e3a8a"/>
+    </radialGradient>
+    <radialGradient id="ball-2" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#fef3c7"/>
+      <stop offset="65%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </radialGradient>
+  </defs>
+
+  <line x1="482" y1="20" x2="482" y2="415" stroke="#e2e8f0" stroke-width="1.2" stroke-dasharray="4,4"/>
+
+  <!-- ================= PANEL (a): Forward Evolution & One-Sided Chaos ================= -->
+  <text x="22" y="28" font-size="14" font-weight="bold" fill="#0f172a">
+    <tspan class="math-up">(a) </tspan><tspan class="txt">正向演化 </tspan><tspan class="math">t ∈ [0, t</tspan><tspan dy="3" font-size="10" class="math-up">1</tspan><tspan dy="-3" class="math">]</tspan><tspan class="txt">：入射无关联 vs 出射关联尾迹</tspan>
+  </text>
+
+  <!-- Uncorrelated pre-collision history cone (bottom half) -->
+  <polygon points="90,295 215.2,225 274.8,225 395,285 352.1,330 126.8,330" fill="rgba(37,99,235,0.05)" stroke="none"/>
+  <!-- Correlated post-collision wake band (top half) -->
+  <polygon points="105,155 215.2,225 274.8,225 385,165 363.1,125 137.9,125" fill="rgba(214,39,40,0.08)" stroke="none"/>
+
+  <!-- Wavy correlation links between outgoing particles -->
+  <path d="M 188,207 Q 215,196 245,207 T 302,207" fill="none" stroke="#d62728" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <path d="M 164,191 Q 205,178 245,191 T 328,191" fill="none" stroke="#d62728" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <path d="M 142,175 Q 195,160 245,175 T 355,175" fill="none" stroke="#d62728" stroke-width="1.5" stroke-dasharray="4,2"/>
+
+  <!-- Exclusion contact sphere centered at c1=(215.2, 225) with radius d0=59.5 -->
+  <!-- Incoming hemisphere (x > 215.2, where (v2-v1).omega < 0): Blue arc -->
+  <path d="M 215.2,165.5 A 59.5,59.5 0 0 1 215.2,284.5" fill="none" stroke="#2563eb" stroke-width="2.8"/>
+  <!-- Outgoing hemisphere (x < 215.2, where (v2-v1).omega > 0): Red dashed arc -->
+  <path d="M 215.2,284.5 A 59.5,59.5 0 0 1 215.2,165.5" fill="none" stroke="#d62728" stroke-width="2.6" stroke-dasharray="5,3"/>
+
+  <!-- Trajectories -->
+  <!-- Pre-collision incoming (Blue) -->
+  <line x1="126.8" y1="263.7" x2="208" y2="228.1" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+  <line x1="352.1" y1="252.6" x2="282" y2="227.6" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+  <!-- Post-collision outgoing (Red) -->
+  <line x1="215.2" y1="225" x2="144" y2="189.4" stroke="#d62728" stroke-width="2.2" marker-end="url(#arr-red)"/>
+  <line x1="274.8" y1="225" x2="356" y2="199.6" stroke="#d62728" stroke-width="2.2" marker-end="url(#arr-red)"/>
+
+  <!-- Colliding hard spheres at t_c -->
+  <circle cx="215.2" cy="225" r="29.7" fill="url(#ball-1)" fill-opacity="0.82" stroke="#1e3a8a" stroke-width="1.6"/>
+  <circle cx="274.8" cy="225" r="29.7" fill="url(#ball-2)" fill-opacity="0.82" stroke="#92400e" stroke-width="1.6"/>
+  <text class="math-up" x="215.2" y="230" font-size="14" fill="#ffffff" font-weight="bold" text-anchor="middle">1</text>
+  <text class="math-up" x="274.8" y="230" font-size="14" fill="#ffffff" font-weight="bold" text-anchor="middle">2</text>
+
+  <!-- Contact normal omega at contact point (245, 225) -->
+  <line x1="245" y1="225" x2="294" y2="225" stroke="#1e293b" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+  <text class="math halo" x="304" y="218" font-size="14" fill="#1e293b" font-weight="bold">ω</text>
+
+  <!-- Labels (a) -->
+  <text class="math halo" x="155" y="266" font-size="14" fill="#2563eb" text-anchor="end">v<tspan dy="3" font-size="10" class="math-up">1</tspan></text>
+  <text class="math halo" x="342" y="262" font-size="14" fill="#2563eb" text-anchor="start">v<tspan dy="3" font-size="10" class="math-up">2</tspan></text>
+  <text class="math halo" x="136" y="188" font-size="14" fill="#d62728" text-anchor="end">v<tspan dy="3" font-size="10" class="math-up">1</tspan><tspan dy="-3">′</tspan></text>
+  <text class="math halo" x="358" y="188" font-size="14" fill="#d62728" text-anchor="start">v<tspan dy="3" font-size="10" class="math-up">2</tspan><tspan dy="-3">′</tspan></text>
+
+  <!-- Hemisphere & Factorization Labels -->
+  <text class="txt" x="245" y="102" font-size="12" fill="#b91c1c" font-weight="600" text-anchor="middle">碰撞后出射区：携带微观关联</text>
+  <text class="math" x="245" y="122" font-size="13" fill="#d62728" text-anchor="middle">
+    g<tspan dy="3" font-size="9.5" class="math-up">2</tspan><tspan dy="-8" dx="0" font-size="9.5" class="math-up">(N)</tspan><tspan dy="5"> = f</tspan><tspan dy="3" font-size="9.5" class="math-up">2</tspan><tspan dy="-3"> − f</tspan><tspan dy="3" font-size="9.5" class="math-up">1</tspan><tspan dy="-3"> ⊗ f</tspan><tspan dy="3" font-size="9.5" class="math-up">1</tspan><tspan dy="-3"> ≠ 0</tspan>
+  </text>
+
+  <text class="txt" x="245" y="346" font-size="12" fill="#1d4ed8" font-weight="600" text-anchor="middle">碰撞前入射半球：分子混沌成立</text>
+  <text class="math" x="245" y="366" font-size="13" fill="#2563eb" text-anchor="middle">
+    (v<tspan dy="3" font-size="9.5" class="math-up">2</tspan><tspan dy="-3"> − v</tspan><tspan dy="3" font-size="9.5" class="math-up">1</tspan><tspan dy="-3">)·ω &lt; 0,   f</tspan><tspan dy="3" font-size="9.5" class="math-up">2</tspan><tspan dy="-8" dx="0" font-size="9.5" class="math-up">in</tspan><tspan dy="5"> → f</tspan><tspan dy="3" font-size="9.5" class="math-up">1</tspan><tspan dy="-3"> ⊗ f</tspan><tspan dy="3" font-size="9.5" class="math-up">1</tspan>
+  </text>
+  <text class="math halo" x="245" y="388" font-size="12.5" fill="#059669" text-anchor="middle">dH / dt ≤ 0</text>
+
+  <!-- ================= PANEL (b): Loschmidt Velocity Reversal ================= -->
+  <text x="502" y="28" font-size="14" font-weight="bold" fill="#0f172a">
+    <tspan class="math-up">(b) </tspan><tspan class="txt">Loschmidt 速度反演 </tspan><tspan class="math">v</tspan><tspan dy="3" font-size="10" class="math">i</tspan><tspan dy="-3" class="math"> ↦ −v</tspan><tspan dy="3" font-size="10" class="math">i</tspan><tspan dy="-3" class="txt">：关联倒灌破缺</tspan>
+  </text>
+
+  <!-- Reversed incoming correlated wake (now on TOP incoming side!) -->
+  <polygon points="575,95 685.2,165 744.8,165 855,105 833.2,72 607.9,72" fill="rgba(214,39,40,0.11)" stroke="none"/>
+  <path d="M 658,147 Q 685,136 715,147 T 772,147" fill="none" stroke="#d62728" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <path d="M 634,131 Q 675,118 715,131 T 798,131" fill="none" stroke="#d62728" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <path d="M 612,115 Q 665,100 715,115 T 825,115" fill="none" stroke="#d62728" stroke-width="1.5" stroke-dasharray="4,2"/>
+
+  <!-- New incoming hemisphere covered by RED correlation! -->
+  <path d="M 685.2,105.5 A 59.5,59.5 0 0 1 685.2,224.5" fill="none" stroke="#d62728" stroke-width="3.0"/>
+  <path d="M 685.2,224.5 A 59.5,59.5 0 0 1 685.2,105.5" fill="none" stroke="#94a3b8" stroke-width="2.0" stroke-dasharray="4,3"/>
+
+  <!-- Reversed Trajectories: incoming from top (RED correlated!), outgoing toward bottom -->
+  <line x1="607.9" y1="126.3" x2="679" y2="161.9" stroke="#d62728" stroke-width="2.3" marker-end="url(#arr-red)"/>
+  <line x1="833.2" y1="137.4" x2="752" y2="162.7" stroke="#d62728" stroke-width="2.3" marker-end="url(#arr-red)"/>
+
+  <line x1="685.2" y1="165" x2="604" y2="200.6" stroke="#64748b" stroke-width="2.0" stroke-dasharray="4,3" marker-end="url(#arr-slate)"/>
+  <line x1="744.8" y1="165" x2="815" y2="190.2" stroke="#64748b" stroke-width="2.0" stroke-dasharray="4,3" marker-end="url(#arr-slate)"/>
+
+  <!-- Colliding hard spheres in (b) -->
+  <circle cx="685.2" cy="165" r="29.7" fill="url(#ball-1)" fill-opacity="0.82" stroke="#1e3a8a" stroke-width="1.6"/>
+  <circle cx="744.8" cy="165" r="29.7" fill="url(#ball-2)" fill-opacity="0.82" stroke="#92400e" stroke-width="1.6"/>
+  <text class="math-up" x="685.2" y="170" font-size="14" fill="#ffffff" font-weight="bold" text-anchor="middle">1</text>
+  <text class="math-up" x="744.8" y="170" font-size="14" fill="#ffffff" font-weight="bold" text-anchor="middle">2</text>
+
+  <!-- Labels (b) main -->
+  <text class="math halo" x="602" y="118" font-size="13.5" fill="#d62728" text-anchor="end">−v<tspan dy="3" font-size="9.5" class="math-up">1</tspan><tspan dy="-3">′</tspan></text>
+  <text class="math halo" x="838" y="128" font-size="13.5" fill="#d62728" text-anchor="start">−v<tspan dy="3" font-size="9.5" class="math-up">2</tspan><tspan dy="-3">′</tspan></text>
+  <text class="txt" x="715" y="64" font-size="12" fill="#b91c1c" font-weight="600" text-anchor="middle">预谋关联倒灌入新入射半球！</text>
+  <text class="math" x="715" y="84" font-size="12.5" fill="#d62728" text-anchor="middle">
+    f<tspan dy="3" font-size="9" class="math-up">2</tspan><tspan dy="-8" dx="0" font-size="9" class="math-up">in</tspan><tspan dy="5">(t</tspan><tspan dy="3" font-size="9" class="math-up">1</tspan><tspan dy="-7" dx="0" font-size="9" class="math-up">+</tspan><tspan dy="4">) ≠ f</tspan><tspan dy="3" font-size="9" class="math-up">1</tspan><tspan dy="-3"> ⊗ f</tspan><tspan dy="3" font-size="9" class="math-up">1</tspan>
+  </text>
+  <text class="txt halo" x="715" y="246" font-size="11.5" fill="#475569" text-anchor="middle">重碰撞解缠（退回低熵初态）</text>
+
+  <!-- Bottom Timeline Inset of Panel (b): H(t) Bifurcation -->
+  <g>
+    <rect x="502" y="274" width="436" height="150" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text class="txt" x="514" y="294" font-size="11.5" fill="#0f172a" font-weight="600">反演时刻 t<tspan dy="2" font-size="9">1</tspan><tspan dy="-2"> 处的 </tspan><tspan class="math">H(t)</tspan><tspan> 分岔对比</tspan></text>
+
+    <!-- Inset Axes -->
+    <line x1="535" y1="414" x2="922" y2="414" stroke="#475569" stroke-width="1.3" marker-end="url(#arr-slate)"/>
+    <line x1="535" y1="416" x2="535" y2="310" stroke="#475569" stroke-width="1.3" marker-end="url(#arr-slate)"/>
+
+    <!-- Vertical dashed line at t = t_1 (x = 722.5) -->
+    <line x1="722.5" y1="316" x2="722.5" y2="414" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>
+
+    <!-- Naive Boltzmann continuation (blue dashed descending) -->
+    <path d="M 722.5,398.4 L 741.2,400.7 L 760,402.6 L 778.8,404.3 L 797.5,405.7 L 816.2,407 L 835,408.1 L 853.8,409 L 872.5,409.9 L 891.2,410.6 L 910,411.2" fill="none" stroke="#2563eb" stroke-width="2.0" stroke-dasharray="5,3"/>
+
+    <!-- Exact Microscopic V-rebound H_micro(t) -->
+    <path d="M 535,346.6 L 553.8,355.6 L 572.5,363.4 L 591.2,370.2 L 610,376.1 L 628.8,381.2 L 647.5,385.7 L 666.2,389.6 L 685,393 L 703.8,395.9 L 722.5,398.4 L 741.2,395.9 L 760,393 L 778.8,389.6 L 797.5,385.7 L 816.2,381.2 L 835,376.1 L 853.8,370.2 L 872.5,363.4 L 891.2,355.6 L 910,346.6" fill="none" stroke="#d62728" stroke-width="2.3"/>
+    <circle cx="722.5" cy="398.4" r="3.8" fill="#d62728" stroke="#ffffff" stroke-width="1"/>
+
+    <!-- Axis Ticks & Labels -->
+    <text class="math" x="528" y="322" font-size="12.5" fill="#1e293b" text-anchor="end">H</text>
+    <text class="math" x="535" y="427" font-size="11.5" fill="#475569" text-anchor="middle">0</text>
+    <text class="math" x="722.5" y="427" font-size="11.5" fill="#d62728" text-anchor="middle" font-weight="bold">t<tspan dy="2" font-size="8.5" class="math-up">1</tspan><tspan dy="-2" class="txt" font-size="10"> (反演)</tspan></text>
+    <text class="math" x="910" y="427" font-size="11.5" fill="#475569" text-anchor="middle">2t<tspan dy="2" font-size="8.5" class="math-up">1</tspan></text>
+    <text class="math" x="928" y="418" font-size="12" fill="#1e293b" text-anchor="end">t</text>
+
+    <!-- Curve labels inside inset -->
+    <text class="math" x="855" y="336" font-size="11.5" fill="#d62728" text-anchor="middle">H<tspan dy="2" font-size="8.5" class="math-up">micro</tspan><tspan dy="-2">(t) 真解回升</tspan></text>
+    <text class="txt" x="850" y="394" font-size="10.5" fill="#2563eb" text-anchor="middle">错用无关联 Boltzmann</text>
+  </g>
+</svg>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  svg {
+    display: block;
+    margin: auto;
+  }
+  .math {
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-style: italic;
+  }
+  .math-up {
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-style: normal;
+  }
+  .txt {
+    font-family: "PingFang SC", "Microsoft YaHei", "SimSun", sans-serif;
+  }
+  .halo {
+    paint-order: stroke;
+    stroke: #ffffff;
+    stroke-width: 2.4px;
+    stroke-linejoin: round;
+  }
+</style>
+</head>
+<body>
+<svg width="980" height="590" viewBox="0 0 980 590" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arr-slate" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto">
+      <path d="M0,0 L6.5,3 L0,6 L1.8,3 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-emerald" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto">
+      <path d="M0,0 L6.5,3 L0,6 L1.8,3 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-blue" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto">
+      <path d="M0,0 L6.5,3 L0,6 L1.8,3 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-gray" markerWidth="6" markerHeight="6" refX="4.5" refY="2.5" orient="auto">
+      <path d="M0,0 L5.5,2.5 L0,5 L1.5,2.5 z" fill="#64748b"/>
+    </marker>
+    <marker id="arr-ink" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto">
+      <path d="M0,0 L6.5,3 L0,6 L1.8,3 z" fill="#1e293b"/>
+    </marker>
+    <radialGradient id="red-sphere" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#fca5a5"/>
+      <stop offset="55%" stop-color="#dc2626"/>
+      <stop offset="100%" stop-color="#7f1d1d"/>
+    </radialGradient>
+    <radialGradient id="violet-core" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#e9d5ff" stop-opacity="0.95"/>
+      <stop offset="55%" stop-color="#8b5cf6" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#5b21b6" stop-opacity="0.35"/>
+    </radialGradient>
+  </defs>
+  <line x1="260" y1="22" x2="260" y2="572" stroke="#f1f5f9" stroke-width="1.5"/>
+  <line x1="490" y1="22" x2="490" y2="572" stroke="#f1f5f9" stroke-width="1.5"/>
+  <line x1="720" y1="22" x2="720" y2="572" stroke="#f1f5f9" stroke-width="1.5"/>
+  <rect x="18" y="18" width="944" height="132" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+  <line x1="18" y1="366" x2="962" y2="366" stroke="#e2e8f0" stroke-width="1.2" stroke-dasharray="5,4"/>
+  <text class="math" x="145" y="57" font-size="16" fill="#1e293b" text-anchor="middle">H<tspan dy="-6" font-size="11">1</tspan><tspan dy="6">(Ω)</tspan></text>
+  <text class="math" x="375" y="57" font-size="16" fill="#1e293b" text-anchor="middle">H(<tspan class="math-up">curl</tspan>; Ω)</text>
+  <text class="math" x="605" y="57" font-size="16" fill="#1e293b" text-anchor="middle">H(<tspan class="math-up">div</tspan>; Ω)</text>
+  <text class="math" x="835" y="57" font-size="16" fill="#1e293b" text-anchor="middle">L<tspan dy="-6" font-size="11">2</tspan><tspan dy="6">(Ω)</tspan></text>
+  <text class="math" x="38" y="57" font-size="15" fill="#64748b" text-anchor="middle">0</text>
+  <line x1="48" y1="52" x2="99" y2="52" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+  <text class="math" x="942" y="57" font-size="15" fill="#64748b" text-anchor="middle">0</text>
+  <line x1="877" y1="52" x2="928" y2="52" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+  <line x1="187" y1="52" x2="323" y2="52" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <text class="math-up halo" x="255.0" y="42" font-size="13" fill="#334155" text-anchor="middle">grad</text>
+  <line x1="427" y1="52" x2="555" y2="52" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <text class="math-up halo" x="491.0" y="42" font-size="13" fill="#334155" text-anchor="middle">curl</text>
+  <line x1="653" y1="52" x2="793" y2="52" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <text class="math-up halo" x="723.0" y="42" font-size="13" fill="#334155" text-anchor="middle">div</text>
+  <line x1="145" y1="66" x2="145" y2="100" stroke="#2563eb" stroke-width="1.7" stroke-dasharray="4,3" marker-end="url(#arr-blue)"/>
+  <text class="math halo" x="159" y="89.0" font-size="14" fill="#2563eb" text-anchor="start">Π<tspan dy="4" font-size="10">h</tspan><tspan dy="-9" font-size="10">0</tspan></text>
+  <line x1="375" y1="66" x2="375" y2="100" stroke="#2563eb" stroke-width="1.7" stroke-dasharray="4,3" marker-end="url(#arr-blue)"/>
+  <text class="math halo" x="389" y="89.0" font-size="14" fill="#2563eb" text-anchor="start">Π<tspan dy="4" font-size="10">h</tspan><tspan dy="-9" font-size="10">1</tspan></text>
+  <line x1="605" y1="66" x2="605" y2="100" stroke="#2563eb" stroke-width="1.7" stroke-dasharray="4,3" marker-end="url(#arr-blue)"/>
+  <text class="math halo" x="619" y="89.0" font-size="14" fill="#2563eb" text-anchor="start">Π<tspan dy="4" font-size="10">h</tspan><tspan dy="-9" font-size="10">2</tspan></text>
+  <line x1="835" y1="66" x2="835" y2="100" stroke="#2563eb" stroke-width="1.7" stroke-dasharray="4,3" marker-end="url(#arr-blue)"/>
+  <text class="math halo" x="849" y="89.0" font-size="14" fill="#2563eb" text-anchor="start">Π<tspan dy="4" font-size="10">h</tspan><tspan dy="-9" font-size="10">3</tspan></text>
+  <rect x="93" y="104" width="104" height="34" rx="7" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+  <text class="math" x="145" y="126" font-size="14" fill="#1e293b" text-anchor="middle">P<tspan dy="3" font-size="10">1</tspan><tspan dy="-8" font-size="10">−</tspan><tspan dy="5">Λ</tspan><tspan dy="-6" font-size="10">0</tspan><tspan dy="6" font-size="12" fill="#475569"> (P₁)</tspan></text>
+  <rect x="323" y="104" width="104" height="34" rx="7" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+  <text class="math" x="375" y="126" font-size="14" fill="#1e293b" text-anchor="middle">P<tspan dy="3" font-size="10">1</tspan><tspan dy="-8" font-size="10">−</tspan><tspan dy="5">Λ</tspan><tspan dy="-6" font-size="10">1</tspan><tspan dy="6" font-size="12" fill="#475569"> (ND₁)</tspan></text>
+  <rect x="553" y="104" width="104" height="34" rx="7" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+  <text class="math" x="605" y="126" font-size="14" fill="#1e293b" text-anchor="middle">P<tspan dy="3" font-size="10">1</tspan><tspan dy="-8" font-size="10">−</tspan><tspan dy="5">Λ</tspan><tspan dy="-6" font-size="10">2</tspan><tspan dy="6" font-size="12" fill="#475569"> (RT₀)</tspan></text>
+  <rect x="783" y="104" width="104" height="34" rx="7" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+  <text class="math" x="835" y="126" font-size="14" fill="#1e293b" text-anchor="middle">P<tspan dy="3" font-size="10">1</tspan><tspan dy="-8" font-size="10">−</tspan><tspan dy="5">Λ</tspan><tspan dy="-6" font-size="10">3</tspan><tspan dy="6" font-size="12" fill="#475569"> (P₀)</tspan></text>
+  <line x1="199" y1="122" x2="319" y2="122" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr-ink)"/>
+  <text class="math halo" x="259.0" y="113" font-size="13" fill="#1e293b" text-anchor="middle">d<tspan dy="3" font-size="10">0</tspan></text>
+  <line x1="429" y1="122" x2="549" y2="122" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr-ink)"/>
+  <text class="math halo" x="489.0" y="113" font-size="13" fill="#1e293b" text-anchor="middle">d<tspan dy="3" font-size="10">1</tspan></text>
+  <line x1="659" y1="122" x2="779" y2="122" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr-ink)"/>
+  <text class="math halo" x="719.0" y="113" font-size="13" fill="#1e293b" text-anchor="middle">d<tspan dy="3" font-size="10">2</tspan></text>
+  <polygon points="58.10,270.19 177.87,305.25 145.00,159.70" fill="rgba(226,232,240,0.32)" stroke="none"/>
+  <polygon points="177.87,305.25 199.03,248.86 145.00,159.70" fill="rgba(226,232,240,0.32)" stroke="none"/>
+  <line x1="58.10" y1="270.19" x2="177.87" y2="305.25" stroke="#334155" stroke-width="1.7"/>
+  <line x1="177.87" y1="305.25" x2="199.03" y2="248.86" stroke="#334155" stroke-width="1.7"/>
+  <line x1="199.03" y1="248.86" x2="58.10" y2="270.19" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <line x1="58.10" y1="270.19" x2="145.00" y2="159.70" stroke="#334155" stroke-width="1.7"/>
+  <line x1="177.87" y1="305.25" x2="145.00" y2="159.70" stroke="#334155" stroke-width="1.7"/>
+  <line x1="199.03" y1="248.86" x2="145.00" y2="159.70" stroke="#334155" stroke-width="1.7"/>
+  <circle cx="199.03" cy="248.86" r="6.8" fill="url(#red-sphere)" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="58.10" cy="270.19" r="6.8" fill="url(#red-sphere)" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="145.00" cy="159.70" r="6.8" fill="url(#red-sphere)" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="177.87" cy="305.25" r="6.8" fill="url(#red-sphere)" stroke="#ffffff" stroke-width="1.2"/>
+  <text class="math halo" x="145" y="338" font-size="14" fill="#d62728" text-anchor="middle">u(v<tspan dy="3" font-size="10">i</tspan><tspan dy="-3">)  [4 DOFs]</tspan></text>
+  <polygon points="288.10,270.19 407.87,305.25 375.00,159.70" fill="rgba(226,232,240,0.32)" stroke="none"/>
+  <polygon points="407.87,305.25 429.03,248.86 375.00,159.70" fill="rgba(226,232,240,0.32)" stroke="none"/>
+  <line x1="288.10" y1="270.19" x2="407.87" y2="305.25" stroke="#334155" stroke-width="1.7"/>
+  <line x1="407.87" y1="305.25" x2="429.03" y2="248.86" stroke="#334155" stroke-width="1.7"/>
+  <line x1="429.03" y1="248.86" x2="288.10" y2="270.19" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <line x1="288.10" y1="270.19" x2="375.00" y2="159.70" stroke="#334155" stroke-width="1.7"/>
+  <line x1="407.87" y1="305.25" x2="375.00" y2="159.70" stroke="#334155" stroke-width="1.7"/>
+  <line x1="429.03" y1="248.86" x2="375.00" y2="159.70" stroke="#334155" stroke-width="1.7"/>
+  <line x1="332.63" y1="283.23" x2="363.34" y2="292.21" stroke="#059669" stroke-width="2.6" opacity="1.0" marker-end="url(#arr-emerald)"/>
+  <line x1="412.83" y1="292.04" x2="424.07" y2="262.07" stroke="#059669" stroke-width="2.6" opacity="1.0" marker-end="url(#arr-emerald)"/>
+  <line x1="374.38" y1="257.13" x2="342.74" y2="261.92" stroke="#059669" stroke-width="2.6" opacity="0.55" marker-end="url(#arr-emerald)"/>
+  <line x1="321.66" y1="227.52" x2="341.44" y2="202.37" stroke="#059669" stroke-width="2.6" opacity="1.0" marker-end="url(#arr-emerald)"/>
+  <line x1="394.96" y1="248.08" x2="387.91" y2="216.87" stroke="#059669" stroke-width="2.6" opacity="1.0" marker-end="url(#arr-emerald)"/>
+  <line x1="410.31" y1="217.96" x2="393.72" y2="190.60" stroke="#059669" stroke-width="2.6" opacity="1.0" marker-end="url(#arr-emerald)"/>
+  <text class="math halo" x="375" y="338" font-size="14" fill="#059669" text-anchor="middle">∫<tspan dy="4" font-size="10">e</tspan><tspan dy="-4"> </tspan><tspan class="math-up" font-weight="bold">E</tspan>·d<tspan class="math-up" font-weight="bold">l</tspan>  [6 DOFs]</text>
+  <polygon points="518.10,270.19 637.87,305.25 605.00,159.70" fill="rgba(226,232,240,0.32)" stroke="none"/>
+  <polygon points="637.87,305.25 659.03,248.86 605.00,159.70" fill="rgba(226,232,240,0.32)" stroke="none"/>
+  <line x1="518.10" y1="270.19" x2="637.87" y2="305.25" stroke="#334155" stroke-width="1.7"/>
+  <line x1="637.87" y1="305.25" x2="659.03" y2="248.86" stroke="#334155" stroke-width="1.7"/>
+  <line x1="659.03" y1="248.86" x2="518.10" y2="270.19" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <line x1="518.10" y1="270.19" x2="605.00" y2="159.70" stroke="#334155" stroke-width="1.7"/>
+  <line x1="637.87" y1="305.25" x2="605.00" y2="159.70" stroke="#334155" stroke-width="1.7"/>
+  <line x1="659.03" y1="248.86" x2="605.00" y2="159.70" stroke="#334155" stroke-width="1.7"/>
+  <circle cx="594.04" cy="226.25" r="3.2" fill="#2563eb" opacity="0.45"/>
+  <line x1="594.04" y1="226.25" x2="574.72" y2="191.42" stroke="#2563eb" stroke-width="2.5" opacity="0.45" marker-end="url(#arr-blue)"/>
+  <circle cx="605.00" cy="274.77" r="3.2" fill="#2563eb" opacity="0.45"/>
+  <line x1="605.00" y1="274.77" x2="605.00" y2="325.50" stroke="#2563eb" stroke-width="2.5" opacity="0.45" marker-end="url(#arr-blue)"/>
+  <circle cx="633.97" cy="237.94" r="3.2" fill="#2563eb" opacity="1.0"/>
+  <line x1="633.97" y1="237.94" x2="685.06" y2="223.71" stroke="#2563eb" stroke-width="2.5" opacity="1.0" marker-end="url(#arr-blue)"/>
+  <circle cx="586.99" cy="245.05" r="3.2" fill="#2563eb" opacity="1.0"/>
+  <line x1="586.99" y1="245.05" x2="555.23" y2="243.36" stroke="#2563eb" stroke-width="2.5" opacity="1.0" marker-end="url(#arr-blue)"/>
+  <text class="math halo" x="605" y="338" font-size="14" fill="#2563eb" text-anchor="middle">∬<tspan dy="4" font-size="10">f</tspan><tspan dy="-4"> </tspan><tspan class="math-up" font-weight="bold">B</tspan>·ν<tspan dy="4" font-size="10">f</tspan><tspan dy="-4"> dS  [4 DOFs]</tspan></text>
+  <polygon points="748.10,270.19 867.87,305.25 835.00,159.70" fill="rgba(226,232,240,0.32)" stroke="none"/>
+  <polygon points="867.87,305.25 889.03,248.86 835.00,159.70" fill="rgba(226,232,240,0.32)" stroke="none"/>
+  <line x1="748.10" y1="270.19" x2="867.87" y2="305.25" stroke="#334155" stroke-width="1.7"/>
+  <line x1="867.87" y1="305.25" x2="889.03" y2="248.86" stroke="#334155" stroke-width="1.7"/>
+  <line x1="889.03" y1="248.86" x2="748.10" y2="270.19" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <line x1="748.10" y1="270.19" x2="835.00" y2="159.70" stroke="#334155" stroke-width="1.7"/>
+  <line x1="867.87" y1="305.25" x2="835.00" y2="159.70" stroke="#334155" stroke-width="1.7"/>
+  <line x1="889.03" y1="248.86" x2="835.00" y2="159.70" stroke="#334155" stroke-width="1.7"/>
+  <polygon points="786.33,259.55 853.41,279.18 835.00,197.67" fill="url(#violet-core)" stroke="#7c3aed" stroke-width="1.0" opacity="0.82"/>
+  <polygon points="853.41,279.18 865.26,247.60 835.00,197.67" fill="url(#violet-core)" stroke="#7c3aed" stroke-width="1.0" opacity="0.82"/>
+  <polygon points="786.33,259.55 853.41,279.18 865.26,247.60" fill="url(#violet-core)" stroke="#7c3aed" stroke-width="1.0" opacity="0.82"/>
+  <text class="math halo" x="835" y="338" font-size="14" fill="#7c3aed" text-anchor="middle">∭<tspan dy="4" font-size="10">T</tspan><tspan dy="-4"> ρ dx  [1 DOF]</tspan></text>
+  <polygon points="69.0,456.0 145,398.0 145,514.0" fill="rgba(214,39,40,0.06)" stroke="#475569" stroke-width="1.5"/>
+  <polygon points="221.0,456.0 145,398.0 145,514.0" fill="rgba(214,39,40,0.06)" stroke="#475569" stroke-width="1.5"/>
+  <line x1="145" y1="398.0" x2="145" y2="514.0" stroke="#0f172a" stroke-width="2.4"/>
+  <text class="math halo" x="150" y="409.0" font-size="13" fill="#0f172a">F</text>
+  <polyline points="119.5,456.0 145.0,432.8 170.5,456.0" fill="none" stroke="#d62728" stroke-width="1.7" opacity="0.82"/>
+  <polyline points="109.2,456.0 145.0,465.3 180.8,456.0" fill="none" stroke="#d62728" stroke-width="1.7" opacity="0.82"/>
+  <polyline points="129.7,456.0 145.0,493.1 160.3,456.0" fill="none" stroke="#d62728" stroke-width="1.7" opacity="0.82"/>
+  <circle cx="145" cy="398.0" r="4.0" fill="#d62728"/>
+  <circle cx="145" cy="514.0" r="4.0" fill="#d62728"/>
+  <text class="math" x="145" y="544" font-size="14" fill="#d62728" text-anchor="middle">[u]<tspan dy="4" font-size="10">F</tspan><tspan dy="-4"> = 0</tspan></text>
+  <text class="txt" x="145" y="566" font-size="12" fill="#475569" text-anchor="middle">点值全连续 (<tspan class="math">H</tspan><tspan class="math" dy="-4" font-size="9">1</tspan><tspan dy="4">)</tspan></text>
+  <polygon points="299.0,456.0 375,398.0 375,514.0" fill="rgba(241,245,249,0.55)" stroke="#475569" stroke-width="1.5"/>
+  <polygon points="451.0,456.0 375,398.0 375,514.0" fill="rgba(241,245,249,0.55)" stroke="#475569" stroke-width="1.5"/>
+  <line x1="375" y1="398.0" x2="375" y2="514.0" stroke="#0f172a" stroke-width="2.4"/>
+  <text class="math halo" x="380" y="409.0" font-size="13" fill="#0f172a">F</text>
+  <line x1="361.0" y1="474.0" x2="361.0" y2="438.0" stroke="#059669" stroke-width="2.6" marker-end="url(#arr-emerald)"/>
+  <line x1="389.0" y1="474.0" x2="389.0" y2="438.0" stroke="#059669" stroke-width="2.6" marker-end="url(#arr-emerald)"/>
+  <line x1="361.0" y1="438.0" x2="371.8" y2="438.0" stroke="#64748b" stroke-width="1.6" stroke-dasharray="3,2" marker-end="url(#arr-gray)"/>
+  <line x1="389.0" y1="438.0" x2="428.6" y2="438.0" stroke="#64748b" stroke-width="1.6" stroke-dasharray="3,2" marker-end="url(#arr-gray)"/>
+  <line x1="361.0" y1="474.0" x2="371.8" y2="438.0" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr-ink)"/>
+  <line x1="389.0" y1="474.0" x2="428.6" y2="438.0" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr-ink)"/>
+  <text class="math" x="375" y="544" font-size="14" fill="#059669" text-anchor="middle">[<tspan class="math-up" font-weight="bold">E</tspan> × ν<tspan dy="4" font-size="10">F</tspan><tspan dy="-4">]</tspan><tspan dy="4" font-size="10">F</tspan><tspan dy="-4"> = </tspan><tspan class="math-up" font-weight="bold">0</tspan></text>
+  <text class="txt" x="375" y="566" font-size="12" fill="#059669" text-anchor="middle">切向连续 · 法向可跳</text>
+  <polygon points="529.0,456.0 605,398.0 605,514.0" fill="rgba(241,245,249,0.55)" stroke="#475569" stroke-width="1.5"/>
+  <polygon points="681.0,456.0 605,398.0 605,514.0" fill="rgba(241,245,249,0.55)" stroke="#475569" stroke-width="1.5"/>
+  <line x1="605" y1="398.0" x2="605" y2="514.0" stroke="#0f172a" stroke-width="2.4"/>
+  <text class="math halo" x="610" y="409.0" font-size="13" fill="#0f172a">F</text>
+  <line x1="559.0" y1="456.0" x2="593.0" y2="456.0" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arr-blue)"/>
+  <line x1="617.0" y1="456.0" x2="651.0" y2="456.0" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arr-blue)"/>
+  <line x1="593.0" y1="456.0" x2="593.0" y2="471.3" stroke="#64748b" stroke-width="1.6" stroke-dasharray="3,2" marker-end="url(#arr-gray)"/>
+  <line x1="651.0" y1="456.0" x2="651.0" y2="430.5" stroke="#64748b" stroke-width="1.6" stroke-dasharray="3,2" marker-end="url(#arr-gray)"/>
+  <line x1="559.0" y1="456.0" x2="593.0" y2="471.3" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr-ink)"/>
+  <line x1="617.0" y1="456.0" x2="651.0" y2="430.5" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr-ink)"/>
+  <text class="math" x="605" y="544" font-size="14" fill="#2563eb" text-anchor="middle">[<tspan class="math-up" font-weight="bold">B</tspan> · ν<tspan dy="4" font-size="10">F</tspan><tspan dy="-4">]</tspan><tspan dy="4" font-size="10">F</tspan><tspan dy="-4"> = 0</tspan></text>
+  <text class="txt" x="605" y="566" font-size="12" fill="#2563eb" text-anchor="middle">法向连续 · 切向滑移</text>
+  <polygon points="759.0,456.0 835,398.0 835,514.0" fill="rgba(124,58,237,0.12)" stroke="#475569" stroke-width="1.5"/>
+  <polygon points="911.0,456.0 835,398.0 835,514.0" fill="rgba(124,58,237,0.30)" stroke="#475569" stroke-width="1.5"/>
+  <line x1="835" y1="398.0" x2="835" y2="514.0" stroke="#0f172a" stroke-width="2.4"/>
+  <text class="math halo" x="840" y="409.0" font-size="13" fill="#0f172a">F</text>
+  <text class="math halo" x="807" y="461.0" font-size="15" fill="#5b21b6" text-anchor="middle">ρ<tspan dy="3" font-size="11">L</tspan></text>
+  <text class="math halo" x="863" y="461.0" font-size="15" fill="#4c1d95" text-anchor="middle">ρ<tspan dy="3" font-size="11">R</tspan></text>
+  <text class="math" x="835" y="544" font-size="14" fill="#7c3aed" text-anchor="middle">ρ<tspan dy="4" font-size="10">L</tspan><tspan dy="-4"> ≠ ρ</tspan><tspan dy="4" font-size="10">R</tspan></text>
+  <text class="txt" x="835" y="566" font-size="12" fill="#7c3aed" text-anchor="middle">完全间断 (<tspan class="math">L</tspan><tspan class="math" dy="-4" font-size="9">2</tspan><tspan dy="4">)</tspan></text>
+</svg>
+</body>
+</html>

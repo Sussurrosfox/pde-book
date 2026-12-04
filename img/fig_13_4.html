@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  svg {
+    display: block;
+    margin: auto;
+  }
+  .math {
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-style: italic;
+  }
+  .math-up {
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-style: normal;
+  }
+  .txt {
+    font-family: "PingFang SC", "Microsoft YaHei", "SimSun", sans-serif;
+  }
+  .halo {
+    paint-order: stroke;
+    stroke: #ffffff;
+    stroke-width: 3.5px;
+    stroke-linejoin: round;
+  }
+</style>
+</head>
+<body>
+<svg width="980" height="530" viewBox="0 0 980 530" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gold-arch" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#d97706"/>
+      <stop offset="50%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="smooth-axis" gradientUnits="userSpaceOnUse" x1="30" y1="344" x2="946" y2="344">
+      <stop offset="0%" stop-color="#d97706"/>
+      <stop offset="35%" stop-color="#2563eb"/>
+      <stop offset="70%" stop-color="#0f766e"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <marker id="arr-dark" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 L2,3 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arr-gold" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 L2,3 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-green" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 L2,3 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-slate" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 L1.8,3 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <!-- ==================== TOP TIER ==================== -->
+  <text x="490" y="28" text-anchor="middle" font-size="15.5" font-weight="600" fill="#0f172a" class="txt">希尔伯特第 19 问题逻辑闭环（1900 → 1957–1960）</text>
+
+  <!-- Central Chasm (Death Valley 1930-1957) -->
+  <polygon points="418,148 430,302 570,302 582,148 552,162 530,150 500,166 470,150 448,162" fill="rgba(214,39,40,0.06)" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <text x="500" y="188" text-anchor="middle" font-size="13" font-weight="600" fill="#991b1b" class="txt">1930–1957 死亡鸿沟</text>
+
+  <!-- Broken Bridge 1 -->
+  <line x1="424" y1="228" x2="486" y2="228" stroke="#d62728" stroke-width="2.0" stroke-dasharray="4,3"/>
+  <line x1="514" y1="228" x2="576" y2="228" stroke="#d62728" stroke-width="2.0" stroke-dasharray="4,3"/>
+  <path d="M 488,220 L 498,228 L 492,236 M 512,220 L 502,228 L 508,236" fill="none" stroke="#d62728" stroke-width="1.8"/>
+  <rect x="424" y="200" width="152" height="18" rx="3" fill="rgba(255,255,255,0.92)"/>
+  <text x="500" y="213" text-anchor="middle" font-size="10.5" fill="#991b1b" class="txt">✗ 差商法崩溃 (需 <tspan class="math">∇A ∈ L</tspan><tspan class="math-up" dy="-3" font-size="8">∞</tspan><tspan dy="3">)</tspan></text>
+
+  <!-- Broken Bridge 2 -->
+  <line x1="424" y1="276" x2="486" y2="276" stroke="#d62728" stroke-width="2.0" stroke-dasharray="4,3"/>
+  <line x1="514" y1="276" x2="576" y2="276" stroke="#d62728" stroke-width="2.0" stroke-dasharray="4,3"/>
+  <path d="M 488,268 L 498,276 L 492,284 M 512,268 L 502,276 L 508,284" fill="none" stroke="#d62728" stroke-width="1.8"/>
+  <rect x="424" y="248" width="152" height="18" rx="3" fill="rgba(255,255,255,0.92)"/>
+  <text x="500" y="261" text-anchor="middle" font-size="10.5" fill="#991b1b" class="txt">✗ 冻结法崩溃 (<tspan class="math">osc A = O</tspan><tspan class="math-up">(1)</tspan>)</text>
+
+  <!-- Node 1: Nonlinear Variational Problem -->
+  <rect x="24" y="128" width="166" height="92" rx="8" fill="#f8fafc" stroke="#1b4f72" stroke-width="2.0"/>
+  <text x="107" y="151" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1b4f72" class="txt">非线性正规变分</text>
+  <text x="107" y="176" text-anchor="middle" font-size="14.5" fill="#0f172a" class="math">I[u] = ∫<tspan dy="3" font-size="10.5">Ω</tspan><tspan dy="-3"> F(∇u) dx</tspan></text>
+  <rect x="38" y="189" width="138" height="22" rx="4" fill="rgba(27,79,114,0.10)"/>
+  <text x="107" y="205" text-anchor="middle" font-size="12.5" fill="#1b4f72" class="math">u ∈ W<tspan class="math-up" dy="-4" font-size="9.5">1,∞</tspan><tspan dy="4">(Ω)</tspan></text>
+
+  <!-- Arrow Node 1 -> Node 2 -->
+  <line x1="190" y1="174" x2="232" y2="174" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr-dark)"/>
+  <text x="211" y="164" text-anchor="middle" font-size="11.5" fill="#334155" class="math">∂<tspan dy="3" font-size="9.5">x<tspan dy="2" font-size="8">k</tspan></tspan></text>
+
+  <!-- Node 2: Linearized Rough Divergence PDE -->
+  <rect x="239" y="128" width="176" height="92" rx="8" fill="#f5f3ff" stroke="#5b21b6" stroke-width="2.0"/>
+  <text x="327" y="151" text-anchor="middle" font-size="13.5" font-weight="600" fill="#5b21b6" class="txt">线性化散度方程</text>
+  <text x="327" y="175" text-anchor="middle" font-size="14" fill="#0f172a" class="math">−∇·(A(x)∇v) = <tspan class="math-up">0</tspan></text>
+  <text x="327" y="203" text-anchor="middle" font-size="12" fill="#4c1d95" class="math">v=∂<tspan dy="3" font-size="9.5">x<tspan dy="2" font-size="8">k</tspan></tspan><tspan dy="-5">u, A=D</tspan><tspan class="math-up" dy="-4" font-size="9.5">2</tspan><tspan dy="4">F(∇u) ∈ L</tspan><tspan class="math-up" dy="-4" font-size="9.5">∞</tspan></text>
+
+  <!-- Golden Arch Bridge (De Giorgi - Nash - Moser) -->
+  <path d="M 382,126 Q 500,32 618,126" fill="none" stroke="rgba(245,158,11,0.22)" stroke-width="12" stroke-linecap="round"/>
+  <path d="M 382,126 Q 500,32 618,126" fill="none" stroke="url(#gold-arch)" stroke-width="4.2" marker-end="url(#arr-gold)"/>
+  <rect x="334" y="42" width="332" height="44" rx="7" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+  <text x="500" y="61" text-anchor="middle" font-size="13" font-weight="700" fill="#92400e" class="txt">De Giorgi (1957) · Nash (1958) · Moser (1960)</text>
+  <text x="500" y="79" text-anchor="middle" font-size="12" fill="#78350f" class="math">散度通量守恒 + θ|ξ|<tspan class="math-up" dy="-3" font-size="9">2</tspan><tspan dy="3"> ≤ Aξ·ξ ≤ Λ|ξ|</tspan><tspan class="math-up" dy="-3" font-size="9">2</tspan><tspan dy="3" class="txt">（零导数！）</tspan></text>
+
+  <!-- Node 3: C^{0,gamma} -> C^{1,gamma} -->
+  <rect x="586" y="128" width="166" height="92" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="2.0"/>
+  <text x="669" y="151" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0f766e" class="txt">自发 Hölder 连续</text>
+  <text x="669" y="176" text-anchor="middle" font-size="14" fill="#0f172a" class="math">v = ∂<tspan dy="3" font-size="9.5">x<tspan dy="2" font-size="8">k</tspan></tspan><tspan dy="-5">u ∈ C</tspan><tspan class="math-up" dy="-4" font-size="9.5">0,γ</tspan><tspan dy="4" font-size="10">loc</tspan></text>
+  <rect x="602" y="189" width="134" height="22" rx="4" fill="rgba(15,118,110,0.10)"/>
+  <text x="669" y="205" text-anchor="middle" font-size="12.5" fill="#0f766e" class="math">⟺ u ∈ C<tspan class="math-up" dy="-4" font-size="9.5">1,γ</tspan><tspan dy="4" font-size="9.5">loc</tspan><tspan>(Ω)</tspan></text>
+
+  <!-- Arrow Node 3 -> Bootstrap Staircase -->
+  <line x1="752" y1="184" x2="786" y2="184" stroke="#059669" stroke-width="2.0" marker-end="url(#arr-green)"/>
+  <text x="769" y="174" text-anchor="middle" font-size="11" fill="#059669" class="math">Schauder</text>
+
+  <!-- Node 4: Bootstrap Ascending Staircase -->
+  <rect x="794" y="172" width="162" height="44" rx="7" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+  <text x="875" y="191" text-anchor="middle" font-size="12.5" fill="#065f46" class="math">A ∈ C<tspan class="math-up" dy="-4" font-size="9.5">0,γ</tspan><tspan dy="4"> ⇒ u ∈ C</tspan><tspan class="math-up" dy="-4" font-size="9.5">2,γ</tspan></text>
+  <text x="875" y="208" text-anchor="middle" font-size="11.5" fill="#059669" class="txt">自举启动门槛跨越</text>
+
+  <line x1="875" y1="172" x2="875" y2="152" stroke="#059669" stroke-width="1.8" marker-end="url(#arr-green)"/>
+
+  <rect x="794" y="110" width="162" height="36" rx="7" fill="#d1fae5" stroke="#059669" stroke-width="1.6"/>
+  <text x="875" y="133" text-anchor="middle" font-size="12.5" fill="#065f46" class="math">A ∈ C<tspan class="math-up" dy="-4" font-size="9.5">1,γ</tspan><tspan dy="4"> ⇒ u ∈ C</tspan><tspan class="math-up" dy="-4" font-size="9.5">3,γ</tspan><tspan dy="4"> ⋯</tspan></text>
+
+  <line x1="875" y1="110" x2="875" y2="90" stroke="#059669" stroke-width="1.8" marker-end="url(#arr-green)"/>
+
+  <rect x="794" y="46" width="162" height="38" rx="8" fill="#059669" stroke="#065f46" stroke-width="1.8"/>
+  <text x="875" y="70" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff" class="math">u ∈ C<tspan class="math-up" dy="-4" font-size="10">∞</tspan><tspan dy="4">(Ω) / C</tspan><tspan dy="-4" font-size="10">ω</tspan><tspan dy="4">(Ω)</tspan></text>
+
+  <!-- ==================== BOTTOM TIER ==================== -->
+  <line x1="24" y1="322" x2="956" y2="322" stroke="#e2e8f0" stroke-width="1.4"/>
+
+  <!-- Smoothness Coordinate Axis -->
+  <line x1="30" y1="344" x2="946" y2="344" stroke="url(#smooth-axis)" stroke-width="3.0" marker-end="url(#arr-green)"/>
+  <text x="30" y="337" font-size="12" font-weight="600" fill="#b45309" class="txt">系数最粗糙 <tspan class="math">L</tspan><tspan class="math-up" dy="-3" font-size="9">∞</tspan></text>
+  <text x="942" y="332" text-anchor="end" font-size="12" font-weight="600" fill="#059669" class="txt">系数高度光滑 <tspan class="math">C</tspan><tspan class="math-up" dy="-3" font-size="9">m+1</tspan><tspan dy="3"> / C</tspan><tspan class="math-up" dy="-3" font-size="9">∞</tspan></text>
+
+  <!-- 4 Engine Cards -->
+  <!-- Card 1: DGNM -->
+  <rect x="24" y="362" width="218" height="94" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+  <text x="133" y="384" text-anchor="middle" font-size="13.5" font-weight="600" fill="#92400e" class="math">A ∈ L<tspan class="math-up" dy="-4" font-size="10">∞</tspan><tspan dy="4" class="txt">（散度型）</tspan></text>
+  <text x="133" y="410" text-anchor="middle" font-size="13.5" font-weight="700" fill="#b45309" class="txt">DGNM：<tspan class="math">u ∈ C</tspan><tspan class="math-up" dy="-4" font-size="10">0,γ</tspan></text>
+  <text x="133" y="438" text-anchor="middle" font-size="11.5" fill="#78350f" class="txt">Caccioppoli + 等周 / Moser 迭代</text>
+
+  <!-- Card 2: Calderon-Zygmund -->
+  <rect x="258" y="362" width="218" height="94" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="367" y="384" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1e40af" class="math">a<tspan class="math-up" dy="-4" font-size="10">ij</tspan><tspan dy="4"> ∈ C</tspan><tspan class="math-up" dy="-4" font-size="10">0</tspan><tspan dy="4" class="txt">（非散度）</tspan></text>
+  <text x="367" y="410" text-anchor="middle" font-size="13.5" font-weight="700" fill="#2563eb" class="txt">C–Z：<tspan class="math">u ∈ W</tspan><tspan class="math-up" dy="-4" font-size="10">2,p</tspan></text>
+  <text x="367" y="438" text-anchor="middle" font-size="11.5" fill="#1e3a8a" class="txt">奇异积分 + 弱 (1,1) 插值</text>
+
+  <!-- Card 3: Schauder -->
+  <rect x="492" y="362" width="218" height="94" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.6"/>
+  <text x="601" y="384" text-anchor="middle" font-size="13.5" font-weight="600" fill="#115e59" class="math">a<tspan class="math-up" dy="-4" font-size="10">ij</tspan><tspan dy="4"> ∈ C</tspan><tspan class="math-up" dy="-4" font-size="10">0,γ</tspan><tspan dy="4" class="txt">（非散度）</tspan></text>
+  <text x="601" y="410" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f766e" class="txt">Schauder：<tspan class="math">u ∈ C</tspan><tspan class="math-up" dy="-4" font-size="10">2,γ</tspan></text>
+  <text x="601" y="438" text-anchor="middle" font-size="11.5" fill="#134e4a" class="txt">切空间冻结常系数摄动</text>
+
+  <!-- Card 4: Nirenberg -->
+  <rect x="726" y="362" width="230" height="94" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+  <text x="841" y="384" text-anchor="middle" font-size="13.5" font-weight="600" fill="#065f46" class="math">A ∈ C<tspan class="math-up" dy="-4" font-size="10">m+1</tspan><tspan dy="4" class="txt">（散度型）</tspan></text>
+  <text x="841" y="410" text-anchor="middle" font-size="13.5" font-weight="700" fill="#059669" class="txt">Nirenberg 差商：<tspan class="math">u ∈ H</tspan><tspan class="math-up" dy="-4" font-size="10">m+2</tspan></text>
+  <text x="841" y="438" text-anchor="middle" font-size="11.5" fill="#064e3b" class="txt">截断差商 + 边界拉直</text>
+
+  <!-- Krylov-Safonov Parallel Branch -->
+  <path d="M 133,456 L 133,474" fill="none" stroke="#475569" stroke-width="1.4" stroke-dasharray="3,2"/>
+  <rect x="24" y="474" width="520" height="36" rx="7" fill="#f8fafc" stroke="#64748b" stroke-width="1.3" stroke-dasharray="5,3"/>
+  <text x="284" y="497" text-anchor="middle" font-size="12.5" fill="#334155" class="txt">平行宇宙：<tspan class="math">a</tspan><tspan class="math-up" dy="-4" font-size="9.5">ij</tspan><tspan dy="4" class="math"> ∈ L</tspan><tspan class="math-up" dy="-4" font-size="9.5">∞</tspan><tspan dy="4">（非散度型） ⟶ Krylov–Safonov (1979) ABP 凸包理论 ⇒ </tspan><tspan class="math">u ∈ C</tspan><tspan class="math-up" dy="-4" font-size="9.5">0,γ</tspan></text>
+</svg>
+</body>
+</html>

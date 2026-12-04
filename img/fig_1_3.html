@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  svg {
+    display: block;
+    margin: auto;
+  }
+  .math {
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-style: italic;
+  }
+  .math-up {
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-style: normal;
+  }
+  .txt {
+    font-family: "PingFang SC", "Microsoft YaHei", "SimSun", sans-serif;
+  }
+  .halo {
+    paint-order: stroke;
+    stroke: #ffffff;
+    stroke-width: 3.5px;
+    stroke-linejoin: round;
+  }
+</style>
+</head>
+<body>
+<svg width="920" height="445" viewBox="0 0 920 445" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arr-red-sm" markerWidth="6" markerHeight="6" refX="4.5" refY="2.5" orient="auto">
+      <path d="M0,0.5 L5.5,2.5 L0,4.5 L1.5,2.5 z" fill="#d62728"/>
+    </marker>
+    <marker id="arr-red" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto">
+      <path d="M0,0.5 L6.5,3 L0,5.5 L1.8,3 z" fill="#d62728"/>
+    </marker>
+    <clipPath id="clip-a">
+      <rect x="70" y="60" width="330" height="330" rx="4"/>
+    </clipPath>
+    <clipPath id="clip-b">
+      <rect x="520" y="60" width="330" height="330" rx="4"/>
+    </clipPath>
+    <!-- 35-degree crystal cleavage plane pattern -->
+    <pattern id="crystal-planes" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
+      <line x1="0" y1="0" x2="22" y2="0" stroke="#e2e8f0" stroke-width="1.2"/>
+    </pattern>
+  </defs>
+
+  <!-- Panel Headers -->
+  <text class="txt" x="235" y="34" font-size="15.5" font-weight="600" fill="#1e293b" text-anchor="middle">(a) 各向同性欧氏度量 (<tspan class="math">A = I</tspan><tspan class="math" dy="4" font-size="11">2</tspan><tspan dy="-4">)</tspan></text>
+  <text class="txt" x="685" y="34" font-size="15.5" font-weight="600" fill="#1e293b" text-anchor="middle">(b) 层状各向异性介质 (<tspan class="math">θ</tspan><tspan class="math" dy="4" font-size="11">0</tspan><tspan dy="-4" class="math"> = 35°, λ</tspan><tspan class="math" dy="4" font-size="11">1</tspan><tspan dy="-4" class="math">/λ</tspan><tspan class="math" dy="4" font-size="11">2</tspan><tspan dy="-4" class="math"> = 6</tspan>)</text>
+
+  <!-- ================= PANEL (a) ================= -->
+  <rect x="70" y="60" width="330" height="330" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <g clip-path="url(#clip-a)">
+    <!-- Subtle axes -->
+    <line x1="70" y1="225" x2="400" y2="225" stroke="#f1f5f9" stroke-width="1.2"/>
+    <line x1="235" y1="60" x2="235" y2="390" stroke="#f1f5f9" stroke-width="1.2"/>
+
+    <!-- Radial heat flux streamlines -★du -->
+    <g fill="none" stroke="#ef4444" stroke-width="1.5" opacity="0.72" marker-end="url(#arr-red-sm)">
+      <line x1="253.2" y1="225.0" x2="392.0" y2="225.0"/>
+      <line x1="250.7" y1="215.9" x2="371.0" y2="146.5"/>
+      <line x1="244.1" y1="209.3" x2="313.5" y2="89.0"/>
+      <line x1="235.0" y1="206.8" x2="235.0" y2="68.0"/>
+      <line x1="225.9" y1="209.3" x2="156.5" y2="89.0"/>
+      <line x1="219.3" y1="215.9" x2="99.0" y2="146.5"/>
+      <line x1="216.8" y1="225.0" x2="78.0" y2="225.0"/>
+      <line x1="219.3" y1="234.1" x2="99.0" y2="303.5"/>
+      <line x1="225.9" y1="240.7" x2="156.5" y2="361.0"/>
+      <line x1="235.0" y1="243.2" x2="235.0" y2="382.0"/>
+      <line x1="244.1" y1="240.7" x2="313.5" y2="361.0"/>
+      <line x1="250.7" y1="234.1" x2="371.0" y2="303.5"/>
+    </g>
+
+    <!-- Concentric isotherm circles du (r = 0.5, 0.9, 1.3, 1.7) -->
+    <g fill="none" stroke="#2563eb" stroke-width="1.8" opacity="0.88">
+      <circle cx="235" cy="225" r="41.25"/>
+      <circle cx="235" cy="225" r="74.25"/>
+      <circle cx="235" cy="225" r="107.25"/>
+      <circle cx="235" cy="225" r="140.25"/>
+    </g>
+
+    <!-- Point source at center -->
+    <circle cx="235" cy="225" r="4.5" fill="#d62728" stroke="#ffffff" stroke-width="1.4"/>
+
+    <!-- Euclidean metric unit circle at p0 = (317.5, 175.5) -->
+    <circle cx="317.5" cy="175.5" r="34.65" fill="rgba(100,116,139,0.12)" stroke="#475569" stroke-width="1.6" stroke-dasharray="4,3"/>
+    <!-- Isotherm tangent T_iso at p0 -->
+    <line x1="286.9" y1="124.6" x2="348.1" y2="226.4" stroke="#0f172a" stroke-width="1.6" stroke-dasharray="5,3"/>
+    <!-- 90-degree Euclidean right angle marker -->
+    <polyline points="312.4,166.9 321.0,161.8 326.1,170.4" fill="none" stroke="#0f172a" stroke-width="1.4"/>
+    <!-- Flux vector J_iso -->
+    <line x1="317.5" y1="175.5" x2="370.6" y2="143.7" stroke="#d62728" stroke-width="2.6" marker-end="url(#arr-red)"/>
+    <circle cx="317.5" cy="175.5" r="3.6" fill="#0f172a"/>
+  </g>
+
+  <!-- Labels for (a) -->
+  <text class="math halo" x="311" y="191" font-size="15" font-weight="bold" fill="#0f172a">p<tspan dy="3" font-size="11">0</tspan></text>
+  <text class="math halo" x="372" y="135" font-size="16" font-weight="bold" fill="#d62728">−★du</text>
+  <text class="math halo" x="284" y="118" font-size="14" fill="#0f172a" text-anchor="end">T<tspan dy="3" font-size="10">iso</tspan></text>
+  <text class="math halo" x="331" y="162" font-size="13" fill="#0f172a">90°</text>
+  <text class="math halo" x="128" y="346" font-size="15" fill="#2563eb">du ∈ Ω<tspan dy="-5" font-size="11">1</tspan></text>
+  <text class="txt halo" x="342" y="246" font-size="12.5" fill="#475569">欧氏圆 <tspan class="math">δ</tspan><tspan class="math" dy="3" font-size="10">ij</tspan></text>
+  <text class="math" x="235" y="420" font-size="15" fill="#334155" text-anchor="middle">⟨T<tspan dy="3" font-size="11">iso</tspan><tspan dy="-3">, −★du⟩</tspan><tspan dy="3" font-size="11">δ</tspan><tspan dy="-3"> = 0</tspan></text>
+
+  <!-- ================= PANEL (b) ================= -->
+  <rect x="520" y="60" width="330" height="330" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <g clip-path="url(#clip-b)">
+    <!-- 35-deg crystal cleavage planes -->
+    <rect x="520" y="60" width="330" height="330" fill="url(#crystal-planes)"/>
+    <!-- Subtle axes -->
+    <line x1="520" y1="225" x2="850" y2="225" stroke="#f1f5f9" stroke-width="1.2"/>
+    <line x1="685" y1="60" x2="685" y2="390" stroke="#f1f5f9" stroke-width="1.2"/>
+
+    <!-- Exact anisotropic streamlines -★_A du = A x -->
+    <g fill="none" stroke="#ef4444" stroke-width="1.6" opacity="0.78" marker-end="url(#arr-red-sm)">
+      <path d="M 703.1,225.0 L 704.4,224.3 L 705.7,223.6 L 707.2,222.7 L 708.8,221.8 L 710.5,220.8 L 712.4,219.7 L 714.5,218.5 L 716.8,217.1 L 719.2,215.6 L 721.9,213.9 L 724.8,212.1 L 728.0,210.1 L 731.5,207.9 L 735.3,205.5 L 739.5,202.8 L 744.0,199.8 L 748.9,196.6 L 754.4,193.1 L 760.3,189.2 L 766.7,184.9 L 773.8,180.2 L 781.5,175.1 L 789.9,169.5 L 799.2,163.3 L 809.2,156.5 L 820.3,149.1 L 832.3,140.9"/>
+      <path d="M 700.7,215.9 L 702.1,215.0 L 703.7,213.9 L 705.4,212.8 L 707.2,211.5 L 709.2,210.1 L 711.4,208.6 L 713.8,207.0 L 716.5,205.2 L 719.3,203.2 L 722.5,201.0 L 725.9,198.6 L 729.7,196.0 L 733.8,193.2 L 738.3,190.0 L 743.3,186.6 L 748.7,182.9 L 754.6,178.8 L 761.0,174.3 L 768.1,169.4 L 775.8,164.0 L 784.3,158.1 L 793.5,151.7 L 803.7,144.6 L 814.7,136.9 L 826.8,128.5 L 840.1,119.3"/>
+      <path d="M 694.1,209.3 L 695.3,208.3 L 696.6,207.2 L 698.0,206.1 L 699.6,204.8 L 701.4,203.4 L 703.3,201.9 L 705.4,200.3 L 707.7,198.5 L 710.3,196.6 L 713.0,194.5 L 716.1,192.2 L 719.4,189.7 L 723.1,187.0 L 727.1,184.0 L 731.5,180.7 L 736.3,177.2 L 741.6,173.3 L 747.3,169.1 L 753.7,164.5 L 760.6,159.4 L 768.2,153.9 L 776.5,147.9 L 785.6,141.4 L 795.5,134.2 L 806.4,126.3 L 818.4,117.8 L 831.5,108.4"/>
+      <path d="M 685.0,206.8 L 685.7,206.1 L 686.4,205.3 L 687.3,204.4 L 688.2,203.5 L 689.2,202.5 L 690.3,201.4 L 691.5,200.3 L 692.9,199.0 L 694.4,197.6 L 696.1,196.2 L 697.9,194.6 L 699.9,192.8 L 702.1,191.0 L 704.5,188.9 L 707.2,186.7 L 710.2,184.3 L 713.4,181.7 L 716.9,178.9 L 720.8,175.8 L 725.1,172.4 L 729.8,168.8 L 734.9,164.8 L 740.5,160.5 L 746.7,155.8 L 753.5,150.6 L 760.9,145.0 L 769.1,138.9 L 778.0,132.3 L 787.8,125.0 L 798.5,117.1 L 810.3,108.4 L 823.1,98.9 L 837.2,88.6"/>
+      <path d="M 675.9,209.3 L 675.9,209.0 L 675.9,208.7 L 675.8,208.3 L 675.8,208.0 L 675.9,207.6 L 675.9,207.2 L 675.9,206.8 L 676.0,206.4 L 676.0,206.0 L 676.1,205.6 L 676.3,205.1 L 676.4,204.6 L 676.6,204.1 L 676.8,203.5 L 677.0,203.0 L 677.3,202.3 L 677.6,201.7 L 678.0,201.0 L 678.4,200.3 L 678.8,199.5 L 679.4,198.7 L 680.0,197.8 L 680.6,196.9 L 681.4,195.9 L 682.2,194.8 L 683.1,193.7 L 684.2,192.5 L 685.3,191.2 L 686.6,189.8 L 688.0,188.3 L 689.6,186.6 L 691.3,184.9 L 693.2,183.0 L 695.4,181.0 L 697.7,178.8 L 700.3,176.4 L 703.1,173.9 L 706.3,171.1 L 709.7,168.1 L 713.5,164.8 L 717.7,161.3 L 722.3,157.4 L 727.4,153.3 L 732.9,148.7 L 739.0,143.8 L 745.7,138.5 L 753.1,132.7 L 761.1,126.4 L 770.0,119.5 L 779.7,112.0 L 790.3,103.8 L 802.0,94.9 L 814.8,85.2 L 828.9,74.6"/>
+      <path d="M 669.3,215.9 L 668.5,216.1 L 667.8,216.4 L 666.9,216.7 L 666.0,217.0 L 665.0,217.4 L 663.9,217.8 L 662.7,218.3 L 661.5,218.8 L 660.1,219.5 L 658.6,220.2 L 657.0,220.9 L 655.2,221.8 L 653.3,222.8 L 651.2,223.9 L 648.9,225.1 L 646.5,226.4 L 643.8,227.9 L 640.9,229.6 L 637.7,231.4 L 634.3,233.4 L 630.5,235.7 L 626.4,238.1 L 621.9,240.8 L 617.0,243.8 L 611.7,247.1 L 605.8,250.8 L 599.5,254.8 L 592.5,259.2 L 585.0,264.0 L 576.7,269.3 L 567.7,275.2 L 557.8,281.6 L 547.0,288.7 L 535.3,296.4"/>
+      <path d="M 666.8,225.0 L 665.6,225.7 L 664.3,226.4 L 662.8,227.3 L 661.2,228.2 L 659.5,229.2 L 657.6,230.3 L 655.5,231.5 L 653.2,232.9 L 650.8,234.4 L 648.1,236.1 L 645.2,237.9 L 642.0,239.9 L 638.5,242.1 L 634.7,244.5 L 630.5,247.2 L 626.0,250.2 L 621.1,253.4 L 615.6,256.9 L 609.7,260.8 L 603.3,265.1 L 596.2,269.8 L 588.5,274.9 L 580.1,280.5 L 570.8,286.7 L 560.8,293.5 L 549.7,300.9 L 537.7,309.1"/>
+      <path d="M 669.3,234.1 L 667.9,235.0 L 666.3,236.1 L 664.6,237.2 L 662.8,238.5 L 660.8,239.9 L 658.6,241.4 L 656.2,243.0 L 653.5,244.8 L 650.7,246.8 L 647.5,249.0 L 644.1,251.4 L 640.3,254.0 L 636.2,256.8 L 631.7,260.0 L 626.7,263.4 L 621.3,267.1 L 615.4,271.2 L 609.0,275.7 L 601.9,280.6 L 594.2,286.0 L 585.7,291.9 L 576.5,298.3 L 566.3,305.4 L 555.3,313.1 L 543.2,321.5 L 529.9,330.7"/>
+      <path d="M 675.9,240.7 L 674.7,241.7 L 673.4,242.8 L 672.0,243.9 L 670.4,245.2 L 668.6,246.6 L 666.7,248.1 L 664.6,249.7 L 662.3,251.5 L 659.7,253.4 L 657.0,255.5 L 653.9,257.8 L 650.6,260.3 L 646.9,263.0 L 642.9,266.0 L 638.5,269.3 L 633.7,272.8 L 628.4,276.7 L 622.7,280.9 L 616.3,285.5 L 609.4,290.6 L 601.8,296.1 L 593.5,302.1 L 584.4,308.6 L 574.5,315.8 L 563.6,323.7 L 551.6,332.2 L 538.5,341.6"/>
+      <path d="M 685.0,243.2 L 684.3,243.9 L 683.6,244.7 L 682.7,245.6 L 681.8,246.5 L 680.8,247.5 L 679.7,248.6 L 678.5,249.7 L 677.1,251.0 L 675.6,252.4 L 673.9,253.8 L 672.1,255.4 L 670.1,257.2 L 667.9,259.0 L 665.5,261.1 L 662.8,263.3 L 659.8,265.7 L 656.6,268.3 L 653.1,271.1 L 649.2,274.2 L 644.9,277.6 L 640.2,281.2 L 635.1,285.2 L 629.5,289.5 L 623.3,294.2 L 616.5,299.4 L 609.1,305.0 L 600.9,311.1 L 592.0,317.7 L 582.2,325.0 L 571.5,332.9 L 559.7,341.6 L 546.9,351.1 L 532.8,361.4"/>
+      <path d="M 694.1,240.7 L 694.1,241.0 L 694.1,241.3 L 694.2,241.7 L 694.2,242.0 L 694.1,242.4 L 694.1,242.8 L 694.1,243.2 L 694.0,243.6 L 694.0,244.0 L 693.9,244.4 L 693.7,244.9 L 693.6,245.4 L 693.4,245.9 L 693.2,246.5 L 693.0,247.0 L 692.7,247.7 L 692.4,248.3 L 692.0,249.0 L 691.6,249.7 L 691.2,250.5 L 690.6,251.3 L 690.0,252.2 L 689.4,253.1 L 688.6,254.1 L 687.8,255.2 L 686.9,256.3 L 685.8,257.5 L 684.7,258.8 L 683.4,260.2 L 682.0,261.7 L 680.4,263.4 L 678.7,265.1 L 676.8,267.0 L 674.6,269.0 L 672.3,271.2 L 669.7,273.6 L 666.9,276.1 L 663.7,278.9 L 660.3,281.9 L 656.5,285.2 L 652.3,288.7 L 647.7,292.6 L 642.6,296.7 L 637.1,301.3 L 631.0,306.2 L 624.3,311.5 L 616.9,317.3 L 608.9,323.6 L 600.0,330.5 L 590.3,338.0 L 579.7,346.2 L 568.0,355.1 L 555.2,364.8 L 541.1,375.4"/>
+      <path d="M 700.7,234.1 L 701.5,233.9 L 702.2,233.6 L 703.1,233.3 L 704.0,233.0 L 705.0,232.6 L 706.1,232.2 L 707.3,231.7 L 708.5,231.2 L 709.9,230.5 L 711.4,229.8 L 713.0,229.1 L 714.8,228.2 L 716.7,227.2 L 718.8,226.1 L 721.1,224.9 L 723.5,223.6 L 726.2,222.1 L 729.1,220.4 L 732.3,218.6 L 735.7,216.6 L 739.5,214.3 L 743.6,211.9 L 748.1,209.2 L 753.0,206.2 L 758.3,202.9 L 764.2,199.2 L 770.5,195.2 L 777.5,190.8 L 785.0,186.0 L 793.3,180.7 L 802.3,174.8 L 812.2,168.4 L 823.0,161.3 L 834.7,153.6"/>
+    </g>
+
+    <!-- Identical concentric isotherm circles du -->
+    <g fill="none" stroke="#2563eb" stroke-width="1.8" opacity="0.88">
+      <circle cx="685" cy="225" r="41.25"/>
+      <circle cx="685" cy="225" r="74.25"/>
+      <circle cx="685" cy="225" r="107.25"/>
+      <circle cx="685" cy="225" r="140.25"/>
+    </g>
+
+    <!-- Point source at center -->
+    <circle cx="685" cy="225" r="4.5" fill="#d62728" stroke="#ffffff" stroke-width="1.4"/>
+
+    <!-- Intrinsic Riemannian metric ellipse g_A at p0 -->
+    <path d="M 809.6,146.0 L 808.1,144.4 L 806.2,143.1 L 803.9,142.1 L 801.1,141.5 L 798.0,141.3 L 794.5,141.5 L 790.8,142.1 L 786.7,143.0 L 782.5,144.2 L 778.1,145.8 L 773.6,147.8 L 769.1,150.0 L 764.5,152.5 L 759.9,155.3 L 755.5,158.3 L 751.1,161.5 L 747.0,164.8 L 743.0,168.3 L 739.4,171.8 L 736.0,175.4 L 733.0,178.9 L 730.4,182.5 L 728.1,185.9 L 726.3,189.3 L 725.0,192.5 L 724.1,195.5 L 723.7,198.2 L 723.8,200.8 L 724.3,203.0 L 725.4,205.0 L 726.9,206.6 L 728.8,207.9 L 731.1,208.9 L 733.9,209.5 L 737.0,209.7 L 740.5,209.5 L 744.2,208.9 L 748.3,208.0 L 752.5,206.8 L 756.9,205.2 L 761.4,203.2 L 765.9,201.0 L 770.5,198.5 L 775.1,195.7 L 779.5,192.7 L 783.9,189.5 L 788.0,186.2 L 792.0,182.7 L 795.6,179.2 L 799.0,175.6 L 802.0,172.1 L 804.6,168.5 L 806.9,165.1 L 808.7,161.7 L 810.0,158.5 L 810.9,155.5 L 811.3,152.8 L 811.2,150.2 L 810.7,148.0 Z"
+          fill="rgba(217,119,6,0.14)" stroke="#d97706" stroke-width="1.8"/>
+
+    <!-- Conjugate tangent line to metric ellipse at ellHit1 = (756.7, 157.5), strictly parallel to J_aniso -->
+    <line x1="726.7" y1="178.0" x2="786.7" y2="137.0" stroke="#d97706" stroke-width="1.3" stroke-dasharray="4,3"/>
+    <circle cx="756.7" cy="157.5" r="2.6" fill="#d97706"/>
+
+    <!-- Isotherm tangent T_iso at p0 -->
+    <line x1="736.9" y1="124.6" x2="798.1" y2="226.4" stroke="#0f172a" stroke-width="1.6" stroke-dasharray="5,3"/>
+    <!-- Deflected flux vector J_aniso = -A grad u -->
+    <line x1="767.5" y1="175.5" x2="820.6" y2="139.2" stroke="#d62728" stroke-width="2.6" marker-end="url(#arr-red)"/>
+    <circle cx="767.5" cy="175.5" r="3.6" fill="#0f172a"/>
+  </g>
+
+  <!-- Labels for (b) -->
+  <text class="math halo" x="760" y="191" font-size="15" font-weight="bold" fill="#0f172a">p<tspan dy="3" font-size="11">0</tspan></text>
+  <text class="math halo" x="795" y="129" font-size="16" font-weight="bold" fill="#d62728">−★<tspan dy="3" font-size="11">A</tspan><tspan dy="-3">du</tspan></text>
+  <text class="math halo" x="734" y="118" font-size="14" fill="#0f172a" text-anchor="end">T<tspan dy="3" font-size="10">iso</tspan></text>
+  <text class="txt halo" x="542" y="102" font-size="13.5" fill="#2563eb">同一 <tspan class="math">du ∈ Ω</tspan><tspan class="math" dy="-4" font-size="10">1</tspan></text>
+  <text class="txt halo" x="772" y="226" font-size="12.5" fill="#b45309">度量椭圆 <tspan class="math">g</tspan><tspan class="math" dy="3" font-size="10">A</tspan></text>
+  <text class="math" x="685" y="420" font-size="15" fill="#334155" text-anchor="middle">⟨T<tspan dy="3" font-size="11">iso</tspan><tspan dy="-3">, −★</tspan><tspan dy="3" font-size="11">A</tspan><tspan dy="-3">du⟩</tspan><tspan dy="3" font-size="11">g</tspan><tspan dy="2" font-size="9">A</tspan><tspan dy="-5"> = 0  (共轭直径正交)</tspan></text>
+</svg>
+</body>
+</html>
